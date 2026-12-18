@@ -48,11 +48,32 @@ description: Robert Burns / RB1 content studio — brand, goals, products (GAMR,
 - Pipeline:
   1. Script.
   2. Robert records (WAV + transcript).
-  3. Cut, then voice chain: highpass 80 → compressor → +2dB @3.5k → loudnorm −14.
+  3. Cut retakes, fade breaths, then apply the studio vocal chain (see "Voice edit" below).
   4. Playwright + d3 animation keyed to word timestamps.
   5. SFX: max 4 RB1 pack hits.
   6. Mux at −14 LUFS.
 - Library: `RB1/Published/NN_Name/{FINAL,Script,Captions,Data}`.
+
+## Voice edit (default on every VO, approved Dec 18 2026)
+1. **Transcribe** with `scripts/transcribe.py` (faster-whisper medium, word timestamps; `pip install faster-whisper`, models are cached).
+   Usage: `python3 transcribe.py in16k.wav words.json`
+2. **Cut every retake and stumble.** Read the whole transcript and keep the cleanest full read of each line.
+   - Check suspicious spots by re-transcribing that window with the `small` model. Hidden doubles happen (e.g. "built by football players to help you" said twice).
+   - Assemble the kept pieces with trimmed silences, using `scripts/cut_takes_example.py`: onset/offset at -44 dB, 15 ms fades, 0.15–0.6 s gaps.
+   - Then re-transcribe the assembled VO. The animation cues use those indices.
+3. **Studio chain** (ffmpeg, run on the assembled WAV):
+```
+adeclip,highpass=f=75,lowpass=f=16500,afftdn=nf=-50:nr=12:tn=1,bass=g=1.5:f=120:w=0.6,equalizer=f=300:t=q:w=1.1:g=-2.5,equalizer=f=4200:t=q:w=1:g=2.5,treble=g=2:f=12000:w=0.6,deesser=i=0.5:m=0.5:f=0.5,acompressor=threshold=-22dB:ratio=3:attack=8:release=100:makeup=3,acompressor=threshold=-14dB:ratio=2:attack=2:release=50,alimiter=limit=0.89:level=false,loudnorm=I=-14:TP=-1.5:LRA=6
+```
+   - Stage order: clip repair → HPF 75 / LPF 16.5k → denoise → +1.5 dB warmth at 120 Hz → −2.5 dB boxiness at 300 Hz → +2.5 dB presence at 4.2 kHz → +2 dB air at 12 kHz → de-ess → 2-stage compression → limiter → −14 LUFS.
+   - Don't use a gate or expander: it chops word tails.
+4. **Fade breaths** with `scripts/debreath.py`: `python3 debreath.py vo_chain.wav vo.wav`.
+   - Run it *after* the chain, so compression can't bring breaths back.
+   - It finds non-speech regions ≥120 ms (low voiced energy, not a fricative next to speech) and ducks them −16 dB with 25 ms fades.
+   - Target: breaths 30–40 dB under speech. Leave a trace of the very first inhale so the opening sounds natural.
+5. **Final mux:** use two-pass loudnorm (linear) to −14 LUFS / −1.5 dBTP, AAC 256k. Verify with `ebur128` (aim for −14 ±0.5 LUFS).
+   - SFX bed: whooshes on camera moves, pops on cards, max 4 RB1 pack hits. Keep pack hits off the VO words; put them in gaps, e.g. the fahhh after the punchline.
+   - GAMR clip audio is always muted.
 
 ## GAMR in every video
 - Every map Short ends with a 2–3s app cameo after the payoff: the end card from `assets/gamr_clips/08_original_whos_open_12s_9x16.mp4` (8.7–11.5s) or the "Your turn" card from 09 (7.5–10s). Muted under the VO, with the CTA "Play today's 5 snaps free — playgamr.com/daily".
