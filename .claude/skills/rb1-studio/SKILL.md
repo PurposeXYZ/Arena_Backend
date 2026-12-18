@@ -71,7 +71,7 @@ adeclip,highpass=f=75,lowpass=f=16500,afftdn=nf=-50:nr=12:tn=1,bass=g=1.5:f=120:
    - Run it *after* the chain, so compression can't bring breaths back.
    - It finds non-speech regions ≥120 ms (low voiced energy, not a fricative next to speech) and ducks them −16 dB with 25 ms fades.
    - Target: breaths 30–40 dB under speech. Leave a trace of the very first inhale so the opening sounds natural.
-5. **Final mux:** use two-pass loudnorm (linear) to −14 LUFS / −1.5 dBTP, AAC 256k. Verify with `ebur128` (aim for −14 ±0.5 LUFS).
+5. **Final mux:** use two-pass loudnorm (linear) to −14 LUFS / −1.5 dBTP, AAC 256k **stereo** (`-ac 2`, voice centered so both speakers play it; never ship mono). Verify with `ebur128` (aim for −14 ±0.5 LUFS).
    - SFX bed: whooshes on camera moves, pops on cards, max 4 RB1 pack hits. Keep pack hits off the VO words; put them in gaps, e.g. the fahhh after the punchline.
    - GAMR clip audio is always muted.
 
