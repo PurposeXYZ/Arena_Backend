@@ -1,0 +1,56 @@
+---
+name: rb1-studio
+description: Robert Burns / RB1 content studio — brand, goals, products (GAMR, the weekly class), the "I mapped out every…" data-map Short format, the daily five-script routine, data and accuracy rules, and the edit pipeline. Use whenever the user asks for RB1 scripts, topics, data maps, edits, a daily five, GAMR promos, or growth strategy.
+---
+
+# RB1 Studio
+
+## Who and what
+- **Robert Burns (RB1 / Robert Burns Show)**: football creator. He posts daily content and runs a weekly football class where they talk ball (the "RB1 school").
+- **Goal: 1,000,000 subscribers in 6 months.** That's about 5,500 net new subs a day on average, so every piece of content is judged by whether it earns follows, not just views.
+- **GAMR (Play GAMR / GAMR Daily)**: Robert's football IQ game, on the web at **playgamr.com/daily** and as an app.
+  - **Daily:** 5 snaps per day, one QB rating. Max rating is **158.3**, the same as the NFL passer rating.
+  - **Gameplay:** 3D field. Read the defense (front + coverage), pick your receiver (numbered 1–4, C = RB), choose bullet or lob, beat the pocket clock. Results are graded ("Perfect dime +22 yds", "Picked off", IQ check, release time), and there's a rewind ("Read it again").
+  - **Practice mode:** opponents (e.g. GAMR vs Pacific), real play calls (e.g. "Snag / Spacing · Gun Bunch Right"), receiver assignments with route art.
+  - **Promo clips exist:** "Who's Open" (12s), "Bleacher Stomp" (12s), "On the Clock" (10s), "Read It Again – Cinematic Rewind" (16s).
+  - Tagline style: "Can you read the defense? Five snaps. One QB rating. Play free."
+- Business priority: YouTube/shorts reach is the funnel; GAMR subscribers are the business. Content should teach or test football IQ and route people to GAMR when it fits naturally.
+
+## Signature format: "I mapped out every…"
+- Hook formula: "I mapped out every [players/passes/recruits] [born in X / from Y] to see [which part / who / what] produces the most."
+- 9:16, ~60–80s, about 150–210 spoken words.
+- Beats: hook → the big number → the leader → **the twist** (small town, per-capita, team that's missing them) → star names with places → closing question ("Comment your state, I'll map it next").
+- Every script needs a twist a viewer would repeat. Predictable answers (e.g. "short passes complete most") must be flipped with a second stat.
+- Delivered as a read-off script: **bold** = punch, … = beat, (pause) = breath, plus a pronunciation table and a fact sheet.
+
+## Daily five
+- Five new scripts every day, saved to `RB1/Scripts_To_Record/Daily/YYYY-MM-DD_Daily_Five.md`.
+- Mix: 2–3 birthplace or region maps (states, cities, area codes, schools), 1 analytics map (nflverse play-by-play), 1 culture or crossover topic, and 1 GAMR tie-in (teach a read → "play GAMR Daily").
+- Don't repeat a topic already in `RB1/Published/` or `RB1/Scripts_To_Record/`.
+
+## Accuracy rules (non-negotiable)
+- Every number comes from data pulled that day, never from memory. Show the counting rule (born vs hometown, roster date, what's excluded).
+- Birthplace: prefer the Wikipedia/Wikidata birthplace; ESPN `birthPlace` is often a hometown. Match by **name + team** (watch duplicate names like DeVonta Smith). Exclude conflicts instead of guessing.
+- Sources:
+  - ESPN roster API: `site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{id}/roster`, team ids 1–30, 33, 34. Has headshots.
+  - nflverse play-by-play: `github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{season}.parquet`
+  - Wikipedia roster templates and Wikidata.
+- Respect site blocks and rate limits: no 247Sports, PFR, MaxPreps, On3 or Pexels scraping; Wikimedia only with UA "rb1-research/1.0 (data video)" and slow pacing.
+- Faces only from captioned or official sources (ESPN headshots, Wikidata P18, user-supplied). Never identify people by face.
+- No copyrighted music or game film in edits. User clips are muted under the VO and must not change pacing. Credit CC images in `Data/credits.md`.
+
+## Look and edit pipeline
+- Colors: gold #FDCB29, white #FDFDFD, black #070707. Fonts: Archivo Italic 900 + JetBrains Mono.
+- "The video can't be static, forever moving." Faces as pins from the first frame. Flash cuts, camera flights, motion blur, shakes, yellow-keyword captions.
+- Pipeline:
+  1. Script.
+  2. Robert records (WAV + transcript).
+  3. Cut, then voice chain: highpass 80 → compressor → +2dB @3.5k → loudnorm −14.
+  4. Playwright + d3 animation keyed to word timestamps.
+  5. SFX: max 4 RB1 pack hits.
+  6. Mux at −14 LUFS.
+- Library: `RB1/Published/NN_Name/{FINAL,Script,Captions,Data}`.
+
+## Open questions to keep current
+- "Muse": a tool Robert uses daily. Record what it is and how it fits once confirmed.
+- Current subscriber count and platform split (YouTube vs TikTok/IG), so the daily plan can track pace to 1M.
