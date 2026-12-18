@@ -14,7 +14,7 @@ description: Robert Burns / RB1 content studio — brand, goals, products (GAMR,
   - **Daily:** 5 snaps per day, one QB rating. Max rating is **158.3**, the same as the NFL passer rating.
   - **Gameplay:** 3D field. Read the defense (front + coverage), pick your receiver (numbered 1–4, C = RB), choose bullet or lob, beat the pocket clock. Results are graded ("Perfect dime +22 yds", "Picked off", IQ check, release time), and there's a rewind ("Read it again").
   - **Practice mode:** opponents (e.g. GAMR vs Pacific), real play calls (e.g. "Snag / Spacing · Gun Bunch Right"), receiver assignments with route art.
-  - **Promo clips exist:** "Who's Open" (12s), "Bleacher Stomp" (12s), "On the Clock" (10s), "Read It Again – Cinematic Rewind" (16s).
+  - **GAMR showcase clips are saved in the skill:** `assets/gamr_clips/` (Who's Open ×3 music beds, On the Clock 9:16 + 16:9, Read It Again 9:16 + 16:9). Read `assets/gamr_clips/catalog.md` for beat timings and which clip goes where.
   - Tagline style: "Can you read the defense? Five snaps. One QB rating. Play free."
 - Business priority: GAMR subscribers are the goal; Shorts/Reels reach is the funnel. Most videos should teach or test a football read and end on a GAMR action ("Comment your rating", "Play today's 5 snaps").
 - **Muse** is Meta's AI assistant app, connected to Instagram. Robert uses it for in-Instagram jobs (captions, replies). Data pulls, verified scripts, edits and this playbook stay here.
@@ -53,6 +53,11 @@ description: Robert Burns / RB1 content studio — brand, goals, products (GAMR,
   5. SFX: max 4 RB1 pack hits.
   6. Mux at −14 LUFS.
 - Library: `RB1/Published/NN_Name/{FINAL,Script,Captions,Data}`.
+
+## GAMR in every video
+- Every map Short ends with a 2–3s app cameo after the payoff: the end card from `assets/gamr_clips/08_original_whos_open_12s_9x16.mp4` (8.7–11.5s) or the "Your turn" card from 09 (7.5–10s). Muted under the VO, with the CTA "Play today's 5 snaps free — playgamr.com/daily".
+- On 1–2 football-IQ videos a day (coverages, the pass map, reads), weave the clip in mid-video instead. Use 10 "Read It Again", 1.4–10.8s.
+- Never put a full app segment mid-video in a birthplace or map Short, because it hurts retention.
 
 ## Open questions to keep current
 - Whether GAMR has a trackable link or promo code per video, to see which videos convert.
