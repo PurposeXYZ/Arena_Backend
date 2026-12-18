@@ -7,7 +7,7 @@ description: Robert Burns / RB1 content studio — brand, goals, products (GAMR,
 
 ## Who and what
 - **Robert Burns (RB1 / Robert Burns Show)**: football creator. He posts daily content and runs a weekly football class where they talk ball (the "RB1 school").
-- **Goal: 1,000,000 GAMR subscribers in 6 months** (set Dec 2026, so by about June 2027). That's about 5,500 new GAMR sign-ups a day. Content is the funnel: judge every video by whether it sends people to playgamr.com/daily, not just by views.
+- **Goal: 1,000,000 GAMR subscribers in 6 months** (set Dec 2026, so by about June 2027). **Baseline: 54 subscribers on Dec 18, 2026.** That means growing about 5× every month (doubling roughly every 13 days). Monthly checkpoints: ~280 (Jan 18), ~1,400 (Feb 18), ~7,400 (Mar 18), ~38K (Apr 18), ~195K (May 18), 1M (Jun 18). Compare against the checkpoint whenever growth comes up. Content is the funnel: judge every video by whether it sends people to playgamr.com/daily, not just by views.
 - **GAMR (Play GAMR / GAMR Daily)**: Robert's football IQ game, on the web at **playgamr.com/daily** and as an app.
   - **Daily:** 5 snaps per day, one QB rating. Max rating is **158.3**, the same as the NFL passer rating.
   - **Gameplay:** 3D field. Read the defense (front + coverage), pick your receiver (numbered 1–4, C = RB), choose bullet or lob, beat the pocket clock. Results are graded ("Perfect dime +22 yds", "Picked off", IQ check, release time), and there's a rewind ("Read it again").
@@ -53,5 +53,5 @@ description: Robert Burns / RB1 content studio — brand, goals, products (GAMR,
 - Library: `RB1/Published/NN_Name/{FINAL,Script,Captions,Data}`.
 
 ## Open questions to keep current
-- Current GAMR subscriber count, and whether "subscriber" means free sign-up or paid, so the daily plan can track pace to 1M.
+- Whether "subscriber" means free sign-up or paid.
 - Whether GAMR has a trackable link or promo code per video, to see which videos convert.
