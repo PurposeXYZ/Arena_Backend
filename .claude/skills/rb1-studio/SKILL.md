@@ -78,6 +78,9 @@ adeclip,highpass=f=75,lowpass=f=16500,afftdn=nf=-50:nr=12:tn=1,bass=g=1.5:f=120:
 ## GAMR in every video
 - Every map Short ends with a 2–3s app cameo after the payoff: the end card from `assets/gamr_clips/08_original_whos_open_12s_9x16.mp4` (8.7–11.5s) or the "Your turn" card from 09 (7.5–10s). Muted under the VO, with the CTA "Play today's 5 snaps free — playgamr.com/daily".
 - On 1–2 football-IQ videos a day (coverages, the pass map, reads), weave the clip in mid-video instead. Use 10 "Read It Again", 1.4–10.8s.
+- **Comment-keyword CTA (approved Dec 19 2026):** "If you want football IQ like theirs… comment **GAMR**… and I'll send you the link to train it free. And follow so you can tell me which team to map next."
+  - Bridge into it from a football-IQ fact in the data (e.g. transfers learning a new playbook).
+  - It needs an Instagram auto-DM (Meta automation or ManyChat, keyword GAMR → playgamr.com/daily). On YouTube and TikTok, pin the link in a comment instead.
 - Never put a full app segment mid-video in a birthplace or map Short, because it hurts retention.
 
 ## Open questions to keep current
