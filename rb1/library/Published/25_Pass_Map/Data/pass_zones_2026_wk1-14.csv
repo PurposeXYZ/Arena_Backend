@@ -1,0 +1,13 @@
+depth,pass_location,attempts,completion_pct,int_pct,epa_per_att,yards_per_att
+Behind LOS,left,1080,78.2,0.4,-0.143,4.619
+Behind LOS,middle,231,48.9,1.7,-0.395,2.338
+Behind LOS,right,1154,77.4,0.4,-0.145,4.281
+Short 0-9,left,2372,70.6,1.4,0.081,5.874
+Short 0-9,middle,1470,73.1,2.2,0.121,6.584
+Short 0-9,right,2696,69.9,1.2,0.095,5.764
+Intermediate 10-19,left,1010,51.3,3.9,0.254,9.111
+Intermediate 10-19,middle,844,63.7,4.1,0.487,11.582
+Intermediate 10-19,right,1034,51.4,3.8,0.247,8.947
+Deep 20+,left,605,34.7,5.1,0.307,11.423
+Deep 20+,middle,317,41.0,7.3,0.483,14.11
+Deep 20+,right,682,35.6,4.4,0.372,12.132

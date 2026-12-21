@@ -1,0 +1,360 @@
+[
+ {
+  "pos": "QB",
+  "n": "Devon Dampier",
+  "id": "5105849",
+  "home": "Phoenix, AZ",
+  "city": "Phoenix",
+  "st": "AZ",
+  "country": "USA",
+  "yr": "Senior",
+  "hs": null,
+  "ll": [
+   -112.090132,
+   33.572154
+  ]
+ },
+ {
+  "pos": "RB",
+  "n": "Wayshawn Parker",
+  "id": "5173431",
+  "home": "Richmond, CA",
+  "city": "Richmond",
+  "st": "CA",
+  "country": "USA",
+  "yr": "Junior",
+  "hs": null,
+  "ll": [
+   -122.360609,
+   37.952278
+  ]
+ },
+ {
+  "pos": "WR",
+  "n": "Ricky Johnson",
+  "id": "5132652",
+  "home": "Warner Robins, GA",
+  "city": "Warner Robins",
+  "st": "GA",
+  "country": "USA",
+  "yr": "Sophomore",
+  "hs": null,
+  "ll": [
+   -83.653936,
+   32.597096
+  ]
+ },
+ {
+  "pos": "WR",
+  "n": "Braden Pegan",
+  "id": "4869422",
+  "home": "San Juan Capistrano, CA",
+  "city": "San Juan Capistrano",
+  "st": "CA",
+  "country": "USA",
+  "yr": "Senior",
+  "hs": null,
+  "ll": [
+   -117.654388,
+   33.500889
+  ]
+ },
+ {
+  "pos": "TE",
+  "n": "Noah Bennee",
+  "id": "4900351",
+  "home": "Holladay, UT",
+  "city": "Holladay",
+  "st": "UT",
+  "country": "USA",
+  "yr": "Senior",
+  "hs": null,
+  "ll": [
+   -111.822697,
+   40.659924
+  ]
+ },
+ {
+  "pos": "LG",
+  "n": "Roger Alderman",
+  "id": "4972248",
+  "home": "Sonora, CA",
+  "city": "Sonora",
+  "st": "CA",
+  "country": "USA",
+  "yr": "Senior",
+  "hs": null,
+  "ll": [
+   -120.382755,
+   37.981707
+  ]
+ },
+ {
+  "pos": "C",
+  "n": "Alex Harrison",
+  "id": "4432235",
+  "home": "Bountiful, UT",
+  "city": "Bountiful",
+  "st": "UT",
+  "country": "USA",
+  "yr": "Senior",
+  "hs": null,
+  "ll": [
+   -111.8612,
+   40.872483
+  ]
+ },
+ {
+  "pos": "RG",
+  "n": "Keith Olson",
+  "id": "4832817",
+  "home": "Napavine, WA",
+  "city": "Napavine",
+  "st": "WA",
+  "country": "USA",
+  "yr": "Senior",
+  "hs": null,
+  "ll": [
+   -122.902031,
+   46.586796
+  ]
+ },
+ {
+  "pos": "RT",
+  "n": "Cedric Jefferson",
+  "id": "5172606",
+  "home": "Temecula, CA",
+  "city": "Temecula",
+  "st": "CA",
+  "country": "USA",
+  "yr": "Junior",
+  "hs": null,
+  "ll": [
+   -117.131734,
+   33.493073
+  ]
+ },
+ {
+  "pos": "EDGE",
+  "n": "Ethan Day",
+  "id": "5152199",
+  "home": "Ripon, CA",
+  "city": "Ripon",
+  "st": "CA",
+  "country": "USA",
+  "yr": "Junior",
+  "hs": null,
+  "ll": [
+   -121.130373,
+   37.742007
+  ]
+ },
+ {
+  "pos": "DT",
+  "n": "Jireh Moe",
+  "id": "5215636",
+  "home": "Westminster, CA",
+  "city": "Westminster",
+  "st": "CA",
+  "country": "USA",
+  "yr": "Sophomore",
+  "hs": null,
+  "ll": [
+   -117.993868,
+   33.752292
+  ]
+ },
+ {
+  "pos": "DT",
+  "n": "Pupu Sepulona",
+  "id": "5258445",
+  "home": "Kalihi, HI",
+  "city": "Kalihi",
+  "st": "HI",
+  "country": "USA",
+  "yr": "Sophomore",
+  "hs": null,
+  "ll": [
+   -157.8722,
+   21.3317
+  ]
+ },
+ {
+  "pos": "EDGE",
+  "n": "Lance Holtzclaw",
+  "id": "4816097",
+  "home": "Boston, MA",
+  "city": "Boston",
+  "st": "MA",
+  "country": "USA",
+  "yr": "Senior",
+  "hs": null,
+  "ll": [
+   -71.018253,
+   42.338551
+  ]
+ },
+ {
+  "pos": "LB",
+  "n": "Trey Reynolds",
+  "id": "4597311",
+  "home": "Queen Creek, AZ",
+  "city": "Queen Creek",
+  "st": "AZ",
+  "country": "USA",
+  "yr": "Senior",
+  "hs": null,
+  "ll": [
+   -111.613319,
+   33.239425
+  ]
+ },
+ {
+  "pos": "LB",
+  "n": "Johnathan Hall",
+  "id": "5078818",
+  "home": "Katy, TX",
+  "city": "Katy",
+  "st": "TX",
+  "country": "USA",
+  "yr": "Senior",
+  "hs": null,
+  "ll": [
+   -95.840711,
+   29.790915
+  ]
+ },
+ {
+  "pos": "CB",
+  "n": "Elijah Davis",
+  "id": "4808760",
+  "home": "Winter Haven, FL",
+  "city": "Winter Haven",
+  "st": "FL",
+  "country": "USA",
+  "yr": "Senior",
+  "hs": null,
+  "ll": [
+   -81.732743,
+   28.045836
+  ]
+ },
+ {
+  "pos": "CB",
+  "n": "James Chenault Jr.",
+  "id": "5147164",
+  "home": "Orlando, FL",
+  "city": "Orlando",
+  "st": "FL",
+  "country": "USA",
+  "yr": "Junior",
+  "hs": null,
+  "ll": [
+   -81.254805,
+   28.40865
+  ]
+ },
+ {
+  "pos": "NB",
+  "n": "Jackson Bennee",
+  "id": "5219991",
+  "home": "Holladay, UT",
+  "city": "Holladay",
+  "st": "UT",
+  "country": "USA",
+  "yr": "Junior",
+  "hs": null,
+  "ll": [
+   -111.822697,
+   40.659924
+  ]
+ },
+ {
+  "pos": "FS",
+  "n": "Rabbit Evans",
+  "id": "5219993",
+  "home": "Jacksonville, FL",
+  "city": "Jacksonville",
+  "st": "FL",
+  "country": "USA",
+  "yr": "Senior",
+  "hs": null,
+  "ll": [
+   -81.661603,
+   30.336864
+  ]
+ },
+ {
+  "pos": "SS",
+  "n": "Nate Ritchie",
+  "id": "4430691",
+  "home": "Cedar Hills, UT",
+  "city": "Cedar Hills",
+  "st": "UT",
+  "country": "USA",
+  "yr": "Senior",
+  "hs": null,
+  "ll": [
+   -111.754266,
+   40.412028
+  ]
+ },
+ {
+  "pos": "K",
+  "n": "Dillon Curtis",
+  "id": "5257815",
+  "home": "Murray, UT",
+  "city": "Murray",
+  "st": "UT",
+  "country": "USA",
+  "yr": "Sophomore",
+  "hs": null,
+  "ll": [
+   -111.886568,
+   40.650654
+  ]
+ },
+ {
+  "pos": "P",
+  "n": "Orion Phillips",
+  "id": "5166220",
+  "home": "Sandringham, Australia",
+  "city": "Sandringham",
+  "st": "VIC",
+  "country": "Australia",
+  "yr": "Junior",
+  "hs": null,
+  "ll": [
+   144.9967,
+   -37.95
+  ]
+ },
+ {
+  "pos": "WR",
+  "n": "Creed Whittemore",
+  "id": "4871040",
+  "home": "Gainesville, FL",
+  "city": "Gainesville",
+  "st": "FL",
+  "country": "USA",
+  "yr": "RS JR",
+  "ll": [
+   -82.346793,
+   29.679537
+  ]
+ },
+ {
+  "pos": "LT",
+  "n": "Zereoue Williams",
+  "id": "4701308",
+  "home": "Phoenix, AZ",
+  "city": "Phoenix",
+  "st": "AZ",
+  "country": "USA",
+  "yr": "GR",
+  "ll": [
+   -112.090132,
+   33.572154
+  ]
+ }
+]

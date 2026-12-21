@@ -1,0 +1,1082 @@
+[
+{
+"n": "Harold Perkins Jr.",
+"id": "4685502",
+"team": "Atlanta Falcons",
+"pos": "LB",
+"city": "New Orleans",
+"region": "New Orleans metro",
+"ll": [
+-89.934502,
+30.05342
+]
+},
+{
+"n": "Maason Smith",
+"id": "4431567",
+"team": "Atlanta Falcons",
+"pos": "DT",
+"city": "Houma",
+"region": "Bayou (Houma\u2013Thibodaux)",
+"ll": [
+-90.708023,
+29.578681
+]
+},
+{
+"n": "Keon Coleman",
+"id": "4635008",
+"team": "Buffalo Bills",
+"pos": "WR",
+"city": "Opelousas",
+"region": "Acadiana",
+"ll": [
+-92.081654,
+30.524897
+]
+},
+{
+"n": "Lloyd Cushenberry III",
+"id": "4035448",
+"team": "Buffalo Bills",
+"pos": "C",
+"city": "Carville",
+"region": "Baton Rouge area",
+"ll": [
+-91.0712,
+30.2185
+]
+},
+{
+"n": "O'Cyrus Torrence",
+"id": "4428696",
+"team": "Buffalo Bills",
+"pos": "G",
+"city": "Hammond",
+"region": "Florida Parishes (Hammond)",
+"ll": [
+-90.456493,
+30.50565
+]
+},
+{
+"n": "Ed Oliver",
+"id": "4039303",
+"team": "Buffalo Bills",
+"pos": "DT",
+"city": "Marksville",
+"region": "Central (Alexandria)",
+"ll": [
+-92.065119,
+31.125431
+]
+},
+{
+"n": "Tre'Davious White",
+"id": "3042717",
+"team": "Buffalo Bills",
+"pos": "CB",
+"city": "Shreveport",
+"region": "North Louisiana",
+"ll": [
+-93.792193,
+32.466879
+]
+},
+{
+"n": "Phidarian Mathis",
+"id": "4241468",
+"team": "Buffalo Bills",
+"pos": "DT",
+"city": "Wisner",
+"region": "North Louisiana",
+"ll": [
+-91.65509,
+31.980428
+]
+},
+{
+"n": "Zavion Thomas",
+"id": "4869748",
+"team": "Chicago Bears",
+"pos": "WR",
+"city": "Woodmere",
+"region": "New Orleans metro",
+"ll": [
+-90.077427,
+29.838725
+]
+},
+{
+"n": "Jeffery Simmons",
+"id": "4035369",
+"team": "Chicago Bears",
+"pos": "DT",
+"city": "Jena",
+"region": "Central (Alexandria)",
+"ll": [
+-92.128582,
+31.690215
+]
+},
+{
+"n": "Ja'Marr Chase",
+"id": "4362628",
+"team": "Cincinnati Bengals",
+"pos": "WR",
+"city": "Harvey",
+"region": "New Orleans metro",
+"ll": [
+-90.06641,
+29.888796
+]
+},
+{
+"n": "Josh Newton",
+"id": "4365319",
+"team": "Cincinnati Bengals",
+"pos": "CB",
+"city": "Monroe",
+"region": "North Louisiana",
+"ll": [
+-92.07718,
+32.518986
+]
+},
+{
+"n": "Dylan Sampson",
+"id": "5081397",
+"team": "Cleveland Browns",
+"pos": "RB",
+"city": "Baton Rouge",
+"region": "Baton Rouge area",
+"ll": [
+-91.133166,
+30.440443
+]
+},
+{
+"n": "Grant Delpit",
+"id": "4242208",
+"team": "Cleveland Browns",
+"pos": "S",
+"city": "New Orleans",
+"region": "New Orleans metro",
+"ll": [
+-89.934502,
+30.05342
+]
+},
+{
+"n": "Camden Brown",
+"id": "4808759",
+"team": "Dallas Cowboys",
+"pos": "WR",
+"city": "Monroe",
+"region": "North Louisiana",
+"ll": [
+-92.07718,
+32.518986
+]
+},
+{
+"n": "CeeDee Lamb",
+"id": "4241389",
+"team": "Dallas Cowboys",
+"pos": "WR",
+"city": "Opelousas",
+"region": "Acadiana",
+"ll": [
+-92.081654,
+30.524897
+]
+},
+{
+"n": "Dak Prescott",
+"id": "2577417",
+"team": "Dallas Cowboys",
+"pos": "QB",
+"city": "Sulphur",
+"region": "Southwest (Lake Charles)",
+"ll": [
+-93.356343,
+30.229792
+]
+},
+{
+"n": "KaVontae Turpin",
+"id": "3676833",
+"team": "Dallas Cowboys",
+"pos": "WR",
+"city": "Monroe",
+"region": "North Louisiana",
+"ll": [
+-92.07718,
+32.518986
+]
+},
+{
+"n": "Tyler Badie",
+"id": "4362748",
+"team": "Denver Broncos",
+"pos": "RB",
+"city": "New Orleans",
+"region": "New Orleans metro",
+"ll": [
+-89.934502,
+30.05342
+]
+},
+{
+"n": "Malcolm Roach",
+"id": "4039064",
+"team": "Denver Broncos",
+"pos": "DT",
+"city": "Baton Rouge",
+"region": "Baton Rouge area",
+"ll": [
+-91.133166,
+30.440443
+]
+},
+{
+"n": "Sai'vion Jones",
+"id": "4603189",
+"team": "Denver Broncos",
+"pos": "DE",
+"city": "Vacherie",
+"region": "New Orleans metro",
+"ll": [
+-90.7173,
+29.9658
+]
+},
+{
+"n": "Tay Martin",
+"id": "4245144",
+"team": "Detroit Lions",
+"pos": "WR",
+"city": "Houma",
+"region": "Bayou (Houma\u2013Thibodaux)",
+"ll": [
+-90.708023,
+29.578681
+]
+},
+{
+"n": "Tyrus Wheat",
+"id": "4689333",
+"team": "Detroit Lions",
+"pos": "LB",
+"city": "Amite",
+"region": "Florida Parishes (Hammond)",
+"ll": [
+-90.5087,
+30.7266
+]
+},
+{
+"n": "Devin White",
+"id": "4035434",
+"team": "Detroit Lions",
+"pos": "LB",
+"city": "Springhill",
+"region": "North Louisiana",
+"ll": [
+-93.461511,
+33.001934
+]
+},
+{
+"n": "Damone Clark",
+"id": "4362636",
+"team": "Detroit Lions",
+"pos": "LB",
+"city": "New Orleans",
+"region": "New Orleans metro",
+"ll": [
+-89.934502,
+30.05342
+]
+},
+{
+"n": "Barryn Sorrell",
+"id": "4683643",
+"team": "Green Bay Packers",
+"pos": "DE",
+"city": "New Orleans",
+"region": "New Orleans metro",
+"ll": [
+-89.934502,
+30.05342
+]
+},
+{
+"n": "Zach Bako-Bewele",
+"id": "4240435",
+"team": "Green Bay Packers",
+"pos": "OT",
+"city": "Baton Rouge",
+"region": "Baton Rouge area",
+"ll": [
+-91.133166,
+30.440443
+]
+},
+{
+"n": "Edgerrin Cooper",
+"id": "4430438",
+"team": "Green Bay Packers",
+"pos": "LB",
+"city": "Covington",
+"region": "New Orleans metro",
+"ll": [
+-90.111826,
+30.480184
+]
+},
+{
+"n": "Tyjae Spears",
+"id": "4428557",
+"team": "Tennessee Titans",
+"pos": "RB",
+"city": "Hammond",
+"region": "Florida Parishes (Hammond)",
+"ll": [
+-90.456493,
+30.50565
+]
+},
+{
+"n": "Sedrick Van Pran-Granger",
+"id": "4430815",
+"team": "Indianapolis Colts",
+"pos": "C",
+"city": "New Orleans",
+"region": "New Orleans metro",
+"ll": [
+-89.934502,
+30.05342
+]
+},
+{
+"n": "Tahj Chambers",
+"id": "4692638",
+"team": "Indianapolis Colts",
+"pos": "LB",
+"city": "New Orleans",
+"region": "New Orleans metro",
+"ll": [
+-89.934502,
+30.05342
+]
+},
+{
+"n": "Jerry Tillery",
+"id": "3863182",
+"team": "Indianapolis Colts",
+"pos": "DT",
+"city": "Shreveport",
+"region": "North Louisiana",
+"ll": [
+-93.792193,
+32.466879
+]
+},
+{
+"n": "Shemar Bartholomew",
+"id": "4371336",
+"team": "Indianapolis Colts",
+"pos": "CB",
+"city": "New Orleans",
+"region": "New Orleans metro",
+"ll": [
+-89.934502,
+30.05342
+]
+},
+{
+"n": "Kenneth Harris",
+"id": "4685970",
+"team": "Indianapolis Colts",
+"pos": "CB",
+"city": "Columbia",
+"region": "North Louisiana",
+"ll": [
+-92.076434,
+32.102102
+]
+},
+{
+"n": "Cyrus Allen",
+"id": "4912218",
+"team": "Kansas City Chiefs",
+"pos": "WR",
+"city": "New Orleans",
+"region": "New Orleans metro",
+"ll": [
+-89.934502,
+30.05342
+]
+},
+{
+"n": "Garrett Nussmeier",
+"id": "4567747",
+"team": "Kansas City Chiefs",
+"pos": "QB",
+"city": "Lake Charles",
+"region": "Southwest (Lake Charles)",
+"ll": [
+-93.210835,
+30.19902
+]
+},
+{
+"n": "Kristian Fulton",
+"id": "4035433",
+"team": "Kansas City Chiefs",
+"pos": "CB",
+"city": "New Orleans",
+"region": "New Orleans metro",
+"ll": [
+-89.934502,
+30.05342
+]
+},
+{
+"n": "Melvin Smith Jr.",
+"id": "5278708",
+"team": "Kansas City Chiefs",
+"pos": "CB",
+"city": "Bossier City",
+"region": "North Louisiana",
+"ll": [
+-93.655426,
+32.523674
+]
+},
+{
+"n": "L'Jarius Sneed",
+"id": "4040432",
+"team": "Kansas City Chiefs",
+"pos": "CB",
+"city": "Minden",
+"region": "North Louisiana",
+"ll": [
+-93.272754,
+32.619146
+]
+},
+{
+"n": "DeShon Singleton",
+"id": "5081093",
+"team": "Kansas City Chiefs",
+"pos": "S",
+"city": "Greensburg",
+"region": "Florida Parishes (Hammond)",
+"ll": [
+-90.669859,
+30.82964
+]
+},
+{
+"n": "Jack Bech",
+"id": "4603186",
+"team": "Las Vegas Raiders",
+"pos": "WR",
+"city": "Lafayette",
+"region": "Acadiana",
+"ll": [
+-92.028058,
+30.2056
+]
+},
+{
+"n": "Major Burns",
+"id": "4429036",
+"team": "Miami Dolphins",
+"pos": "S",
+"city": "Baton Rouge",
+"region": "Baton Rouge area",
+"ll": [
+-91.133166,
+30.440443
+]
+},
+{
+"n": "Will Sheppard",
+"id": "4608679",
+"team": "Miami Dolphins",
+"pos": "WR",
+"city": "Ruston",
+"region": "North Louisiana",
+"ll": [
+-92.635327,
+32.532986
+]
+},
+{
+"n": "Justin Jefferson",
+"id": "4262921",
+"team": "Minnesota Vikings",
+"pos": "WR",
+"city": "St. Rose",
+"region": "New Orleans metro",
+"ll": [
+-90.3226,
+29.9469
+]
+},
+{
+"n": "Da'Veawn Armstead",
+"id": "4705513",
+"team": "Minnesota Vikings",
+"pos": "CB",
+"city": "Baton Rouge",
+"region": "Baton Rouge area",
+"ll": [
+-91.133166,
+30.440443
+]
+},
+{
+"n": "Odell Beckham Jr.",
+"id": "16733",
+"team": "Minnesota Vikings",
+"pos": "WR",
+"city": "Baton Rouge",
+"region": "Baton Rouge area",
+"ll": [
+-91.133166,
+30.440443
+]
+},
+{
+"n": "Will Campbell",
+"id": "4685298",
+"team": "New England Patriots",
+"pos": "OT",
+"city": "Monroe",
+"region": "North Louisiana",
+"ll": [
+-92.07718,
+32.518986
+]
+},
+{
+"n": "Channing Canada",
+"id": "4688779",
+"team": "New England Patriots",
+"pos": "CB",
+"city": "Boutte",
+"region": "New Orleans metro",
+"ll": [
+-90.38876,
+29.887384
+]
+},
+{
+"n": "Marcus Jones",
+"id": "4241720",
+"team": "New England Patriots",
+"pos": "CB",
+"city": "Baton Rouge",
+"region": "Baton Rouge area",
+"ll": [
+-91.133166,
+30.440443
+]
+},
+{
+"n": "Travis Etienne Jr.",
+"id": "4239996",
+"team": "New Orleans Saints",
+"pos": "RB",
+"city": "Jennings",
+"region": "Acadiana",
+"ll": [
+-92.658295,
+30.223978
+]
+},
+{
+"n": "Decamerion Richardson",
+"id": "4605498",
+"team": "New Orleans Saints",
+"pos": "CB",
+"city": "Cullen",
+"region": "North Louisiana",
+"ll": [
+-93.446542,
+32.967708
+]
+},
+{
+"n": "Colby Wooden",
+"id": "4567224",
+"team": "New Orleans Saints",
+"pos": "DT",
+"city": "New Orleans",
+"region": "New Orleans metro",
+"ll": [
+-89.934502,
+30.05342
+]
+},
+{
+"n": "Dalen Cambre",
+"id": "4570296",
+"team": "New York Giants",
+"pos": "WR",
+"city": "Youngsville",
+"region": "Acadiana",
+"ll": [
+-91.996506,
+30.095751
+]
+},
+{
+"n": "Malik Nabers",
+"id": "4595348",
+"team": "New York Giants",
+"pos": "WR",
+"city": "Lafayette",
+"region": "Acadiana",
+"ll": [
+-92.028058,
+30.2056
+]
+},
+{
+"n": "Ar'Darius Washington",
+"id": "4362492",
+"team": "New York Giants",
+"pos": "S",
+"city": "Shreveport",
+"region": "North Louisiana",
+"ll": [
+-93.792193,
+32.466879
+]
+},
+{
+"n": "Jarrick Bernard-Converse",
+"id": "4361834",
+"team": "New York Giants",
+"pos": "CB",
+"city": "Baton Rouge",
+"region": "Baton Rouge area",
+"ll": [
+-91.133166,
+30.440443
+]
+},
+{
+"n": "Dontae Fleming",
+"id": "4565297",
+"team": "New York Giants",
+"pos": "WR",
+"city": "LaPlace",
+"region": "New Orleans metro",
+"ll": [
+-90.4815,
+30.0669
+]
+},
+{
+"n": "Max Mitchell",
+"id": "4373656",
+"team": "New York Jets",
+"pos": "OT",
+"city": "Monroe",
+"region": "North Louisiana",
+"ll": [
+-92.07718,
+32.518986
+]
+},
+{
+"n": "Jordan Clark",
+"id": "4429411",
+"team": "New York Jets",
+"pos": "CB",
+"city": "Baton Rouge",
+"region": "Baton Rouge area",
+"ll": [
+-91.133166,
+30.440443
+]
+},
+{
+"n": "DeVonta Smith",
+"id": "4241478",
+"team": "Philadelphia Eagles",
+"pos": "WR",
+"city": "Amite",
+"region": "Florida Parishes (Hammond)",
+"ll": [
+-90.5087,
+30.7266
+]
+},
+{
+"n": "Andre' Sam",
+"id": "4250510",
+"team": "Philadelphia Eagles",
+"pos": "S",
+"city": "Iowa",
+"region": "Southwest (Lake Charles)",
+"ll": [
+-93.013028,
+30.241367
+]
+},
+{
+"n": "Dontayvion Wicks",
+"id": "4428850",
+"team": "Philadelphia Eagles",
+"pos": "WR",
+"city": "Plaquemine",
+"region": "Baton Rouge area",
+"ll": [
+-91.243812,
+30.283156
+]
+},
+{
+"n": "Wydett Williams Jr.",
+"id": "5099542",
+"team": "Arizona Cardinals",
+"pos": "S",
+"city": "Lake Providence",
+"region": "North Louisiana",
+"ll": [
+-91.175232,
+32.801973
+]
+},
+{
+"n": "Kaleb Proctor",
+"id": "5084514",
+"team": "Arizona Cardinals",
+"pos": "DT",
+"city": "Oak Grove",
+"region": "North Louisiana",
+"ll": [
+-91.391173,
+32.862421
+]
+},
+{
+"n": "Demontrey Jacobs",
+"id": "4250935",
+"team": "Arizona Cardinals",
+"pos": "OT",
+"city": "Gonzales",
+"region": "Baton Rouge area",
+"ll": [
+-90.922402,
+30.212739
+]
+},
+{
+"n": "Patrick Queen",
+"id": "4242207",
+"team": "Pittsburgh Steelers",
+"pos": "LB",
+"city": "Ventress",
+"region": "Baton Rouge area",
+"ll": [
+-91.430525,
+30.678922
+]
+},
+{
+"n": "Car'lin Vigers",
+"id": "4917486",
+"team": "Pittsburgh Steelers",
+"pos": "CB",
+"city": "Eunice",
+"region": "Acadiana",
+"ll": [
+-92.419064,
+30.490429
+]
+},
+{
+"n": "Jacoby Windmon",
+"id": "4428909",
+"team": "Pittsburgh Steelers",
+"pos": "LB",
+"city": "Marrero",
+"region": "New Orleans metro",
+"ll": [
+-90.113221,
+29.885726
+]
+},
+{
+"n": "Derius Davis",
+"id": "4362477",
+"team": "Los Angeles Chargers",
+"pos": "WR",
+"city": "St. Francisville",
+"region": "Baton Rouge area",
+"ll": [
+-91.376417,
+30.784234
+]
+},
+{
+"n": "Tre' Harris",
+"id": "4686612",
+"team": "Los Angeles Chargers",
+"pos": "WR",
+"city": "Lafayette",
+"region": "Acadiana",
+"ll": [
+-92.028058,
+30.2056
+]
+},
+{
+"n": "Donte Jackson",
+"id": "3843769",
+"team": "Los Angeles Chargers",
+"pos": "CB",
+"city": "New Orleans",
+"region": "New Orleans metro",
+"ll": [
+-89.934502,
+30.05342
+]
+},
+{
+"n": "Elijah Molden",
+"id": "4243328",
+"team": "Los Angeles Chargers",
+"pos": "CB",
+"city": "New Orleans",
+"region": "New Orleans metro",
+"ll": [
+-89.934502,
+30.05342
+]
+},
+{
+"n": "Garret Wallow",
+"id": "4241807",
+"team": "San Francisco 49ers",
+"pos": "LB",
+"city": "New Orleans",
+"region": "New Orleans metro",
+"ll": [
+-89.934502,
+30.05342
+]
+},
+{
+"n": "Bud Clark",
+"id": "4430262",
+"team": "Seattle Seahawks",
+"pos": "S",
+"city": "Alexandria",
+"region": "Central (Alexandria)",
+"ll": [
+-92.470189,
+31.293449
+]
+},
+{
+"n": "Trey Amos",
+"id": "4574689",
+"team": "Washington Commanders",
+"pos": "CB",
+"city": "New Iberia",
+"region": "Acadiana",
+"ll": [
+-91.820307,
+30.005493
+]
+},
+{
+"n": "Percy Butler",
+"id": "4363097",
+"team": "Washington Commanders",
+"pos": "S",
+"city": "Plaquemine",
+"region": "Baton Rouge area",
+"ll": [
+-91.243812,
+30.283156
+]
+},
+{
+"n": "Amik Robertson",
+"id": "4239694",
+"team": "Washington Commanders",
+"pos": "CB",
+"city": "Thibodaux",
+"region": "Bayou (Houma\u2013Thibodaux)",
+"ll": [
+-90.814578,
+29.794874
+]
+},
+{
+"n": "Trevor Etienne",
+"id": "4685350",
+"team": "Carolina Panthers",
+"pos": "RB",
+"city": "Jennings",
+"region": "Acadiana",
+"ll": [
+-92.658295,
+30.223978
+]
+},
+{
+"n": "Cam Jackson",
+"id": "4687513",
+"team": "Carolina Panthers",
+"pos": "DT",
+"city": "Haynesville",
+"region": "North Louisiana",
+"ll": [
+-93.138141,
+32.966337
+]
+},
+{
+"n": "Brian Thomas Jr.",
+"id": "4432773",
+"team": "Jacksonville Jaguars",
+"pos": "WR",
+"city": "Walker",
+"region": "Baton Rouge area",
+"ll": [
+-90.865623,
+30.486375
+]
+},
+{
+"n": "Davon Godchaux",
+"id": "3115383",
+"team": "Jacksonville Jaguars",
+"pos": "DT",
+"city": "Plaquemine",
+"region": "Baton Rouge area",
+"ll": [
+-91.243812,
+30.283156
+]
+},
+{
+"n": "Cody Ford",
+"id": "3707061",
+"team": "Jacksonville Jaguars",
+"pos": "OT",
+"city": "Pineville",
+"region": "Central (Alexandria)",
+"ll": [
+-92.40893,
+31.342926
+]
+},
+{
+"n": "Austin Trammell",
+"id": "4244856",
+"team": "Jacksonville Jaguars",
+"pos": "WR",
+"city": "Alexandria",
+"region": "Central (Alexandria)",
+"ll": [
+-92.470189,
+31.293449
+]
+},
+{
+"n": "Emery Jones Jr.",
+"id": "4685736",
+"team": "Baltimore Ravens",
+"pos": "OT",
+"city": "Plaquemine",
+"region": "Baton Rouge area",
+"ll": [
+-91.243812,
+30.283156
+]
+},
+{
+"n": "Gage Larvadain",
+"id": "4877203",
+"team": "Baltimore Ravens",
+"pos": "WR",
+"city": "Donaldsonville",
+"region": "Baton Rouge area",
+"ll": [
+-90.992544,
+30.095069
+]
+},
+{
+"n": "Kayshon Boutte",
+"id": "4429022",
+"team": "Houston Texans",
+"pos": "WR",
+"city": "New Iberia",
+"region": "Acadiana",
+"ll": [
+-91.820307,
+30.005493
+]
+},
+{
+"n": "Foster Moreau",
+"id": "3843945",
+"team": "Houston Texans",
+"pos": "TE",
+"city": "New Orleans",
+"region": "New Orleans metro",
+"ll": [
+-89.934502,
+30.05342
+]
+},
+{
+"n": "Nate Thomas",
+"id": "4428656",
+"team": "Houston Texans",
+"pos": "OT",
+"city": "New Orleans",
+"region": "New Orleans metro",
+"ll": [
+-89.934502,
+30.05342
+]
+},
+{
+"n": "Derek Stingley Jr.",
+"id": "4426434",
+"team": "Houston Texans",
+"pos": "CB",
+"city": "Baton Rouge",
+"region": "Baton Rouge area",
+"ll": [
+-91.133166,
+30.440443
+]
+},
+{
+"n": "Austin Deculus",
+"id": "4242229",
+"team": "Houston Texans",
+"pos": "OT",
+"city": "Mamou",
+"region": "Acadiana",
+"ll": [
+-92.417918,
+30.634871
+]
+}
+]

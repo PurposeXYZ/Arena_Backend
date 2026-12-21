@@ -1,0 +1,1950 @@
+[
+{
+"year": 1935,
+"name": "Jay Berwanger",
+"link": "Jay Berwanger",
+"school": "Chicago",
+"pos": "HB",
+"hs": "Dubuque",
+"bp": "Dubuque, Iowa, U.S.",
+"home": "Dubuque",
+"state": "IA",
+"ll": [
+42.498901,
+-90.707258
+],
+"img": "Jay Berwanger.jpg",
+"nofile": [
+"Jay Berwanger.wiki",
+"Jayden Daniels.wiki"
+],
+"cap": "Berwanger at the University of Chicago, early 1930s",
+"pin": "face"
+},
+{
+"year": 1936,
+"name": "Larry Kelley",
+"link": "Larry Kelley",
+"school": "Yale",
+"pos": "End",
+"hs": "Williamsport <br> (Williamsport, Pennsylvania) <br> Peddie <br> (Hightstown, New Jersey)",
+"bp": "Conneaut, Ohio, U.S.",
+"home": "Williamsport",
+"state": "PA",
+"ll": [
+41.240019,
+-77.035591
+],
+"img": "Larry Kelley.png",
+"nofile": [
+"Larry Kelley.wiki"
+],
+"cap": "| college         =",
+"pin": "face"
+},
+{
+"year": 1937,
+"name": "Clint Frank",
+"link": "Clint Frank",
+"school": "Yale",
+"pos": "HB",
+"hs": "Evanston <br> (Evanston, Illinois)",
+"bp": "St. Louis, Missouri, U.S.",
+"home": "Evanston",
+"state": "IL",
+"ll": [
+42.046391,
+-87.694352
+],
+"img": "Clint Frank.jpg",
+"nofile": [
+"Clint Frank.wiki"
+],
+"cap": "Frank at Yale",
+"pin": "face"
+},
+{
+"year": 1938,
+"name": "Davey O'Brien",
+"link": "Davey O'Brien",
+"school": "TCU",
+"pos": "QB",
+"hs": "Woodrow Wilson (Dallas)",
+"bp": "Dallas, Texas, U.S.",
+"home": "Dallas",
+"state": "TX",
+"ll": [
+32.793333,
+-96.766513
+],
+"img": "Davey O'Brien.jpg",
+"nofile": [
+"Davey O'Brien.wiki"
+],
+"cap": "O'Brien {{circa}} 1938",
+"pin": "face"
+},
+{
+"year": 1939,
+"name": "Nile Kinnick",
+"link": "Nile Kinnick",
+"school": "Iowa",
+"pos": "HB",
+"hs": "Adel (Adel, Iowa)<br>Benson (Omaha, Nebraska)",
+"bp": "Adel, Iowa, U.S.",
+"home": "Adel",
+"state": "IA",
+"ll": [
+41.609388,
+-94.012663
+],
+"img": "Nile Kinnick.jpg",
+"nofile": [
+"Nile Kinnick.wiki"
+],
+"cap": "Kinnick {{circa}} 1939",
+"pin": "face"
+},
+{
+"year": 1940,
+"name": "Tom Harmon",
+"link": "Tom Harmon",
+"school": "Michigan",
+"pos": "HB",
+"hs": "Horace Mann <br> (Gary, Indiana)",
+"bp": "Rensselaer, Indiana, U.S.",
+"home": "Gary",
+"state": "IN",
+"ll": [
+41.59074,
+-87.347113
+],
+"img": "Tom Harmon from 1948 Michiganensian.jpg",
+"nofile": [
+"Tom Harmon.wiki"
+],
+"cap": "Harmon {{circa}} 1940",
+"pin": "face"
+},
+{
+"year": 1941,
+"name": "Bruce Smith",
+"link": "Bruce Smith (halfback)",
+"school": "Minnesota",
+"pos": "HB",
+"hs": "Faribault",
+"bp": "Faribault, Minnesota, U.S.",
+"home": "Faribault",
+"state": "MN",
+"ll": [
+44.299709,
+-93.278946
+],
+"img": "Bruce Smith 1943 (cropped).jpg",
+"nofile": [
+"Bruce Smith (halfback).wiki"
+],
+"cap": "Smith in 1943",
+"pin": "face"
+},
+{
+"year": 1942,
+"name": "Frank Sinkwich",
+"link": "Frank Sinkwich",
+"school": "Georgia",
+"pos": "HB",
+"hs": "Chaney",
+"bp": "Starjak, Yugoslavia",
+"home": "Youngstown",
+"state": "OH",
+"ll": [
+41.099095,
+-80.645902
+],
+"img": "Sinkwich bulldogs.jpg",
+"nofile": [
+"Frank Sinkwich.wiki"
+],
+"cap": "Sinkwich, {{circa}} 1942",
+"pin": "face"
+},
+{
+"year": 1943,
+"name": "Angelo Bertelli",
+"link": "Angelo Bertelli",
+"school": "Notre Dame",
+"pos": "QB",
+"hs": "Cathedral <br /> (Springfield, Massachusetts)",
+"bp": "West Springfield, Massachusetts, U.S.",
+"home": "Springfield",
+"state": "MA",
+"ll": [
+42.115454,
+-72.539978
+],
+"img": "Angelo Bertelli 1946.jpg",
+"nofile": [
+"Angelo Bertelli.wiki"
+],
+"cap": "Bertelli {{circa}} 1946",
+"pin": "face"
+},
+{
+"year": 1944,
+"name": "Les Horvath",
+"link": "Les Horvath",
+"school": "Ohio State",
+"pos": "HB",
+"hs": "James Ford Rhodes <br> (Cleveland, Ohio)",
+"bp": "South Bend, Indiana, U.S.",
+"home": "Cleveland",
+"state": "OH",
+"ll": [
+41.478462,
+-81.679435
+],
+"img": "Les horvarth bowman card 1948.jpg",
+"nofile": [
+"Les Horvath.wiki"
+],
+"cap": "Horvath depicted on a Bowman card of 1948",
+"pin": "face"
+},
+{
+"year": 1945,
+"name": "Doc Blanchard",
+"link": "Doc Blanchard",
+"school": "Army",
+"pos": "FB",
+"hs": "Saint Stanislaus",
+"bp": "McColl, South Carolina, U.S.",
+"home": "Bishopville",
+"state": "SC",
+"ll": [
+34.22007,
+-80.24737
+],
+"img": "Doc Blanchard 1947 Howitzer Photo.jpg",
+"nofile": [
+"Doc Blanchard.wiki"
+],
+"cap": "1947 West Point yearbook photo",
+"pin": "face"
+},
+{
+"year": 1946,
+"name": "Glenn Davis",
+"link": "Glenn Davis (halfback)",
+"school": "Army",
+"pos": "HB",
+"hs": "Bonita",
+"bp": "Claremont, California, U.S.",
+"home": "La Verne",
+"state": "CA",
+"ll": [
+34.120521,
+-117.769928
+],
+"img": "Glenn Davis 1947 Howitzer  Photo.jpg",
+"nofile": [
+"Glenn Davis (halfback).wiki"
+],
+"cap": "Davis on the 1947 West Point yearbook",
+"pin": "face"
+},
+{
+"year": 1947,
+"name": "Johnny Lujack",
+"link": "Johnny Lujack",
+"school": "Notre Dame",
+"pos": "QB",
+"hs": "Connellsville",
+"bp": "Connellsville, Pennsylvania, U.S.",
+"home": "Connellsville",
+"state": "PA",
+"ll": [
+40.015901,
+-79.58963
+],
+"img": "Johnny Lujack 1950.jpg",
+"nofile": [
+"John Huarte.wiki",
+"Johnny Rodgers.wiki",
+"John David Crow.wiki"
+],
+"cap": "Lujack {{circa}} 1950",
+"pin": "face"
+},
+{
+"year": 1948,
+"name": "Doak Walker",
+"link": "Doak Walker",
+"school": "SMU",
+"pos": "HB",
+"hs": "Highland Park",
+"bp": "Dallas, Texas, U.S.",
+"home": "Dallas (Highland Park)",
+"state": "TX",
+"ll": [
+32.833,
+-96.795
+],
+"img": "Doak Walker practicing (8679147364) (2) (cropped).jpg",
+"nofile": [
+"Doak Walker.wiki"
+],
+"cap": "Walker in 1948",
+"pin": "face"
+},
+{
+"year": 1949,
+"name": "Leon Hart",
+"link": "Leon Hart",
+"school": "Notre Dame",
+"pos": "End",
+"hs": "Turtle Creek <br> (Turtle Creek, Pennsylvania)",
+"bp": "Pittsburgh, Pennsylvania, U.S.",
+"home": "Turtle Creek",
+"state": "PA",
+"ll": [
+40.408561,
+-79.821466
+],
+"img": "Hart-Leon-1953.jpg",
+"nofile": [
+"Leon Hart.wiki"
+],
+"cap": "Hart at the [[1953 NFL Championship]]",
+"pin": "face"
+},
+{
+"year": 1950,
+"name": "Vic Janowicz",
+"link": "Vic Janowicz",
+"school": "Ohio State",
+"pos": "HB",
+"hs": "Elyria",
+"bp": "Elyria, Ohio, U.S.",
+"home": "Elyria",
+"state": "OH",
+"ll": [
+41.372778,
+-82.108009
+],
+"img": "Vic Janowicz (1952 Makio).png",
+"nofile": [
+"Vic Janowicz.wiki"
+],
+"cap": "Janowicz, circa 1951",
+"pin": "face"
+},
+{
+"year": 1951,
+"name": "Dick Kazmaier",
+"link": "Dick Kazmaier",
+"school": "Princeton",
+"pos": "HB",
+"hs": "Maumee",
+"bp": "Maumee, Ohio, U.S.",
+"home": "Maumee",
+"state": "OH",
+"ll": [
+41.571125,
+-83.66625
+],
+"img": "Dick Kazmaier 1951.jpg",
+"nofile": [
+"Dick Kazmaier.wiki"
+],
+"cap": "Kazmaier, {{Circa|1951}}",
+"pin": "face"
+},
+{
+"year": 1952,
+"name": "Billy Vessels",
+"link": "Billy Vessels",
+"school": "Oklahoma",
+"pos": "HB",
+"hs": "Cleveland",
+"bp": "Cleveland, Oklahoma, U.S.",
+"home": "Cleveland",
+"state": "OK",
+"ll": [
+36.310908,
+-96.47218
+],
+"img": "Billy Vessels.jpg",
+"nofile": [
+"Billy Cannon.wiki",
+"Billy Vessels.wiki",
+"Billy Sims.wiki"
+],
+"cap": "",
+"pin": "face"
+},
+{
+"year": 1953,
+"name": "Johnny Lattner",
+"link": "Johnny Lattner",
+"school": "Notre Dame",
+"pos": "HB",
+"hs": "Fenwick",
+"bp": "Chicago, Illinois, U.S.",
+"home": "Chicago",
+"state": "IL",
+"ll": [
+41.837045,
+-87.684939
+],
+"img": "Johnny Lattner 1953 (2) (a).jpg",
+"nofile": [
+"John Huarte.wiki",
+"Johnny Rodgers.wiki",
+"John David Crow.wiki"
+],
+"cap": "Lattner in 1953",
+"pin": "face"
+},
+{
+"year": 1954,
+"name": "Alan Ameche",
+"link": "Alan Ameche",
+"school": "Wisconsin",
+"pos": "FB",
+"hs": "Bradford (Kenosha)",
+"bp": "Kenosha, Wisconsin, U.S.",
+"home": "Kenosha",
+"state": "WI",
+"ll": [
+42.587526,
+-87.879996
+],
+"img": "Alan Ameche 1960.jpg",
+"nofile": [
+"Alan Ameche.wiki"
+],
+"cap": "Ameche {{circa}} 1960",
+"pin": "face"
+},
+{
+"year": 1955,
+"name": "Howard Cassady",
+"link": "Howard Cassady",
+"school": "Ohio State",
+"pos": "HB",
+"hs": "Central (Columbus)",
+"bp": "Columbus, Ohio, U.S.",
+"home": "Columbus",
+"state": "OH",
+"ll": [
+39.983938,
+-82.984882
+],
+"img": "Howard Cassady (1953 Makio).jpg",
+"nofile": [
+"Howard Cassady.wiki"
+],
+"cap": "Cassady {{circa}} 1953",
+"pin": "face"
+},
+{
+"year": 1956,
+"name": "Paul Hornung",
+"link": "Paul Hornung",
+"school": "Notre Dame",
+"pos": "QB",
+"hs": "Flaget (Louisville)",
+"bp": "Louisville, Kentucky, U.S.",
+"home": "Louisville",
+"state": "KY",
+"ll": [
+38.224728,
+-85.740614
+],
+"img": "1961 Topps 40 Paul Hornung.jpg",
+"nofile": [
+"Paul Hornung.wiki"
+],
+"cap": "Hornung in 1961",
+"pin": "face"
+},
+{
+"year": 1957,
+"name": "John David Crow",
+"link": "John David Crow",
+"school": "Texas A&M",
+"pos": "HB",
+"hs": "Springhill",
+"bp": "Marion, Louisiana, U.S.",
+"home": "Springhill",
+"state": "LA",
+"ll": [
+33.001934,
+-93.461511
+],
+"img": "John David Crow in 2012.jpg",
+"nofile": [
+"John Huarte.wiki",
+"Johnny Rodgers.wiki",
+"John David Crow.wiki"
+],
+"cap": "Crow at [[Kyle Field]] in 2012",
+"pin": "face"
+},
+{
+"year": 1958,
+"name": "Pete Dawkins",
+"link": "Pete Dawkins",
+"school": "Army",
+"pos": "HB",
+"hs": "Cranbrook <br> (Bloomfield Hills, Michigan)",
+"bp": "Royal Oak, Michigan, U.S.",
+"home": "Royal Oak",
+"state": "MI",
+"ll": [
+42.507816,
+-83.15389
+],
+"img": "BG Peter M Dawkins.jpg",
+"nofile": [
+"Pete Dawkins.wiki"
+],
+"cap": "Dawkins {{circa|1983}}",
+"pin": "face"
+},
+{
+"year": 1959,
+"name": "Billy Cannon",
+"link": "Billy Cannon",
+"school": "LSU",
+"pos": "HB",
+"hs": "Istrouma",
+"bp": "Philadelphia, Mississippi, U.S.",
+"home": "Baton Rouge",
+"state": "LA",
+"ll": [
+30.440443,
+-91.133166
+],
+"img": "Cannon 1961 Topps.jpg",
+"nofile": [
+"Billy Cannon.wiki",
+"Billy Vessels.wiki",
+"Billy Sims.wiki"
+],
+"cap": "Cannon on a 1961 trading card",
+"pin": "face"
+},
+{
+"year": 1960,
+"name": "Joe Bellino",
+"link": "Joe Bellino",
+"school": "Navy",
+"pos": "HB",
+"hs": "Winchester",
+"bp": "Winchester, Massachusetts, U.S.",
+"home": "Winchester",
+"state": "MA",
+"ll": [
+42.452752,
+-71.144319
+],
+"img": "Joe Bellino.jpg",
+"nofile": [
+"Joe Burrow.wiki",
+"Joe Bellino.wiki"
+],
+"cap": "Bellino in 2007",
+"pin": "face"
+},
+{
+"year": 1961,
+"name": "Ernie Davis",
+"link": "Ernie Davis",
+"school": "Syracuse",
+"pos": "HB",
+"hs": "Elmira Free (Elmira, New York)",
+"bp": "New Salem, Pennsylvania, U.S.",
+"home": "Elmira",
+"state": "NY",
+"ll": [
+42.093388,
+-76.80961
+],
+"img": "Ernie davis topps card.jpg",
+"nofile": [
+"Ernie Davis.wiki"
+],
+"cap": "Davis with the [[Cleveland Browns]] in 1962",
+"pin": "face"
+},
+{
+"year": 1962,
+"name": "Terry Baker",
+"link": "Terry Baker",
+"school": "Oregon State",
+"pos": "QB",
+"hs": "Jefferson (Portland, Oregon)",
+"bp": "Pine River, Minnesota, U.S.",
+"home": "Portland",
+"state": "OR",
+"ll": [
+45.536951,
+-122.649971
+],
+"img": "1963 NCAA Basketball Championship program - Terry Baker (cropped).jpg",
+"nofile": [
+"Terry Baker.wiki"
+],
+"cap": "Baker at [[Oregon State Beavers men's basketball|Oregon State]] {{circa}} 1963",
+"pin": "face"
+},
+{
+"year": 1963,
+"name": "Roger Staubach",
+"link": "Roger Staubach",
+"school": "Navy",
+"pos": "QB",
+"hs": "Purcell Marian (Cincinnati)",
+"bp": "Cincinnati, Ohio, U.S.",
+"home": "Cincinnati",
+"state": "OH",
+"ll": [
+39.140183,
+-84.505829
+],
+"img": "President Donald J. Trump Presents Medal of Freedom - 45863432812 (cropped).jpg",
+"nofile": [
+"Roger Staubach.wiki"
+],
+"cap": "Staubach in 2018",
+"pin": "face"
+},
+{
+"year": 1964,
+"name": "John Huarte",
+"link": "John Huarte",
+"school": "Notre Dame",
+"pos": "QB",
+"hs": "Mater Dei",
+"bp": "Anaheim, California, U.S.",
+"home": "Anaheim (Mater Dei)",
+"state": "CA",
+"ll": [
+33.7493,
+-117.8655
+],
+"img": null,
+"nofile": [
+"John Huarte.wiki",
+"Johnny Rodgers.wiki",
+"John David Crow.wiki"
+],
+"cap": "| number        = 7",
+"pin": "ini"
+},
+{
+"year": 1965,
+"name": "Mike Garrett",
+"link": "Mike Garrett",
+"school": "USC",
+"pos": "HB",
+"hs": "Theodore Roosevelt",
+"bp": "Los Angeles, California, U.S.",
+"home": "Los Angeles",
+"state": "CA",
+"ll": [
+34.019394,
+-118.410825
+],
+"img": "Mike Garrett, 1965.jpg",
+"nofile": [
+"Mike Garrett.wiki",
+"Mike Rozier.wiki"
+],
+"cap": "Garrett in 1965",
+"pin": "face"
+},
+{
+"year": 1966,
+"name": "Steve Spurrier",
+"link": "Steve Spurrier",
+"school": "Florida",
+"pos": "QB",
+"hs": "Science Hill <br> (Johnson City, Tennessee)",
+"bp": "Miami Beach, Florida, U.S.",
+"home": "Johnson City",
+"state": "TN",
+"ll": [
+36.342325,
+-82.380915
+],
+"img": "File:Steve Spurrier ESPNWeekend2010-056.jpg",
+"nofile": [
+"Steve Spurrier.wiki",
+"Steve Owens (American football).wiki"
+],
+"cap": "Spurrier in 2010",
+"pin": "face"
+},
+{
+"year": 1967,
+"name": "Gary Beban",
+"link": "Gary Beban",
+"school": "UCLA",
+"pos": "QB",
+"hs": "Sequoia",
+"bp": "San Francisco, California, U.S.",
+"home": "Redwood City",
+"state": "CA",
+"ll": [
+37.515274,
+-122.213672
+],
+"img": null,
+"nofile": [
+"Gary Beban.wiki"
+],
+"cap": "| number      = 16",
+"pin": "ini"
+},
+{
+"year": 1968,
+"name": "O. J. Simpson",
+"link": "O. J. Simpson",
+"school": "USC",
+"pos": "HB",
+"hs": "Galileo",
+"bp": "",
+"home": "San Francisco",
+"state": "CA",
+"ll": [
+37.727239,
+-123.032229
+],
+"img": "O.J. Simpson 1990 \u00b7 DN-ST-91-03444 crop.JPEG",
+"nofile": [
+"O. J. Simpson.wiki"
+],
+"cap": "Simpson in 1990",
+"pin": "face"
+},
+{
+"year": 1969,
+"name": "Steve Owens",
+"link": "Steve Owens (American football)",
+"school": "Oklahoma",
+"pos": "FB",
+"hs": "Miami",
+"bp": "Gore, Oklahoma, U.S.",
+"home": "Miami",
+"state": "OK",
+"ll": [
+36.887738,
+-94.870913
+],
+"img": "Steve Owens (American football).jpg",
+"nofile": [
+"Steve Spurrier.wiki",
+"Steve Owens (American football).wiki"
+],
+"cap": "Owens in 1969",
+"pin": "ini"
+},
+{
+"year": 1970,
+"name": "Jim Plunkett",
+"link": "Jim Plunkett",
+"school": "Stanford",
+"pos": "QB",
+"hs": "William C. Overfelt (San Jose)",
+"bp": "San Jose, California, U.S.",
+"home": "San Jose",
+"state": "CA",
+"ll": [
+37.296011,
+-121.814552
+],
+"img": "Ronnie Lott and Jim Plunkett (CrashCouse Launch PSA) (cropped).png",
+"nofile": [
+"Jim Plunkett.wiki"
+],
+"cap": "Plunkett in 2018",
+"pin": "face"
+},
+{
+"year": 1971,
+"name": "Pat Sullivan",
+"link": "Pat Sullivan (American football)",
+"school": "Auburn",
+"pos": "QB",
+"hs": "John Carroll (Birmingham)",
+"bp": "Birmingham, Alabama, U.S.",
+"home": "Birmingham",
+"state": "AL",
+"ll": [
+33.527174,
+-86.797036
+],
+"img": null,
+"nofile": [
+"Pat Sullivan (American football).wiki"
+],
+"cap": "| number         = 7",
+"pin": "ini"
+},
+{
+"year": 1972,
+"name": "Johnny Rodgers",
+"link": "Johnny Rodgers",
+"school": "Nebraska",
+"pos": "WR",
+"hs": "Technical (Omaha)",
+"bp": "Omaha, Nebraska, U.S.",
+"home": "Omaha",
+"state": "NE",
+"ll": [
+41.262705,
+-96.053475
+],
+"img": "Johnny \"The Jet\" Rodgers 2026.jpg",
+"nofile": [
+"John Huarte.wiki",
+"Johnny Rodgers.wiki",
+"John David Crow.wiki"
+],
+"cap": "Rodgers in 2026",
+"pin": "face"
+},
+{
+"year": 1973,
+"name": "John Cappelletti",
+"link": "John Cappelletti",
+"school": "Penn State",
+"pos": "RB",
+"hs": "Monsignor Bonner",
+"bp": "Upper Darby, Pennsylvania, U.S.",
+"home": "Upper Darby",
+"state": "PA",
+"ll": [
+39.958,
+-75.274
+],
+"img": "1986 Jeno's Pizza - 18 - John Cappelletti (Jeff Siemon crop).jpg",
+"nofile": [
+"John Huarte.wiki",
+"Johnny Rodgers.wiki",
+"John David Crow.wiki"
+],
+"cap": "Cappelletti (''22'') with the [[Los Angeles Rams]] in 1977",
+"pin": "ini"
+},
+{
+"year": 1974,
+"name": "Archie Griffin",
+"link": "Archie Griffin",
+"school": "Ohio State",
+"pos": "RB",
+"hs": "Eastmoor (Columbus)",
+"bp": "Columbus, Ohio, U.S.",
+"home": "Columbus",
+"state": "OH",
+"ll": [
+39.983938,
+-82.984882
+],
+"img": "Archie Griffin Big Ten Championship (cropped 1).jpg",
+"nofile": [
+"Archie Griffin.wiki"
+],
+"cap": "Griffin in 2022",
+"pin": "face"
+},
+{
+"year": 1975,
+"name": "Archie Griffin",
+"link": "Archie Griffin",
+"school": "Ohio State",
+"pos": "RB",
+"hs": "Eastmoor (Columbus)",
+"bp": "Columbus, Ohio, U.S.",
+"home": "Columbus",
+"state": "OH",
+"ll": [
+39.983938,
+-82.984882
+],
+"img": "Archie Griffin Big Ten Championship (cropped 1).jpg",
+"nofile": [
+"Archie Griffin.wiki"
+],
+"cap": "Griffin in 2022",
+"pin": "face"
+},
+{
+"year": 1976,
+"name": "Tony Dorsett",
+"link": "Tony Dorsett",
+"school": "Pittsburgh",
+"pos": "RB",
+"hs": "Hopewell",
+"bp": "Rochester, Pennsylvania, U.S.",
+"home": "Aliquippa",
+"state": "PA",
+"ll": [
+40.615827,
+-80.255162
+],
+"img": "Tony Dorsett.jpg",
+"nofile": [
+"Tony Dorsett.wiki"
+],
+"cap": "Dorsett in 2009",
+"pin": "face"
+},
+{
+"year": 1977,
+"name": "Earl Campbell",
+"link": "Earl Campbell",
+"school": "Texas",
+"pos": "RB",
+"hs": "John Tyler (Texas)",
+"bp": "Tyler, Texas, U.S.",
+"home": "Tyler",
+"state": "TX",
+"ll": [
+32.317258,
+-95.305886
+],
+"img": "Earl campbell shaggybevo.jpg",
+"nofile": [
+"Earl Campbell.wiki"
+],
+"cap": "Campbell signing autographs in 2009",
+"pin": "face"
+},
+{
+"year": 1978,
+"name": "Billy Sims",
+"link": "Billy Sims",
+"school": "Oklahoma",
+"pos": "RB",
+"hs": "Hooks",
+"bp": "St. Louis, Missouri, U.S.",
+"home": "Hooks",
+"state": "TX",
+"ll": [
+33.470695,
+-94.286542
+],
+"img": "BillySimsWithFan (cropped).JPG",
+"nofile": [
+"Billy Cannon.wiki",
+"Billy Vessels.wiki",
+"Billy Sims.wiki"
+],
+"cap": "Sims in 2010",
+"pin": "face"
+},
+{
+"year": 1979,
+"name": "Charles White",
+"link": "Charles White (American football)",
+"school": "USC",
+"pos": "RB",
+"hs": "San Fernando",
+"bp": "Los Angeles, California, U.S.",
+"home": "San Fernando",
+"state": "CA",
+"ll": [
+34.288652,
+-118.436243
+],
+"img": null,
+"nofile": [
+"Charles Woodson.wiki",
+"Charles White (American football).wiki",
+"Charlie Ward.wiki"
+],
+"cap": "",
+"pin": "ini"
+},
+{
+"year": 1980,
+"name": "George Rogers",
+"link": "George Rogers (American football)",
+"school": "South Carolina",
+"pos": "RB",
+"hs": "Duluth",
+"bp": "Duluth, Georgia, U.S.",
+"home": "Duluth",
+"state": "GA",
+"ll": [
+34.001517,
+-84.150464
+],
+"img": "George Rogers statue (Columbia, SC).jpg",
+"nofile": [
+"George Rogers (American football).wiki"
+],
+"cap": "Statue of Rogers outside [[Williams\u2013Brice Stadium]]",
+"pin": "ini"
+},
+{
+"year": 1981,
+"name": "Marcus Allen",
+"link": "Marcus Allen",
+"school": "USC",
+"pos": "RB",
+"hs": "Lincoln (San Diego)",
+"bp": "San Diego, California, U.S.",
+"home": "San Diego",
+"state": "CA",
+"ll": [
+32.814977,
+-117.135562
+],
+"img": "Pro Football Hall of Famer Speaks at Award Ceremony 130104-A-GX635-439 (cropped).jpg",
+"nofile": [
+"Marcus Mariota.wiki",
+"Marcus Allen.wiki"
+],
+"cap": "Allen in 2013",
+"pin": "face"
+},
+{
+"year": 1982,
+"name": "Herschel Walker",
+"link": "Herschel Walker",
+"school": "Georgia",
+"pos": "RB",
+"hs": "Johnson County",
+"bp": "Augusta, Georgia, U.S.",
+"home": "Wrightsville",
+"state": "GA",
+"ll": [
+32.726812,
+-82.719072
+],
+"img": "United States Ambassador to the Bahamas Herschel Junior Walker.jpg",
+"nofile": [
+"Herschel Walker.wiki"
+],
+"cap": "Official portrait, 2025",
+"pin": "face"
+},
+{
+"year": 1983,
+"name": "Mike Rozier",
+"link": "Mike Rozier",
+"school": "Nebraska",
+"pos": "RB",
+"hs": "Woodrow Wilson (Camden)",
+"bp": "Camden, New Jersey, U.S.",
+"home": "Camden",
+"state": "NJ",
+"ll": [
+39.936787,
+-75.106644
+],
+"img": "Mike Rozier.jpg",
+"nofile": [
+"Mike Garrett.wiki",
+"Mike Rozier.wiki"
+],
+"cap": "Rozier with the [[Houston Oilers]] in 1987",
+"pin": "face"
+},
+{
+"year": 1984,
+"name": "Doug Flutie",
+"link": "Doug Flutie",
+"school": "Boston College",
+"pos": "QB",
+"hs": "Natick",
+"bp": "Manchester, Maryland, U.S.",
+"home": "Natick",
+"state": "MA",
+"ll": [
+42.2835,
+-71.3495
+],
+"img": "2025, Alum02, Doug Flutie.jpg",
+"nofile": [
+"Doug Flutie.wiki"
+],
+"cap": "Flutie in 2025",
+"pin": "face"
+},
+{
+"year": 1985,
+"name": "Bo Jackson",
+"link": "Bo Jackson",
+"school": "Auburn",
+"pos": "RB",
+"hs": "McAdory <br> (McCalla, Alabama)",
+"bp": "Bessemer, Alabama, U.S.",
+"home": "Bessemer",
+"state": "AL",
+"ll": [
+33.370858,
+-86.971522
+],
+"img": "Bo Jackson, 2011 NCAA Honors Celebration, San Antonio, TX.jpg",
+"nofile": [
+"Bo Jackson.wiki"
+],
+"cap": "Jackson in 2011",
+"pin": "face"
+},
+{
+"year": 1986,
+"name": "Vinny Testaverde",
+"link": "Vinny Testaverde",
+"school": "Miami (FL)",
+"pos": "QB",
+"hs": "Sewanhaka",
+"bp": "Brooklyn, New York, U.S.",
+"home": "Elmont",
+"state": "NY",
+"ll": [
+40.699176,
+-73.706166
+],
+"img": "Vinny Testaverde 1.jpg",
+"nofile": [
+"Vinny Testaverde.wiki"
+],
+"cap": "Testaverde with the [[Baltimore Ravens]] in 1996",
+"pin": "face"
+},
+{
+"year": 1987,
+"name": "Tim Brown",
+"link": "Tim Brown (American football)",
+"school": "Notre Dame",
+"pos": "WR",
+"hs": "Woodrow Wilson (Dallas)",
+"bp": "Dallas, Texas, U.S.",
+"home": "Dallas",
+"state": "TX",
+"ll": [
+32.793333,
+-96.766513
+],
+"img": "Tim Brown.jpg",
+"nofile": [
+"Tim Brown (American football).wiki",
+"Tim Tebow.wiki"
+],
+"cap": "Brown in 2005",
+"pin": "face"
+},
+{
+"year": 1988,
+"name": "Barry Sanders",
+"link": "Barry Sanders",
+"school": "Oklahoma State",
+"pos": "RB",
+"hs": "Wichita North",
+"bp": "Wichita, Kansas, U.S.",
+"home": "Wichita",
+"state": "KS",
+"ll": [
+37.690638,
+-97.345836
+],
+"img": "Barry Sanders2023 (cropped)2.jpg",
+"nofile": [
+"Barry Sanders.wiki"
+],
+"cap": "Sanders in 2023",
+"pin": "face"
+},
+{
+"year": 1989,
+"name": "Andre Ware",
+"link": "Andre Ware",
+"school": "Houston",
+"pos": "QB",
+"hs": "Dickinson",
+"bp": "Galveston, Texas, U.S.",
+"home": "Dickinson",
+"state": "TX",
+"ll": [
+29.451717,
+-95.056238
+],
+"img": "Andre Ware at Houston.jpg",
+"nofile": [
+"Andre Ware.wiki"
+],
+"cap": "Ware with the [[Houston Cougars]]",
+"pin": "face"
+},
+{
+"year": 1990,
+"name": "Ty Detmer",
+"link": "Ty Detmer",
+"school": "BYU",
+"pos": "QB",
+"hs": "Southwest (San Antonio, Texas)",
+"bp": "San Marcos, Texas, U.S.",
+"home": "San Antonio",
+"state": "TX",
+"ll": [
+29.462809,
+-98.524635
+],
+"img": "Ty Detmer 6-2009.jpg",
+"nofile": [
+"Ty Detmer.wiki"
+],
+"cap": "Detmer in 2009",
+"pin": "ini"
+},
+{
+"year": 1991,
+"name": "Desmond Howard",
+"link": "Desmond Howard",
+"school": "Michigan",
+"pos": "WR",
+"hs": "St. Joseph (Cleveland)",
+"bp": "Cleveland, Ohio, U.S.",
+"home": "Cleveland",
+"state": "OH",
+"ll": [
+41.478462,
+-81.679435
+],
+"img": "DesmondHoward.jpg",
+"nofile": [
+"Desmond Howard.wiki"
+],
+"cap": "Howard in 2018",
+"pin": "face"
+},
+{
+"year": 1992,
+"name": "Gino Torretta",
+"link": "Gino Torretta",
+"school": "Miami (FL)",
+"pos": "QB",
+"hs": "Pinole Valley",
+"bp": "Pinole, California, U.S.",
+"home": "Pinole",
+"state": "CA",
+"ll": [
+38.001702,
+-122.318488
+],
+"img": "Gino.torretta.jpg",
+"nofile": [
+"Gino Torretta.wiki"
+],
+"cap": "Torretta in 1993",
+"pin": "face"
+},
+{
+"year": 1993,
+"name": "Charlie Ward",
+"link": "Charlie Ward",
+"school": "Florida State",
+"pos": "QB",
+"hs": "Thomas County Central<br>(Thomasville, Georgia)",
+"bp": "Thomasville, Georgia, U.S.",
+"home": "Thomasville",
+"state": "GA",
+"ll": [
+30.839422,
+-83.978781
+],
+"img": "Charlie Ward 1991.jpg",
+"nofile": [
+"Charles Woodson.wiki",
+"Charles White (American football).wiki",
+"Charlie Ward.wiki"
+],
+"cap": "Ward in 1991 with the [[Florida State Seminoles football|Florida State football team]]",
+"pin": "face"
+},
+{
+"year": 1994,
+"name": "Rashaan Salaam",
+"link": "Rashaan Salaam",
+"school": "Colorado",
+"pos": "RB",
+"hs": "La Jolla Country Day (San Diego)",
+"bp": "San Diego, California, U.S.",
+"home": "San Diego",
+"state": "CA",
+"ll": [
+32.814977,
+-117.135562
+],
+"img": "Rashaan Salaam holding Heisman trophy in 1994.jpg",
+"nofile": [
+"Rashaan Salaam.wiki"
+],
+"cap": "Salaam with the [[Heisman Trophy]] in [[1994 NCAA Division I-A football season#Heisman Tro",
+"pin": "face"
+},
+{
+"year": 1995,
+"name": "Eddie George",
+"link": "Eddie George",
+"school": "Ohio State",
+"pos": "RB",
+"hs": "Fork Union Military",
+"bp": "Philadelphia, Pennsylvania, U.S.",
+"home": "Philadelphia",
+"state": "PA",
+"ll": [
+40.009376,
+-75.133346
+],
+"img": "Eddie George Hypes You Up For Divisional Round Game Against the Bengals Hype Videos 0-17 screenshot 2022 (cropped).png",
+"nofile": [
+"Eddie George.wiki"
+],
+"cap": "George in 2022",
+"pin": "face"
+},
+{
+"year": 1996,
+"name": "Danny Wuerffel",
+"link": "Danny Wuerffel",
+"school": "Florida",
+"pos": "QB",
+"hs": "Fort Walton Beach",
+"bp": "Fort Walton Beach, Florida, U.S.",
+"home": "Fort Walton Beach",
+"state": "FL",
+"ll": [
+30.424904,
+-86.621762
+],
+"img": "DWuerffel Headshot.png",
+"nofile": [
+"Danny Wuerffel.wiki"
+],
+"cap": "Wuerffel in 2019",
+"pin": "face"
+},
+{
+"year": 1997,
+"name": "Charles Woodson",
+"link": "Charles Woodson",
+"school": "Michigan",
+"pos": "CB",
+"hs": "Ross",
+"bp": "Fremont, Ohio, U.S.",
+"home": "Fremont",
+"state": "OH",
+"ll": [
+41.353019,
+-83.11559
+],
+"img": "Charles Woodson 2014 2.JPG",
+"nofile": [
+"Charles Woodson.wiki",
+"Charles White (American football).wiki",
+"Charlie Ward.wiki"
+],
+"cap": "Woodson with the [[Oakland Raiders]] in 2014",
+"pin": "face"
+},
+{
+"year": 1998,
+"name": "Ricky Williams",
+"link": "Ricky Williams",
+"school": "Texas",
+"pos": "RB",
+"hs": "Patrick Henry (San Diego)",
+"bp": "San Diego, California, U.S.",
+"home": "San Diego",
+"state": "CA",
+"ll": [
+32.814977,
+-117.135562
+],
+"img": "Ricky Williams February 2020.jpg",
+"nofile": [
+"Ricky Williams.wiki"
+],
+"cap": "Williams in 2020",
+"pin": "face"
+},
+{
+"year": 1999,
+"name": "Ron Dayne",
+"link": "Ron Dayne",
+"school": "Wisconsin",
+"pos": "RB",
+"hs": "Overbrook",
+"bp": "Berlin, New Jersey, U.S.",
+"home": "Berlin",
+"state": "NJ",
+"ll": [
+39.792059,
+-74.936985
+],
+"img": "Ron Dayne 2010 (adjusted).jpg",
+"nofile": [
+"Ron Dayne.wiki"
+],
+"cap": "Dayne in 2010",
+"pin": "face"
+},
+{
+"year": 2000,
+"name": "Chris Weinke",
+"link": "Chris Weinke",
+"school": "Florida State",
+"pos": "QB",
+"hs": "Cretin-Derham Hall <br> (Saint Paul, Minnesota)",
+"bp": "Saint Paul, Minnesota",
+"home": "St. Paul",
+"state": "MN",
+"ll": [
+44.948901,
+-93.104063
+],
+"img": "Chris Weinke 2001.jpg",
+"nofile": [
+"Chris Weinke.wiki"
+],
+"cap": "Weinke in 2001",
+"pin": "face"
+},
+{
+"year": 2001,
+"name": "Eric Crouch",
+"link": "Eric Crouch",
+"school": "Nebraska",
+"pos": "QB",
+"hs": "Millard North (Omaha)",
+"bp": "Omaha, Nebraska, U.S.",
+"home": "Omaha",
+"state": "NE",
+"ll": [
+41.262705,
+-96.053475
+],
+"img": null,
+"nofile": [
+"Eric Crouch.wiki"
+],
+"cap": "| number        = 23, 7, 9<ref name=\"pfa\">{{cite web | url=https://www.profootballarchives",
+"pin": "ini"
+},
+{
+"year": 2002,
+"name": "Carson Palmer",
+"link": "Carson Palmer",
+"school": "USC",
+"pos": "QB",
+"hs": "Santa Margarita Catholic",
+"bp": "Fresno, California, U.S.",
+"home": "Rancho Santa Margarita",
+"state": "CA",
+"ll": [
+33.632332,
+-117.599008
+],
+"img": "Carson Palmer 2015.JPG",
+"nofile": [
+"Carson Palmer.wiki"
+],
+"cap": "Palmer with the [[Arizona Cardinals]] in 2015",
+"pin": "face"
+},
+{
+"year": 2003,
+"name": "Jason White",
+"link": "Jason White (American football)",
+"school": "Oklahoma",
+"pos": "QB",
+"hs": "Tuttle",
+"bp": "Tuttle, Oklahoma, U.S.",
+"home": "Tuttle",
+"state": "OK",
+"ll": [
+35.313876,
+-97.753612
+],
+"img": "Jason White, football player (2007).jpg",
+"nofile": [
+"Jason White (American football).wiki"
+],
+"cap": "White at [[Oklahoma Sooners football|Oklahoma]]",
+"pin": "face"
+},
+{
+"year": 2004,
+"name": "Matt Leinart",
+"link": "Matt Leinart",
+"school": "USC",
+"pos": "QB",
+"hs": "Mater Dei (Santa Ana)",
+"bp": "Santa Ana, California, U.S.",
+"home": "Santa Ana (Mater Dei)",
+"state": "CA",
+"ll": [
+33.7493,
+-117.8655
+],
+"img": "Matt Leinart by Gage Skidmore.jpg",
+"nofile": [
+"Matt Leinart.wiki"
+],
+"cap": "Leinart in 2023",
+"pin": "face"
+},
+{
+"year": 2005,
+"name": "Reggie Bush",
+"link": "Reggie Bush",
+"school": "USC",
+"pos": "RB",
+"hs": "Helix (La Mesa, California)",
+"bp": "Spring Valley, California, U.S.",
+"home": "Spring Valley",
+"state": "CA",
+"ll": [
+39.076053,
+-122.584512
+],
+"img": "Reggie Bush by Gage Skidmore.jpg",
+"nofile": [
+"Reggie Bush.wiki"
+],
+"cap": "Bush in 2023",
+"pin": "face"
+},
+{
+"year": 2006,
+"name": "Troy Smith",
+"link": "Troy Smith",
+"school": "Ohio State",
+"pos": "QB",
+"hs": "Glenville (Cleveland, Ohio)",
+"bp": "Columbus, Ohio, U.S.",
+"home": "Cleveland",
+"state": "OH",
+"ll": [
+41.478462,
+-81.679435
+],
+"img": "Troy Smith, 2009.jpg",
+"nofile": [
+"Troy Smith.wiki"
+],
+"cap": "Smith with the [[Baltimore Ravens]] in 2009",
+"pin": "face"
+},
+{
+"year": 2007,
+"name": "Tim Tebow",
+"link": "Tim Tebow",
+"school": "Florida",
+"pos": "QB",
+"hs": "Nease",
+"bp": "Makati, Philippines",
+"home": "Jacksonville",
+"state": "FL",
+"ll": [
+30.336864,
+-81.661603
+],
+"img": "Tim Tebow Denver Sports Authority Field 2012-01-01.jpg",
+"nofile": [
+"Tim Brown (American football).wiki",
+"Tim Tebow.wiki"
+],
+"cap": "Tebow with the [[Denver Broncos]] in 2012",
+"pin": "face"
+},
+{
+"year": 2008,
+"name": "Sam Bradford",
+"link": "Sam Bradford",
+"school": "Oklahoma",
+"pos": "QB",
+"hs": "Putnam City North (Oklahoma City)",
+"bp": "Oklahoma City, Oklahoma, U.S.",
+"home": "Oklahoma City",
+"state": "OK",
+"ll": [
+35.467079,
+-97.513657
+],
+"img": "Rams quarterback Sam Bradford at the coaching clinic.jpg",
+"nofile": [
+"Sam Bradford.wiki"
+],
+"cap": "Bradford with the [[St. Louis Rams]] in 2012",
+"pin": "face"
+},
+{
+"year": 2009,
+"name": "Mark Ingram II",
+"link": "Mark Ingram II",
+"school": "Alabama",
+"pos": "RB",
+"hs": "Flint Southwestern",
+"bp": "Hackensack, New Jersey, U.S.",
+"home": "Flint",
+"state": "MI",
+"ll": [
+43.02442,
+-83.691971
+],
+"img": "Mark Ingram, Jr. at the White House 2010-03-08 3.jpg",
+"nofile": [
+"Mark Ingram II.wiki"
+],
+"cap": "Ingram at the [[White House]] in 2010",
+"pin": "face"
+},
+{
+"year": 2010,
+"name": "Cam Newton",
+"link": "Cam Newton",
+"school": "Auburn",
+"pos": "QB",
+"hs": "Westlake (Atlanta)",
+"bp": "Atlanta, Georgia, U.S.",
+"home": "Atlanta",
+"state": "GA",
+"ll": [
+33.762909,
+-84.422675
+],
+"img": "Cam Newton 2021 WFT vs CAR (cropped).jpg",
+"nofile": [
+"Cam Newton.wiki"
+],
+"cap": "Newton with the [[Carolina Panthers]] in 2021",
+"pin": "face"
+},
+{
+"year": 2011,
+"name": "Robert Griffin III",
+"link": "Robert Griffin III",
+"school": "Baylor",
+"pos": "QB",
+"hs": "Copperas Cove",
+"bp": "Okinawa, Japan",
+"home": "Copperas Cove",
+"state": "TX",
+"ll": [
+31.119575,
+-97.914397
+],
+"img": "Robert Griffin III 2022.jpg",
+"nofile": [
+"Robert Griffin III.wiki"
+],
+"cap": "Griffin in 2022",
+"pin": "face"
+},
+{
+"year": 2012,
+"name": "Johnny Manziel",
+"link": "Johnny Manziel",
+"school": "Texas A&M",
+"pos": "QB",
+"hs": "Tivy",
+"bp": "Tyler, Texas, U.S.",
+"home": "Kerrville",
+"state": "TX",
+"ll": [
+30.038317,
+-99.131069
+],
+"img": "Johnny Manziel 2015.jpg",
+"nofile": [
+"John Huarte.wiki",
+"Johnny Rodgers.wiki",
+"John David Crow.wiki"
+],
+"cap": "Manziel with the [[Cleveland Browns]] in 2015",
+"pin": "face"
+},
+{
+"year": 2013,
+"name": "Jameis Winston",
+"link": "Jameis Winston",
+"school": "Florida State",
+"pos": "QB",
+"hs": "Hueytown",
+"bp": "Bessemer, Alabama, U.S.",
+"home": "Hueytown",
+"state": "AL",
+"ll": [
+33.408604,
+-87.016565
+],
+"img": "WFT vs. Saints (51583434549).jpg",
+"nofile": [
+"Jameis Winston.wiki"
+],
+"cap": "Winston with the [[New Orleans Saints]] in 2021",
+"pin": "face"
+},
+{
+"year": 2014,
+"name": "Marcus Mariota",
+"link": "Marcus Mariota",
+"school": "Oregon",
+"pos": "QB",
+"hs": "Saint Louis (Honolulu)",
+"bp": "Honolulu, Hawaii, U.S.",
+"home": "Honolulu",
+"state": "HI",
+"ll": [
+21.3069,
+-157.8583
+],
+"img": "Marcus Mariota Commanders 2025.jpg",
+"nofile": [
+"Marcus Mariota.wiki",
+"Marcus Allen.wiki"
+],
+"cap": "Mariota with the [[Washington Commanders]] in 2025",
+"pin": "face"
+},
+{
+"year": 2015,
+"name": "Derrick Henry",
+"link": "Derrick Henry",
+"school": "Alabama",
+"pos": "RB",
+"hs": "Yulee",
+"bp": "Yulee, Florida, U.S.",
+"home": "Yulee",
+"state": "FL",
+"ll": [
+30.635418,
+-81.569584
+],
+"img": "Derrick Henry OCT2022 (cropped).jpg",
+"nofile": [
+"Derrick Henry.wiki"
+],
+"cap": "Henry with the [[Tennessee Titans]] in 2022",
+"pin": "face"
+},
+{
+"year": 2016,
+"name": "Lamar Jackson",
+"link": "Lamar Jackson",
+"school": "Louisville",
+"pos": "QB",
+"hs": "Boynton Beach Community",
+"bp": "Pompano Beach, Florida, U.S.",
+"home": "Pompano Beach",
+"state": "FL",
+"ll": [
+26.241622,
+-80.133851
+],
+"img": "149th Preakness (53731145142) (cropped).jpg",
+"nofile": [
+"Lamar Jackson.wiki"
+],
+"cap": "Jackson in 2024",
+"pin": "face"
+},
+{
+"year": 2017,
+"name": "Baker Mayfield",
+"link": "Baker Mayfield",
+"school": "Oklahoma",
+"pos": "QB",
+"hs": "Lake Travis",
+"bp": "Austin, Texas, U.S.",
+"home": "Austin",
+"state": "TX",
+"ll": [
+30.298622,
+-97.754134
+],
+"img": "Baker Mayfield (cropped).jpg",
+"nofile": [
+"Baker Mayfield.wiki"
+],
+"cap": "Mayfield with the [[Cleveland Browns]] in 2021",
+"pin": "face"
+},
+{
+"year": 2018,
+"name": "Kyler Murray",
+"link": "Kyler Murray",
+"school": "Oklahoma",
+"pos": "QB",
+"hs": "Allen (Allen, Texas)",
+"bp": "Bedford, Texas, U.S.",
+"home": "Allen",
+"state": "TX",
+"ll": [
+33.109736,
+-96.673032
+],
+"img": "Kyler Murray in huddle (50369475187) (cropped) (cropped).jpg",
+"nofile": [
+"Kyler Murray.wiki"
+],
+"cap": "Murray with the [[Arizona Cardinals]] in 2020",
+"pin": "face"
+},
+{
+"year": 2019,
+"name": "Joe Burrow",
+"link": "Joe Burrow",
+"school": "LSU",
+"pos": "QB",
+"hs": "Athens",
+"bp": "Ames, Iowa, U.S.",
+"home": "Athens",
+"state": "OH",
+"ll": [
+39.326286,
+-82.100187
+],
+"img": "Joe Burrow - Lordstown interview - 1 (cropped).png",
+"nofile": [
+"Joe Burrow.wiki",
+"Joe Bellino.wiki"
+],
+"cap": "Burrow in 2022",
+"pin": "face"
+},
+{
+"year": 2020,
+"name": "DeVonta Smith",
+"link": "DeVonta Smith",
+"school": "Alabama",
+"pos": "WR",
+"hs": "Amite (Amite City)",
+"bp": "Amite City, Louisiana, U.S.",
+"home": "Amite",
+"state": "LA",
+"ll": [
+30.7266,
+-90.509
+],
+"img": "WFT at Eagles - 51771281044 (cropped).jpg",
+"nofile": [
+"DeVonta Smith.wiki"
+],
+"cap": "Smith with the [[Philadelphia Eagles]] in 2021",
+"pin": "face"
+},
+{
+"year": 2021,
+"name": "Bryce Young",
+"link": "Bryce Young",
+"school": "Alabama",
+"pos": "QB",
+"hs": "Cathedral <br>Mater Dei",
+"bp": "",
+"home": "Pasadena (Mater Dei)",
+"state": "CA",
+"ll": [
+33.7493,
+-117.8655
+],
+"img": "Bryce Young at W.P.T. Hill Field - 2024 - 02 (cropped).jpg",
+"nofile": [
+"Bryce Young.wiki"
+],
+"cap": "Young in 2024",
+"pin": "face"
+},
+{
+"year": 2022,
+"name": "Caleb Williams",
+"link": "Caleb Williams",
+"school": "USC",
+"pos": "QB",
+"hs": "Gonzaga College",
+"bp": "Washington, D.C., U.S.",
+"home": "Washington",
+"state": "DC",
+"ll": [
+38.904247,
+-77.016517
+],
+"img": "Caleb Williams (54858668366) (cropped).jpg",
+"nofile": [
+"Caleb Williams.wiki"
+],
+"cap": "Williams with the [[Chicago Bears]] in 2025",
+"pin": "face"
+},
+{
+"year": 2023,
+"name": "Jayden Daniels",
+"link": "Jayden Daniels",
+"school": "LSU",
+"pos": "QB",
+"hs": "Cajon",
+"bp": "Fontana, California, U.S.",
+"home": "San Bernardino",
+"state": "CA",
+"ll": [
+34.14114,
+-117.294635
+],
+"img": "2026 Commanders vs Bengals - Jayden Daniel Post-Game Interview.jpg",
+"nofile": [
+"Jayden Daniels.wiki"
+],
+"cap": "Daniels with the [[Washington Commanders]] in 2026",
+"pin": "face"
+},
+{
+"year": 2024,
+"name": "Travis Hunter",
+"link": "Travis Hunter",
+"school": "Colorado",
+"pos": "CB",
+"hs": "Collins Hill",
+"bp": "West Palm Beach, Florida, U.S.",
+"home": "Suwanee",
+"state": "GA",
+"ll": [
+34.051119,
+-84.06591
+],
+"img": "Travis Hunter 2024 (cropped).jpg",
+"nofile": [
+"Travis Hunter.wiki"
+],
+"cap": "Hunter with the [[Colorado Buffaloes football|Colorado Buffaloes]] in 2024",
+"pin": "face"
+},
+{
+"year": 2025,
+"name": "Fernando Mendoza",
+"link": "Fernando Mendoza",
+"school": "Indiana",
+"pos": "QB",
+"hs": "Christopher Columbus",
+"bp": "Boston, Massachusetts, U.S.",
+"home": "Miami",
+"state": "FL",
+"ll": [
+25.775163,
+-80.208615
+],
+"img": "2026-0117 Fernando Mendoza.jpeg",
+"nofile": [
+"Fernando Mendoza.wiki"
+],
+"cap": "Mendoza with the [[Indiana Hoosiers football|Indiana Hoosiers]] in 2026",
+"pin": "face"
+}
+]
