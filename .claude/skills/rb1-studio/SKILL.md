@@ -60,7 +60,7 @@ The reference is the Utah Starters video (`RB1/Published/32_Utah_Starters_Hometo
 2. **Match-EQ to Robert's reference voice:** first `ffmpeg -i assets/voice_ref/rb1_voice_ref_miami_raw.flac -ac 1 -ar 48000 ref.wav`, then `python3 scripts/matcheq.py ref.wav assembled.wav asm_m.wav 6`. This matches the recording's long-term tone to the reference voice (1/3-octave, clipped to ±6 dB), so any mic or room comes out sounding like the same studio voice.
 3. **Studio chain** (the exact ffmpeg string in step 3 below; never change it).
 4. **Fade breaths:** `scripts/debreath.py`.
-5. **Tighten pauses:** `scripts/tighten.py vo_db.wav vo.wav`. Silences shorter than -27 dB and longer than 0.25 s are cut down to 0.30 s.
+5. **Tighten pauses:** `scripts/tighten.py vo_db.wav vo.wav`. Silences quieter than -27 dB and longer than 0.25 s are cut down to 0.30 s.
 6. Re-transcribe `vo.wav` and use it for the animation cues. Mux with two-pass linear loudnorm at -14 LUFS / -1.5 dBTP, AAC 256k **stereo**. Check that both channels read the same in volumedetect.
 - **Check the raw recording first.** Measure noise in the gaps vs. speech. Utah measured 55 dB apart (fine). Louisiana take 02 was only 26 dB apart, with a 100–250 Hz hum. Only when the gap is under ~35 dB, run `scripts/denoise.py vo.wav vo_dn.wav 0.85` on the finished VO, then matcheq it to `rb1_voice_ref_miami_chain.flac` (max 4) and loudnorm it. That keeps the length identical, so the picture doesn't change. Tell Robert his recording setup was the cause.
 - **NEVER** use dereverb (WPE or spectral), a gate or an expander. Robert called the result "horrible, far."
