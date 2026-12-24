@@ -1,7 +1,7 @@
 # RB1 · "Which NFL Running Back Has Been Tackled the Most?"
 
 **Format:** 9:16 Short · one career-line chart that narrows from 589 backs to 1 (see `format-breakdown.md`, `style-frames.png`)
-**Length:** ~175 words · about 1:05
+**Length:** ~140 words · about 1:00 with pauses
 **Rule:** regular-season runs and catches where the NFL credited a tackle, for RBs who **entered the league in 1999 or later** and had a run or catch in 10+ games.
 
 **How to read it:** **Bold** = punch it · **…** = short beat · **( pause )** = full breath
