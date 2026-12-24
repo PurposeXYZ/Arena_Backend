@@ -1,5 +1,5 @@
 import json
-w=json.load(open('vo.json'));o=[];i=0
+w=json.load(open('vo3.json'));o=[];i=0
 M={'LaDani':('LADAINIAN',2),'2|,500.':('2,500',2),'2|,968':('2,968',2),'3|,500':('3,500',2),'3|,610.':('3,610',2),'4|,113':('4,113',2)}
 while i<len(w):
   a,b,t=w[i];n=w[i+1][2] if i+1<len(w) else ''
@@ -11,7 +11,7 @@ while i<len(w):
   o.append([a,b,x,end]);i+=1
 for q in o:
   if q[2] in('2,500','2,968','3,500','3,610','4,113'): pass
-key={'TACKLED','MOST?','TACKLE','1999','279','107','THOUSAND','12','2,500','RICKY','WILLIAMS','ADRIAN','PETERSON','FUMBLED','50','DERRICK','HENRY','2,968','YES','3,500','TWO','LADAINIAN','TOMLINSON','3,610','FRANK','GORE','4,113','240','17','16','DEFENSE','GAMR','HALF'}
+key={'TACKLED','MOST?','TACKLE','1999','279','107','THOUSAND','12','2,500','RICKY','WILLIAMS','ADRIAN','PETERSON','FUMBLED','50','DERRICK','HENRY','2,968','YES','3,500','TWO','LADAINIAN','TOMLINSON','3,610','FRANK','GORE','4,113','240','17','16','DEFENSE','GAMR','HALF','FOLLOW','POSITION','NEXT'}
 C=[];cur=[]
 def fl():
   global cur
