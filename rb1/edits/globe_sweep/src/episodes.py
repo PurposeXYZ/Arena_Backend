@@ -1,0 +1,62 @@
+# python3 episodes.py  -> web/ep_<id>.json for the engine. One dict per episode = one video.
+import json,glob,os,urllib.request
+from collections import Counter,defaultdict
+st=json.load(open('data/st50.json'))
+SH={}
+for f in st['features']:
+    if f['properties']['iso_a2'] in('US','CA'):
+        g=f['geometry'];SH[f['properties']['name']]=[q[0] for q in (g['coordinates'] if g['type']=='MultiPolygon' else [g['coordinates']])]
+def pip(x,y,r):
+    c=False;j=len(r)-1
+    for i in range(len(r)):
+        if (r[i][1]>y)!=(r[j][1]>y) and x<(r[j][0]-r[i][0])*(y-r[i][1])/(r[j][1]-r[i][1])+r[i][0]:c=not c
+        j=i
+    return c
+def region(p):
+    if not -170<p['lon']<-52:return None
+    for s,rs in SH.items():
+        if any(pip(p['lon'],p['lat'],r) for r in rs):return s
+    return min(SH,key=lambda s:min((x-p['lon'])**2+(y-p['lat'])**2 for r in SH[s] for x,y in r))
+Y=lambda s:f'<span style="color:#FDCB29">{s}</span>'
+EP=dict(
+ sc_nfl=dict(state='South Carolina',lg='nfl',L='NFL',dir=-1,alt=.36,off=11.6,hi=[28,40],verified=[],quiet=[4.4,15],
+  K=[[0,-.6],[2.4,1.2],[4.2,14],[6.2,80],[10,170],[12.6,240],[14.6,318],[16.2,324.5],[18.2,330],[20.5,341],[22.5,344.5],[25,349],[27.5,353.5],[30.5,357],[33,360]],
+  chips=[['Jadeveon Clowney','Rock Hill, South Carolina',-1,2.9],['Amon-Ra St. Brown','Anaheim Hills, California',15.2,17.6],['Myles Garrett','Arlington, Texas',21.2,23.6],['A.J. Brown','Starkville, Mississippi',25.4,27.6],['Will Anderson Jr.','Hampton, Georgia',29.1,31.4]],
+  caps=[[4.4,7.8,'Every place between these two lines<br>is at the same latitudes as South Carolina'],[8.8,12.4,f'All of Europe, Africa and Asia<br>between the lines: {Y("0 players")}'],[17.8,20.8,'Then you reach '+Y('Texas')],[27.7,29.8,'And then '+Y('Georgia')]],
+  fact='That’s {pct}% of the NFL, from a strip<br>only about 220 miles tall.',rows=['California','Arizona','Texas','Mississippi','Alabama','Georgia','South Carolina'],over=[['🌍 Overseas','ALL',60]]),
+ ca_nba=dict(state='California',lg='nba',L='NBA',dir=1,alt=.52,off=12,hi=[24,50],verified=['Deni Avdija'],quiet=[7,20.6],
+  K=[[0,-1],[2.4,1.5],[5,12],[7,30],[9.6,94],[11.6,103.5],[14.2,208],[16.4,220],[18.2,246],[20.8,306],[23,315.5],[26,322.5],[29,331.5],[31,341],[33,360]],
+  chips=[['James Harden','Los Angeles, California',-1,2.9],['Rui Hachimura','🇯🇵 Toyama, Japan',9.8,12.3],['Giannis Antetokounmpo','🇬🇷 Athens, Greece',14.4,16.9],['Jalen Brunson','New Brunswick, New Jersey',21.7,24.1],['Stephen Curry','Akron, Ohio',24.5,26.9],['Jayson Tatum','St. Louis, Missouri',27.4,29.8]],
+  caps=[[5.2,8.6,'Every place between these two lines<br>is at the same latitudes as California'],[17.4,20.6,f'All of Asia and Europe<br>between the lines: {Y("{over} players")}'],[21,23.8,'Then you hit the '+Y('East Coast')]],
+  fact='That’s {pct}% of the NBA. More than everywhere<br>else on Earth combined.',rows=['California','Texas','Illinois','Georgia','Ohio','North Carolina','New Jersey'],over=[['🇪🇸 Spain',['Hugo Gonzalez','Sergio de Larrea','Zaccharie Risacher','Baba Miller','Aday Mara'],-4],['🇯🇵 Japan',['Rui Hachimura','Cam Thomas'],139]]),
+ id_nhl=dict(state='Idaho',lg='nhl',L='NHL',dir=1,alt=.44,off=11.9,hi=[33,58],verified=[],quiet=[7,21.2],
+  K=[[0,-1],[2.4,2],[5,14],[7,40],[9.6,106],[11.2,116],[13.4,190],[15,208],[17.2,234],[19.2,243],[21.4,303],[23.4,311],[26,321],[28.6,327],[30.8,339],[33,360]],
+  chips=[['Nikita Kucherov','🇷🇺 Maykop, Russia',13.8,16.1],['Roman Josi','🇨🇭 Bern, Switzerland',16.6,19.3],['Sidney Crosby','Cole Harbour, Nova Scotia',22,24.4],['Connor McDavid','Richmond Hill, Ontario',26.6,29],['Brock Faber','Maple Grove, Minnesota',29.9,32.2]],
+  caps=[[.6,3.8,f'NHL players born in Idaho: {Y("{own}")}'],[5.2,8.6,'Every place between these two lines<br>is at the same latitudes as Idaho'],[23.8,26.4,'Then you hit '+Y('Eastern Canada')]],
+  fact='That’s {pct}% of the NHL. Players actually<br>born in Idaho: {own}.',rows=['Idaho','Minnesota','Michigan','Ontario','Québec','Massachusetts','Nova Scotia'],over=[['🇨🇭 Swiss',['Elijah Neuenschwander','Lian Bichsel','Akira Schmid','Kevin Fiala','Nino Niederreiter','Roman Josi','Nico Hischier','Timo Meier','Jonas Siegenthaler','Mason McTavish','Pius Suter','JJ Moser'],8],['🇷🇺 Russia',['Artem Zub','Nikita Kucherov','Ivan Miroshnichenko'],133]]))
+sal={a['id']:(a.get('contract')or{}).get('salary',0) or 0 for f in glob.glob('data/r[0-9]*.json') for g in json.load(open(f))['athletes'] for a in g['items']}
+os.makedirs('web/heads',exist_ok=True)
+for k,e in EP.items():
+    R,miss=json.load(open(f"sp/{e['lg']}_geo.json"));main=max(SH[e['state']],key=len);ys=[y for r in SH[e['state']] for x,y in r];xs=[x for x,y in main];a,b=min(ys),max(ys)
+    I=lambda y:a<=y<=b
+    keep=[p for p in R if I(p['lat'])==I(p.get('elat',p['lat'])) or p['name'] in e['verified']];B=[p for p in keep if I(p['lat'])]
+    for p in B:p['st']=region(p)
+    C=Counter(p['st'] for p in B);own=C[e['state']];over=C[None];tot=len(B);pct=round(100*tot/len(keep))
+    fm=lambda s:s.replace('{pct}',str(pct)).replace('{own}',str(own)).replace('{over}',str(over))
+    assert all(C[x] or x==e['state'] for x in e['rows'])
+    stars={}
+    for c in e['chips']:
+        m=[p for p in B if p['name']==c[0]];assert len(m)==1,(c,len(m));p=m[0];f=f"web/heads/{p['id']}.png"
+        if not os.path.exists(f):urllib.request.urlretrieve(p['head'],f)
+        stars[c[0]]=dict(id=p['id'],lon=p['lon'],lat=p['lat']);print('  ',c[0],p['team'],p['place'],'->',c[1])
+    pts=defaultdict(list)
+    for p in B:pts[(round(p['lon']*5)/5,round(p['lat']*5)/5,p['st']==e['state'])].append(p)
+    ov=[]
+    for l,names,x in e['over']:
+        v=over if names=='ALL' else sum(p['name'] in names for p in B)
+        assert names=='ALL' or v==len(names),(l,v,len(names));ov.append([l,v,x])
+    cen=lambda s:sum(p['lon'] for p in B if p['st']==s)/C[s] if C[s] else (min(xs)+max(xs))/2
+    json.dump(dict(id=k,state=e['state'],L=e['L'],total=tot,kept=len(keep),pct=pct,own=own,lat=[a,b],L0=(min(xs)+max(xs))/2,shape=main,bb=[min(xs)-.6,a-.5,max(xs)+.6,b+.5],dir=e['dir'],alt=e['alt'],off=e['off'],hi=e['hi'],K=e['K'],quiet=e['quiet'],chips=e['chips'],caps=[[x,y,fm(s)] for x,y,s in e['caps']],fact=fm(e['fact']),rows=[[s,C[s],cen(s)] for s in e['rows']],over=ov,stars=stars,lons=[p['lon'] for p in B],
+      pts=[dict(lon=sum(q['lon'] for q in l)/len(l),lat=sum(q['lat'] for q in l)/len(l),n=len(l),own=x[2]) for x,l in pts.items()]),open(f'web/ep_{k}.json','w'))
+    json.dump(B,open(f'sp/{k}_band.json','w'))
+    print(k,'TOTAL',tot,'of',len(keep),f'{tot/len(keep):.1%}','disputed out',len(R)-len(keep),'unlocated',miss,'worst',f'{tot/(len(R)+miss):.1%}','own',own,'over',over,C.most_common(12),'\n')

@@ -20,7 +20,20 @@ Reference: samoj97 "Who Lives At The Same Latitudes As Brazil?" (36 s).
 - Iosivas kept after a manual check (born in Japan, raised in Honolulu).
 - Miami city (25.77 N) is just SOUTH of the line, so its 27 players are not counted.
 
-## Rebuild / new episode
-Run from a work folder: ESPN rosters to `data/r{id}.json`, GeoNames `cities500`, Census places gazetteer, Natural Earth 50m
-states (`data/st50.json`), then `wd.py`, `geo.py`, `tx.py`, `scene.py`, `tiles.sh`, `render.cjs`, `audio.py`.
-New state: change LO/HI in `tx.py`, the state name in `scene.py`, and L0, chips, captions, cutout box and timeline `K` in `index.html`.
+## Episodes 2-4 (same pull, Dec 25 2026)
+| Episode | Count | Share | If every disputed/unlocated player is outside | Twist |
+|---|---|---|---|---|
+| South Carolina x NFL | 650 of 2,525 | 26% | 24.9% | Strip ~220 miles tall, 0 players overseas |
+| California x NBA | 293 of 505 | 58% | 55.3% | More than everywhere else on Earth combined |
+| Idaho x NHL | 392 of 856 | 46% | 45.0% | Nobody in the NHL was born in Idaho |
+
+All 50 states x NFL/NBA/MLB/NHL: `data/state_x_sport_rankings.csv` (disputed birthplaces dropped per state).
+
+## New episode (any state, any sport)
+1. Pull: `wd.py` + `geo.py` + `tx.py` (NFL), `sports.py` (NBA/MLB/NHL), then `rank.py` for the state x sport table.
+2. Add one entry to `EP` in `episodes.py`: state, league, spin direction, timeline `K` (seconds, degrees travelled), star chips, captions, fact.
+   Spin so the dense region comes LAST (east-coast states spin east, others west).
+3. Read the "disputed" and "overseas" lists from `pick.py` by hand before writing any "just N players" caption.
+4. `hi.sh` (map strip), `EP=<id> node render.cjs web fr_<id> 60 <part> 4` for parts 0-3, `audio.py <id> <semitones> <bpm>`, then mux.
+
+`web/engine.html` is the reusable page. `web/index.html` is the original Texas-only version.
