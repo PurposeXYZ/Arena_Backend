@@ -1,0 +1,475 @@
+name,league,team,birthplace,region,lat,lon,source
+Aaron Civale,MLB,BOS,East Windsor,Connecticut,41.917,-72.558,wikidata
+Alec Bohm,MLB,KC,Omaha,Nebraska,41.259,-95.938,wikidata
+Alex Hoppe,MLB,BAL,Davenport,Iowa,41.524,-90.578,espn
+Andrew Sears,MLB,DET,West Warwick,Rhode Island,41.697,-71.522,espn
+Ashton Izzi,MLB,ARI,Omaha,Nebraska,41.256,-95.94,espn
+Austin Peterson,MLB,CLE,Valparaiso,Indiana,41.473,-87.061,espn
+Ben Rice,MLB,NYY,Cohasset,Massachusetts,42.242,-70.804,wikidata
+Blake Dunn,MLB,CIN,Holland,Michigan,42.788,-86.109,espn
+Bobby Miller,MLB,MIN,Elk Grove Village,Illinois,42.003,-87.996,wikidata
+Braden Montgomery,MLB,CHW,Des Moines,Iowa,41.601,-93.609,espn
+Brandyn Garcia,MLB,ARI,Newport,Rhode Island,41.49,-71.313,espn
+Brent Headrick,MLB,NYY,Braidwood,Illinois,41.272,-88.218,wikidata
+Brent Suter,MLB,NYY,Chicago,Illinois,41.882,-87.628,wikidata
+Caden Dana,MLB,LAA,Warwick,New York,41.256,-74.36,espn
+Caleb Durbin,MLB,BOS,Evanston,Illinois,42.047,-87.685,wikidata
+Cam Schlittler,MLB,NYY,Weymouth,Massachusetts,42.221,-70.94,espn
+Cameron Wagoner,MLB,MIL,Ypsilanti,Michigan,42.241,-83.613,espn
+Carter Baumler,MLB,TEX,Des Moines,Iowa,41.601,-93.609,espn
+Chad Patrick,MLB,MIL,Crown Point,Indiana,41.422,-87.356,wikidata
+Chris Roycroft,MLB,ATH,Elmhurst,Illinois,41.899,-87.94,wikidata-name
+Colin Rea,MLB,CHC,Cascade,Iowa,42.298,-91.012,wikidata
+Danny Jansen,MLB,TEX,Elmhurst,Illinois,41.899,-87.94,wikidata
+Derek Hill,MLB,PHI,Des Moines,Iowa,41.591,-93.621,wikidata
+Dominic Canzone,MLB,SEA,Cleveland,Ohio,41.499,-81.695,espn
+Drew Cavanaugh,MLB,SF,Troy,Michigan,42.606,-83.15,espn
+Drew Sommers,MLB,DET,Hoffman Estates,Illinois,42.043,-88.08,espn
+Duncan Davitt,MLB,CIN,Des Moines,Iowa,41.601,-93.609,espn
+Eric Orze,MLB,CHC,Elk Grove Village,Illinois,42.003,-87.996,wikidata
+Evan Reifert,MLB,HOU,Wilton,Iowa,41.589,-91.017,espn
+Garrett Acton,MLB,MIN,Naperville,Illinois,41.786,-88.147,espn
+Grant Wolfram,MLB,BAL,Heath Township,Michigan,42.649,-85.967,wikidata
+Hiromi Itoh,MLB,CHC,Shikabe,Japan,42.04,140.82,manual
+Hunter Brown,MLB,HOU,Detroit,Michigan,42.331,-83.046,espn
+Ian Seymour,MLB,TB,Madison,Connecticut,41.338,-72.629,wikidata
+Isaac Mattson,MLB,SEA,Erie,Pennsylvania,42.13,-80.085,wikidata
+Jack Brannigan,MLB,KC,Chicago,Illinois,41.85,-87.65,espn
+Jack Suwinski,MLB,TB,Chicago,Illinois,41.882,-87.628,wikidata
+Jackson Kent,MLB,WSH,Hanover Park,Illinois,41.999,-88.145,espn
+Jacob Latz,MLB,TEX,Lemont,Illinois,41.675,-87.998,wikidata
+Jacob Melton,MLB,TB,Medford,Oregon,42.327,-122.876,espn
+Jake Cronenworth,MLB,SD,St. Clair,Michigan,42.823,-82.492,wikidata
+Jake McCarthy,MLB,COL,Scranton,Pennsylvania,41.409,-75.662,wikidata
+Jakob Marsee,MLB,MIA,Dearborn,Michigan,42.322,-83.176,espn
+Jared Triolo,MLB,PIT,Nashua,New Hampshire,42.758,-71.464,wikidata
+Jeff Criswell,MLB,HOU,Portage,Michigan,42.201,-85.58,espn
+Jeff Hoffman,MLB,MIN,Cohoes,New York,42.773,-73.703,wikidata
+Jon Adams,MLB,MIL,Hinsdale,Illinois,41.801,-87.937,espn
+Josh Walker,MLB,BAL,Otisville,New York,41.471,-74.539,wikidata
+Joshua Baez,MLB,STL,Boston,Massachusetts,42.358,-71.06,espn
+Justin Wrobleski,MLB,LAD,Hoffman Estates,Illinois,42.043,-88.08,espn
+Kyle Finnegan,MLB,DET,Detroit,Michigan,42.332,-83.047,wikidata
+Lake Bachar,MLB,PIT,Winfield,Illinois,41.862,-88.161,espn
+Logan Evans,MLB,KC,Ann Arbor,Michigan,42.281,-83.748,wikidata
+Lucas Spence,MLB,HOU,Chicago Heights,Illinois,41.506,-87.636,espn
+Mark Manfredi,MLB,COL,Highland Heights,Ohio,41.552,-81.478,espn
+Mason Adams,MLB,COL,Davenport,Iowa,41.524,-90.578,espn
+Matt Shaw,MLB,CHC,Springfield,Massachusetts,42.112,-72.547,wikidata
+Matt Svanson,MLB,STL,Lake Zurich,Illinois,42.192,-88.088,wikidata
+Matt Waldron,MLB,WSH,Omaha,Nebraska,41.256,-95.94,espn
+Matthew Wood,MLB,MIL,Naperville,Illinois,41.786,-88.147,espn
+Max Schuemann,MLB,NYY,Portage,Michigan,42.201,-85.58,wikidata
+Michael Massey,MLB,KC,Palos Park,Illinois,41.666,-87.837,wikidata
+Michael Wacha,MLB,KC,Iowa City,Iowa,41.656,-91.525,wikidata
+Mike Burrows,MLB,HOU,Waterford,Connecticut,41.35,-72.147,wikidata
+Mike Vasil,MLB,CHW,Boston,Massachusetts,42.36,-71.058,wikidata
+Mike Yastrzemski,MLB,ATL,Andover,Massachusetts,42.657,-71.141,wikidata
+Mitch Keller,MLB,PIT,Cedar Rapids,Iowa,41.983,-91.669,wikidata
+Noah Schultz,MLB,CHW,Naperville,Illinois,41.786,-88.147,espn
+Owen Murphy,MLB,ATL,Chicago,Illinois,41.85,-87.65,espn
+Quinn Priester,MLB,MIL,Glendale Heights,Illinois,41.92,-88.079,wikidata
+Ryan Fitzgerald,MLB,MIN,Hinsdale,Illinois,41.801,-87.937,espn
+Ryan Ritter,MLB,COL,Evergreen Park,Illinois,41.721,-87.702,espn
+Ryan Weiss,MLB,SD,South Elgin,Illinois,41.994,-88.292,espn
+Sal Frelick,MLB,MIL,Boston,Massachusetts,42.36,-71.058,wikidata
+Sean Burke,MLB,CHW,Sutton,Massachusetts,42.15,-71.763,espn
+Sean Manaea,MLB,NYM,Valparaiso,Indiana,41.476,-87.057,wikidata
+Sean Murphy,MLB,ATL,Peekskill,New York,41.289,-73.92,wikidata
+Sean Sullivan,MLB,CHW,Boston,Massachusetts,42.358,-71.06,espn
+Seth Halvorsen,MLB,LAD,Chicago,Illinois,41.85,-87.65,espn
+Shane Smith,MLB,CHW,Danvers,Massachusetts,42.575,-70.931,wikidata
+Tate Kuehner,MLB,MIL,Mchenry,Illinois,42.333,-88.267,espn
+Tommy Edman,MLB,LAD,Pontiac,Michigan,42.646,-83.293,wikidata
+Zach McKinstry,MLB,DET,Toledo,Ohio,41.664,-83.555,espn
+AJ Dybantsa,NBA,WSH,Boston,Massachusetts,42.36,-71.058,wikidata
+AJ Green,NBA,MIL,Cedar Falls,Iowa,42.524,-92.446,wikidata
+Aday Mara,NBA,OKC,Zaragoza,Spain,41.65,-0.883,wikidata
+Alex Karaban,NBA,SAC,Framingham,Massachusetts,42.279,-71.417,wikidata
+Anthony Davis,NBA,WSH,Chicago,Illinois,41.882,-87.628,wikidata
+Ayo Dosunmu,NBA,MIN,Chicago,Illinois,41.882,-87.628,wikidata
+Blake Wesley,NBA,IND,South Bend,Indiana,41.676,-86.25,wikidata
+Bryce Hopkins,NBA,DEN,Downers Grove,Illinois,41.795,-88.017,wikidata
+Cam Christie,NBA,LAC,Arlington Heights,Illinois,42.095,-87.981,wikidata
+Carson Cooper,NBA,LAL,Jackson,Michigan,42.246,-84.401,wikidata
+Danny Wolf,NBA,BKN,Glencoe,Illinois,42.131,-87.761,wikidata
+Darius Acuff Jr.,NBA,SAC,Detroit,Michigan,42.332,-83.047,wikidata
+Darius Garland,NBA,LAC,Gary,Indiana,41.581,-87.346,wikidata
+Donovan Clingan,NBA,POR,Bristol,Connecticut,41.681,-72.941,wikidata
+Drew Peterson,NBA,CHI,Libertyville,Illinois,42.284,-87.961,wikidata
+Ebuka Okorie,NBA,DET,Nashua,New Hampshire,42.758,-71.464,wikidata
+Fred VanVleet,NBA,HOU,Rockford,Illinois,42.271,-89.094,wikidata
+Georges Niang,NBA,GS,Methuen,Massachusetts,42.726,-71.191,wikidata
+Goga Bitadze,NBA,ORL,Sagarejo,Georgia,41.737,45.326,wikidata
+Harrison Barnes,NBA,SA,Ames,Iowa,42.027,-93.632,wikidata
+Isaiah Jackson,NBA,LAC,Pontiac,Michigan,42.646,-83.293,wikidata
+Jaden Akins,NBA,NY,Farmington Hills,Michigan,42.485,-83.377,wikidata
+Jamal Cain,NBA,ORL,Pontiac,Michigan,42.646,-83.293,wikidata
+Javon Small,NBA,MEM,South Bend,Indiana,41.676,-86.25,wikidata
+Jayden Quaintance,NBA,SA,Cleveland,Ohio,41.499,-81.695,wikidata
+Jeremiah Fears,NBA,NO,Joliet,Illinois,41.525,-88.083,wikidata
+Jevon Carter,NBA,ORL,Oak Park,Illinois,41.888,-87.789,wikidata
+John Tonje,NBA,POR,North Omaha,Nebraska,41.317,-95.983,wikidata
+John Ukomadu,NBA,WSH,Southfield,Michigan,42.473,-83.222,wikidata
+Josh Dix,NBA,OKC,Council Bluffs,Iowa,41.253,-95.862,wikidata
+Keegan Murray,NBA,SAC,Cedar Rapids,Iowa,41.983,-91.669,wikidata
+Kevin Huerter,NBA,DET,Albany,New York,42.65,-73.767,wikidata
+Kris Dunn,NBA,DEN,New London,Connecticut,41.354,-72.101,wikidata
+Kris Murray,NBA,MEM,Cedar Rapids,Iowa,41.983,-91.669,wikidata
+Kyle Filipowski,NBA,UTAH,Middletown,Connecticut,41.562,-72.651,wikidata
+Mario Hezonja,NBA,CLE,Dubrovnik,Croatia,42.64,18.108,wikidata
+Matas Buzelis,NBA,CHI,Chicago,Illinois,41.882,-87.628,wikidata
+Max Christie,NBA,DAL,Arlington Heights,Illinois,42.095,-87.981,wikidata
+Max Strus,NBA,LAC,Hickory Hills,Illinois,41.724,-87.827,wikidata
+Micah Potter,NBA,POR,Mentor,Ohio,41.691,-81.342,wikidata
+Morez Johnson Jr.,NBA,DAL,Riverdale,Illinois,41.641,-87.631,wikidata
+Myron Gardner,NBA,MIA,Detroit,Michigan,42.332,-83.047,wikidata
+Nate Bittle,NBA,TOR,Central Point,Oregon,42.375,-122.912,wikidata
+Nick Martinelli,NBA,LAC,Glenview,Illinois,42.079,-87.816,wikidata
+RayJ Dennis,NBA,ATL,Plainfield,Illinois,41.617,-88.203,wikidata
+Ryan Rollins,NBA,MIL,Detroit,Michigan,42.332,-83.047,wikidata
+Sergio de Larrea,NBA,DAL,Valladolid,Spain,41.652,-4.729,wikidata
+Simone Fontecchio,NBA,MIA,Pescara,Italy,42.464,14.214,wikidata
+Terrence Shannon Jr.,NBA,MIN,Chicago,Illinois,41.882,-87.628,wikidata
+Tobe Awaka,NBA,CHI,Poughkeepsie,New York,41.705,-73.931,wikidata
+Tyler Kolek,NBA,NY,Cumberland,Rhode Island,41.967,-71.433,wikidata
+AJ Barner,NFL,SEA,Aurora,Ohio,41.319,-81.356,wikidata
+AJ Dillon,NFL,PHI,New London,Connecticut,41.354,-72.101,wikidata
+AJ Henning,NFL,MIA,Frankfort,Illinois,41.496,-87.849,espn
+Aidan Hubbard,NFL,SEA,Cleveland,Ohio,41.499,-81.695,espn
+Aidan Hutchinson,NFL,DET,Plymouth,Michigan,42.371,-83.47,wikidata
+Aidan O'Connell,NFL,LV,Long Grove,Illinois,42.203,-88.006,wikidata
+Alaric Jackson,NFL,LAR,Detroit,Michigan,42.331,-83.046,espn
+Alec Pierce,NFL,IND,Glen Ellyn,Illinois,41.871,-88.063,wikidata
+Alex Palczewski,NFL,DEN,Mount Prospect,Illinois,42.066,-87.937,espn
+Alex Wollschlaeger,NFL,NO,Aurora,Illinois,41.761,-88.32,espn
+Ambry Thomas,NFL,WSH,Detroit,Michigan,42.331,-83.046,espn
+Andre Szmyt,NFL,CLE,Lake Forest,Illinois,42.235,-87.851,wikidata
+Andrew Rupcich,NFL,NE,Wonder Lake,Illinois,42.385,-88.347,espn
+Anterio Thompson,NFL,ATL,Dubuque,Iowa,42.501,-90.665,espn
+Anthony Nelson,NFL,TB,Des Moines,Iowa,41.591,-93.621,wikidata
+Anthony Tyus III,NFL,CAR,Portage,Michigan,42.201,-85.58,espn
+Arvell Reese,NFL,NYG,Cleveland,Ohio,41.499,-81.695,wikidata
+Athan Kaliakmanis,NFL,WSH,Antioch,Illinois,42.477,-88.096,espn
+Avonte Maddox,NFL,DET,Detroit,Michigan,42.332,-83.047,wikidata
+Ben Sinnott,NFL,WSH,Waterloo,Iowa,42.492,-92.346,wikidata
+Benton Whitley,NFL,NE,Springfield,Massachusetts,42.101,-72.59,espn
+Blake Miller,NFL,DET,Strongsville,Ohio,41.315,-81.836,espn
+Bo Richter,NFL,MIN,Naperville,Illinois,41.748,-88.166,wikidata
+Braden Fiske,NFL,LAR,Michigan City,Indiana,41.713,-86.893,wikidata
+Branson Taylor,NFL,LAC,Lorain,Ohio,41.453,-82.182,espn
+Brock Lampe,NFL,BUF,Kenosha,Wisconsin,42.585,-87.821,espn
+Bryce Baringer,NFL,LAR,Waterford,Michigan,42.702,-83.403,wikidata
+Bucky Irving,NFL,TB,Chicago,Illinois,41.882,-87.628,wikidata
+C.J. West,NFL,SF,Chicago,Illinois,41.882,-87.628,wikidata
+CJ Dippre,NFL,TB,Scranton,Pennsylvania,41.409,-75.665,espn
+Caden Prieskorn,NFL,CIN,Lake Orion,Michigan,42.784,-83.24,espn
+Caleb Banks,NFL,MIN,Detroit,Michigan,42.332,-83.047,wikidata
+Caleb Tiernan,NFL,MIN,Livonia,Michigan,42.368,-83.353,espn
+Cam Lewis,NFL,CHI,Detroit,Michigan,42.332,-83.047,wikidata
+Cam Miller,NFL,GB,Solon,Iowa,41.807,-91.496,wikidata
+Carnell Tate,NFL,TEN,Chicago,Illinois,41.882,-87.628,wikidata
+Casey Kreiter,NFL,ARI,Dewitt,Iowa,41.823,-90.544,espn
+Charlie Jones,NFL,NYG,Deerfield,Illinois,42.168,-87.851,wikidata
+Chauncey Golston,NFL,NYG,Detroit,Michigan,42.332,-83.047,wikidata
+Chris Lindstrom,NFL,ATL,Dudley,Massachusetts,42.045,-71.93,wikidata
+Chukwuma Okorafor,NFL,NYJ,Southfield,Michigan,42.473,-83.222,espn
+Coby Bryant,NFL,CHI,Cleveland,Ohio,41.499,-81.695,wikidata
+Cody White,NFL,MIN,Novi,Michigan,42.481,-83.476,wikidata
+Colbie Young,NFL,CIN,Binghamton,New York,42.099,-75.918,espn
+Cole Kmet,NFL,CHI,Lake Barrington,Illinois,42.213,-88.164,wikidata
+Cole Payton,NFL,PHI,Omaha,Nebraska,41.256,-95.94,espn
+Connor Colby,NFL,SF,Cedar Rapids,Iowa,42.008,-91.644,espn
+Cooper Rush,NFL,PIT,Charlotte,Michigan,42.564,-84.836,wikidata
+DaQuan Jones,NFL,NE,Johnson City,New York,42.117,-75.959,wikidata
+Dallis Flowers,NFL,CHI,Chicago,Illinois,41.882,-87.628,wikidata
+Dan Feeney,NFL,TB,Orland Park,Illinois,41.63,-87.854,espn
+Daniel Sobkowicz,NFL,HOU,Arlington Heights,Illinois,42.088,-87.981,espn
+Danny Pinter,NFL,BAL,South Bend,Indiana,41.683,-86.25,espn
+Darien Porter,NFL,LV,Bettendorf,Iowa,41.55,-90.494,wikidata
+Darius Robinson,NFL,ARI,Southfield,Michigan,42.473,-83.222,wikidata
+David Edwards,NFL,NO,Downers Grove,Illinois,41.809,-88.011,espn
+Dean Lowry,NFL,PIT,Rockford,Illinois,42.271,-89.094,espn
+Deion Burks,NFL,IND,Inkster,Michigan,42.294,-83.31,espn
+Del'Shawn Phillips,NFL,LAC,Highland Park,Michigan,42.404,-83.102,wikidata
+Dennis Gardeck,NFL,JAX,Lake in the Hills,Illinois,42.187,-88.347,wikidata
+Denzel Ward,NFL,CLE,Macedonia,Ohio,41.318,-81.501,wikidata
+Deone Walker,NFL,BUF,Detroit,Michigan,42.332,-83.047,wikidata
+Derrick Harmon,NFL,PIT,Detroit,Michigan,42.332,-83.047,wikidata
+Desjuan Johnson,NFL,LAR,Detroit,Michigan,42.332,-83.047,wikidata
+Devon Marshall,NFL,JAX,Boston,Massachusetts,42.358,-71.06,espn
+Dorian Mausi,NFL,TEN,Detroit,Michigan,42.332,-83.047,wikidata
+Dre'Mont Jones,NFL,NE,Cleveland,Ohio,41.499,-81.695,wikidata
+Drew Kendall,NFL,PHI,Norwell,Massachusetts,42.162,-70.794,espn
+Dylan Drummond,NFL,ATL,Cleveland,Ohio,41.499,-81.695,wikidata
+Easton Stick,NFL,TB,Omaha,Nebraska,41.256,-95.94,espn
+Eli Raridon,NFL,NE,Des Moines,Iowa,41.601,-93.609,espn
+Enrique Cruz Jr.,NFL,SF,Chicago,Illinois,41.85,-87.65,espn
+Eric Johnson II,NFL,ATL,Plainfield,Illinois,41.617,-88.203,wikidata
+Eric Saubert,NFL,SEA,Chicago,Illinois,41.882,-87.628,wikidata
+Eric Wilson,NFL,MIN,Redford,Michigan,42.395,-83.297,wikidata
+Ethan Pocic,NFL,BAL,Lemont,Illinois,41.674,-88.002,espn
+Evan Deckers,NFL,TB,Avon,Connecticut,41.81,-72.831,espn
+Eyioma Uwazurike,NFL,DEN,Detroit,Michigan,42.332,-83.047,wikidata
+Frank Crum,NFL,DEN,Laramie,Wyoming,41.311,-105.591,espn
+Garrett Dellinger,NFL,TEN,Clarkston,Michigan,42.736,-83.419,espn
+Gennings Dunker,NFL,PIT,Lena,Illinois,42.379,-89.822,espn
+George Gumbs Jr.,NFL,IND,Chicago,Illinois,41.85,-87.65,espn
+Greg Desrosiers Jr.,NFL,LAC,Lawrence,Massachusetts,42.707,-71.163,espn
+Greg Newsome II,NFL,NYG,Chicago,Illinois,41.882,-87.628,wikidata
+Harrison Phillips,NFL,NYJ,Omaha,Nebraska,41.259,-95.938,wikidata
+Hayden Large,NFL,CHI,Hudsonville,Michigan,42.871,-85.865,espn
+Ifeatu Melifonwu,NFL,TB,Grafton,Massachusetts,42.207,-71.686,wikidata
+Isaac TeSlaa,NFL,DET,Hudsonville,Michigan,42.871,-85.865,wikidata
+Isaiah Likely,NFL,NYG,Cambridge,Massachusetts,42.375,-71.106,wikidata
+J.J. McCarthy,NFL,NYG,Evanston,Illinois,42.047,-87.685,wikidata
+J.R. Singleton,NFL,KC,Gurnee,Illinois,42.37,-87.902,espn
+Jack Campbell,NFL,DET,Cedar Falls,Iowa,42.524,-92.446,wikidata
+Jack Cochrane,NFL,KC,Mount Vernon,Iowa,41.924,-91.42,wikidata
+Jack Driscoll,NFL,PIT,Madison,Connecticut,41.28,-72.598,espn
+Jack Sanborn,NFL,CHI,Lake Zurich,Illinois,42.192,-88.088,wikidata
+Jahdae Walker,NFL,CHI,Cleveland,Ohio,41.499,-81.695,wikidata
+Jake Bobo,NFL,SEA,North Andover,Massachusetts,42.699,-71.136,wikidata
+Jake Elliott,NFL,PHI,Western Springs,Illinois,41.806,-87.901,wikidata
+Jake Hummel,NFL,HOU,Des Moines,Iowa,41.591,-93.621,wikidata
+Jake Moody,NFL,ATL,Commerce Township,Michigan,42.579,-83.488,wikidata
+Jalen Graham,NFL,SF,Detroit,Michigan,42.332,-83.047,wikidata
+Jalen Hunt,NFL,NO,Detroit,Michigan,42.331,-83.046,espn
+James Conner,NFL,ARI,Erie,Pennsylvania,42.13,-80.085,wikidata
+James Ester,NFL,MIA,Detroit,Michigan,42.331,-83.046,espn
+James Hudson III,NFL,TEN,Toledo,Ohio,41.664,-83.555,espn
+Jameson Geers,NFL,MIA,Channahon,Illinois,41.429,-88.229,espn
+Jason Pinnock,NFL,GB,Windsor,Connecticut,41.853,-72.643,wikidata
+Javon Foster,NFL,CIN,Detroit,Michigan,42.331,-83.046,espn
+Jayden Reed,NFL,GB,Chicago,Illinois,41.882,-87.628,wikidata
+Jaylen Reed,NFL,NE,Detroit,Michigan,42.332,-83.047,wikidata
+Jaylon Moore,NFL,KC,Detroit,Michigan,42.331,-83.046,espn
+Jimmy Rolder,NFL,DET,Orland Park,Illinois,41.63,-87.854,espn
+Joe Bachie,NFL,DET,Brook Park,Ohio,41.399,-81.818,wikidata
+John Bullock,NFL,HOU,Omaha,Nebraska,41.259,-95.938,wikidata
+John Jenkins,NFL,BAL,Meriden,Connecticut,41.537,-72.795,wikidata
+John Michael Schmitz Jr.,NFL,NYG,Flossmoor,Illinois,41.543,-87.685,espn
+Jon Rhattigan,NFL,LAR,Naperville,Illinois,41.748,-88.166,wikidata
+Jordan Turner,NFL,DEN,Farmington Hills,Michigan,42.485,-83.377,wikidata
+Josh Gesky,NFL,NYG,Manteno,Illinois,41.251,-87.831,espn
+Josh Priebe,NFL,MIN,Niles,Michigan,41.83,-86.254,espn
+Josh Ross,NFL,MIN,Southfield,Michigan,42.473,-83.222,espn
+Josh Thompson,NFL,ATL,Fenton,Michigan,42.798,-83.705,espn
+Jourdan Lewis,NFL,JAX,Detroit,Michigan,42.332,-83.047,wikidata
+Juice Scruggs,NFL,DET,Ashtabula,Ohio,41.865,-80.79,espn
+Julian Good-Jones,NFL,WSH,Cedar Rapids,Iowa,42.008,-91.644,espn
+Julian Hicks,NFL,SEA,Cleveland,Ohio,41.499,-81.695,espn
+Julian Love,NFL,SEA,Westchester,Illinois,41.854,-87.884,wikidata
+Justin Barron,NFL,DAL,Rocky Hill,Connecticut,41.66,-72.64,espn-manual
+Justin Jackson,NFL,DET,Carol Stream,Illinois,41.913,-88.135,espn
+Justin Joly,NFL,MIA,Brewster,New York,41.397,-73.617,espn
+K.J. Osborn,NFL,TEN,Ypsilanti,Michigan,42.241,-83.613,espn
+Kaden Wetjen,NFL,PIT,Williamsburg,Iowa,41.661,-92.009,espn
+Kadyn Proctor,NFL,MIA,Des Moines,Iowa,41.601,-93.609,espn
+Kaevon Merriweather,NFL,JAX,Belleville,Michigan,42.2,-83.483,wikidata
+Kai Kroeger,NFL,HOU,Lake Forest,Illinois,42.235,-87.851,wikidata
+Kalel Mullings,NFL,TEN,Boston,Massachusetts,42.36,-71.058,wikidata
+Kalen King,NFL,ARI,Detroit,Michigan,42.332,-83.047,wikidata
+Kamal Hadden,NFL,GB,River Rouge,Michigan,42.273,-83.134,wikidata
+Karl Brooks,NFL,GB,Lansing,Michigan,42.733,-84.547,wikidata
+Karson Sharar,NFL,ARI,Iowa Falls,Iowa,42.522,-93.251,espn
+Keeanu Benton,NFL,PIT,Janesville,Wisconsin,42.685,-89.014,wikidata
+Kenneth Grant,NFL,MIA,Merrillville,Indiana,41.486,-87.335,wikidata
+Keondre Jackson,NFL,BAL,Freeport,Illinois,42.292,-89.63,wikidata
+Khalid Kareem,NFL,SF,Detroit,Michigan,42.332,-83.047,wikidata
+Kiran Amegadjie,NFL,PHI,Hinsdale,Illinois,41.801,-87.937,espn
+Kirk Cousins,NFL,MIN,Barrington,Illinois,42.154,-88.132,wikidata
+Kobe King,NFL,ARI,Detroit,Michigan,42.332,-83.047,wikidata
+Laken Tomlinson,NFL,GB,Chicago,Illinois,41.85,-87.65,espn
+Laquon Treadwell,NFL,IND,Chicago,Illinois,41.882,-87.628,wikidata
+Larry Borom,NFL,DET,Detroit,Michigan,42.331,-83.046,espn
+Lew Nichols,NFL,PIT,Detroit,Michigan,42.332,-83.047,wikidata
+Lewis Bond,NFL,HOU,Chicago,Illinois,41.85,-87.65,espn
+Logan Jones,NFL,CHI,Council Bluffs,Iowa,41.262,-95.861,espn
+Logan Lee,NFL,PIT,Orion,Illinois,41.353,-90.377,wikidata
+Lucas Scott,NFL,BAL,Binghamton,New York,42.099,-75.918,espn
+Lukas Van Ness,NFL,GB,Barrington,Illinois,42.154,-88.132,wikidata
+Luke Farrell,NFL,SF,Perry,Ohio,41.759,-81.138,wikidata
+Luke Fortner,NFL,CAR,Sylvania,Ohio,41.719,-83.713,espn
+Luke Newman,NFL,CHI,Bloomfield Hills,Michigan,42.584,-83.245,espn
+Luke Schoonmaker,NFL,DAL,New Haven,Connecticut,41.308,-72.925,wikidata
+Malcolm Koonce,NFL,LV,Peekskill,New York,41.289,-73.92,wikidata
+Marques Sigle,NFL,SF,Omaha,Nebraska,41.259,-95.938,wikidata
+Mason Reiger,NFL,PHI,Hoffman Estates,Illinois,42.043,-88.08,espn
+Max Llewellyn,NFL,MIA,Urbandale,Iowa,41.627,-93.712,espn
+Maxwell Hairston,NFL,BUF,West Bloomfield Township,Michigan,42.569,-83.384,wikidata
+Michael Deiter,NFL,DEN,Curtice,Ohio,41.618,-83.368,espn
+Michael Heldman,NFL,KC,Romeo,Michigan,42.803,-83.013,espn
+Michael Jordan,NFL,BAL,Canton,Michigan,42.309,-83.482,espn
+Mike Danna,NFL,BUF,Detroit,Michigan,42.332,-83.047,wikidata
+Mike Onwenu,NFL,NE,Detroit,Michigan,42.331,-83.046,espn
+Miles Scott,NFL,DEN,Dolton,Illinois,41.639,-87.607,espn
+Mitchell Trubisky,NFL,TEN,Mentor,Ohio,41.691,-81.342,wikidata
+Montorie Foster Jr.,NFL,SEA,Cleveland,Ohio,41.499,-81.695,espn
+Naquan Jones,NFL,HOU,Evanston,Illinois,42.047,-87.685,wikidata
+Nic Jones,NFL,NYG,Detroit,Michigan,42.332,-83.047,wikidata
+Nick Allegretti,NFL,WSH,Frankfort,Illinois,41.496,-87.849,espn
+Nick Gargiulo,NFL,DEN,Yorktown Heights,New York,41.271,-73.778,espn
+Nick Niemann,NFL,GB,Waterloo,Iowa,42.492,-92.346,wikidata
+Nick Samac,NFL,MIN,Mentor,Ohio,41.666,-81.34,espn
+Nick Whiteside,NFL,DET,Auburn Hills,Michigan,42.688,-83.234,wikidata
+Nick Zakelj,NFL,SF,Broadview Heights,Ohio,41.314,-81.685,espn
+Noah Fant,NFL,NO,Omaha,Nebraska,41.259,-95.938,wikidata
+Noah Gray,NFL,KC,Leominster,Massachusetts,42.525,-71.76,wikidata
+Nyzier Fourqurean,NFL,LAR,Mentor,Ohio,41.666,-81.34,espn
+Ozzy Trapilo,NFL,CHI,Norwell,Massachusetts,42.162,-70.794,espn
+Pat Coogan,NFL,TEN,Palos Heights,Illinois,41.668,-87.796,espn
+Pat Freiermuth,NFL,PIT,Newburyport,Massachusetts,42.812,-70.877,wikidata
+Patrick Ricard,NFL,NYG,Spencer,Massachusetts,42.244,-71.992,wikidata
+Peter Skoronski,NFL,TEN,Park Ridge,Illinois,42.011,-87.841,espn
+Pharaoh Brown,NFL,IND,Cleveland,Ohio,41.499,-81.695,wikidata
+Rasheen Ali,NFL,BAL,Cleveland,Ohio,41.499,-81.695,wikidata
+Rayshaun Benny,NFL,BAL,Detroit,Michigan,42.331,-83.046,espn
+Rex Sunahara,NFL,CLE,Bay Village,Ohio,41.485,-81.922,espn
+Riley Moss,NFL,DEN,Des Moines,Iowa,41.591,-93.621,wikidata
+Robert Spillane,NFL,NE,Oak Park,Illinois,41.888,-87.789,wikidata
+Robert Tonyan,NFL,PIT,McHenry,Illinois,42.339,-88.282,wikidata
+Rodney McGraw,NFL,MIA,Chicago,Illinois,41.85,-87.65,espn
+Ryan Flournoy,NFL,DAL,Hazel Crest,Illinois,41.573,-87.686,wikidata
+Rylie Mills,NFL,SEA,Lake Bluff,Illinois,42.281,-87.849,wikidata
+Sabastian Harsh,NFL,HOU,Scottsbluff,Nebraska,41.867,-103.667,espn
+Samuel Womack III,NFL,NYJ,Detroit,Michigan,42.332,-83.047,wikidata
+Sauce Gardner,NFL,IND,Detroit,Michigan,42.332,-83.047,wikidata
+Scott Daly,NFL,CHI,Downers Grove,Illinois,41.809,-88.011,espn
+Scotty Miller,NFL,CHI,Barrington,Illinois,42.154,-88.132,wikidata
+Sean McKeon,NFL,IND,Dudley,Massachusetts,42.045,-71.93,espn
+Sean Murphy-Bunting,NFL,PIT,Macomb,Michigan,42.7,-82.96,espn-manual
+Sebastian Castro,NFL,PIT,Oak Lawn,Illinois,41.715,-87.753,wikidata
+Shaun Dolac,NFL,LAR,West Seneca,New York,42.85,-78.8,wikidata
+Stephen Carlson,NFL,CHI,Jamestown,New York,42.097,-79.235,espn
+Storm Norton,NFL,ATL,Toledo,Ohio,41.664,-83.555,espn
+T.J. Bollers,NFL,JAX,Tiffin,Iowa,41.706,-91.663,espn
+T.J. Edwards,NFL,CHI,Lake Villa,Illinois,42.417,-88.082,wikidata
+Tanner Koziol,NFL,JAX,Bloomingdale,Illinois,41.958,-88.081,espn
+Tavierre Thomas,NFL,NYG,Detroit,Michigan,42.332,-83.047,wikidata
+Taylor Moton,NFL,CAR,Okemos,Michigan,42.722,-84.427,espn
+Thomas Fidone II,NFL,NYG,Council Bluffs,Iowa,41.253,-95.862,wikidata
+Tommy Doman Jr.,NFL,BUF,Rochester Hills,Michigan,42.658,-83.15,espn
+Tommy Eichenberg,NFL,LV,Cleveland,Ohio,41.499,-81.695,wikidata
+Tommy Togiai,NFL,HOU,Pocatello,Idaho,42.862,-112.451,wikidata
+Travis Jones,NFL,BAL,New Haven,Connecticut,41.308,-72.925,wikidata
+Travis Kelce,NFL,KC,Westlake,Ohio,41.454,-81.929,wikidata
+Trevor Keegan,NFL,TB,Crystal Lake,Illinois,42.241,-88.316,espn
+Trevor Nowaske,NFL,DET,Canton,Michigan,42.309,-83.482,wikidata
+Tristan Wirfs,NFL,TB,Mount Vernon,Iowa,41.924,-91.42,wikidata
+Ty Pezza,NFL,BAL,North Kingstown,Rhode Island,41.55,-71.466,espn
+Tycen Anderson,NFL,DEN,Toledo,Ohio,41.653,-83.538,wikidata
+Tyler Booker,NFL,DAL,New Haven,Connecticut,41.308,-72.928,espn
+Tyler Conklin,NFL,DET,Chesterfield Township,Michigan,42.68,-82.795,wikidata
+Tyler Linderbaum,NFL,LV,Solon,Iowa,41.807,-91.494,espn
+Tyler Miller,NFL,DEN,Scranton,Iowa,42.022,-94.545,espn
+Tyler Nubin,NFL,NYG,St. Charles,Illinois,41.919,-88.311,wikidata
+Tyreke Smith,NFL,KC,Cleveland,Ohio,41.499,-81.695,espn
+Tyrone Broden,NFL,SEA,Detroit,Michigan,42.331,-83.046,espn
+Vederian Lowe,NFL,SF,Rockford,Illinois,42.271,-89.094,espn
+Will Johnson,NFL,ARI,Detroit,Michigan,42.332,-83.047,wikidata
+Will Levis,NFL,NYJ,Newton,Massachusetts,42.337,-71.21,wikidata
+Will Pauling,NFL,SF,Chicago,Illinois,41.85,-87.65,espn
+Xavier Nwankpa,NFL,KC,Pleasant Hill,Iowa,41.584,-93.52,espn
+Xavier Truss,NFL,CLE,West Warwick,Rhode Island,41.697,-71.522,espn
+Zach Sieler,NFL,MIA,Howell,Michigan,42.607,-83.929,wikidata
+Zaire Barnes,NFL,NYG,Mundelein,Illinois,42.267,-88.0,wikidata
+Zak Zinter,NFL,CLE,North Andover,Massachusetts,42.699,-71.135,espn
+Aaron Ekblad,NHL,FLA,Windsor,Ontario,42.317,-83.035,wikidata
+Adam Gaudette,NHL,SJ,Taunton,Massachusetts,41.9,-71.09,wikidata
+Alex DeBrincat,NHL,DET,Farmington Hills,Michigan,42.485,-83.377,wikidata
+Alex Iafallo,NHL,WPG,Eden,New York,42.652,-78.897,wikidata
+Alex Nedeljkovic,NHL,SJ,Parma,Ohio,41.392,-81.728,wikidata
+Alex Turcotte,NHL,LA,Elk Grove Village,Illinois,42.003,-87.996,wikidata
+Alex Vlasic,NHL,CHI,Wilmette,Illinois,42.077,-87.724,wikidata
+Andrew Copp,NHL,DET,Ann Arbor,Michigan,42.281,-83.748,wikidata
+Bryan Rust,NHL,PIT,Pontiac,Michigan,42.646,-83.293,wikidata
+Cam Fowler,NHL,STL,Windsor,Ontario,42.317,-83.035,wikidata
+Cam Lund,NHL,SJ,Bridgewater,Massachusetts,41.99,-70.975,espn
+Carter Mazur,NHL,DET,Jackson,Michigan,42.246,-84.401,espn
+Charlie Coyle,NHL,CBJ,Weymouth,Massachusetts,42.221,-70.94,wikidata
+Chase Pietila,NHL,PIT,Howell,Michigan,42.607,-83.929,espn
+Chris Kreider,NHL,MTL,Boxford,Massachusetts,42.661,-70.997,wikidata
+Christian Dvorak,NHL,PHI,Palos Township,Illinois,41.685,-87.853,wikidata
+Colin Blackwell,NHL,DAL,Lawrence,Massachusetts,42.707,-71.163,espn
+Collin Graf,NHL,SJ,Lincoln,Massachusetts,42.426,-71.304,wikidata
+Connor Hellebuyck,NHL,NJ,Commerce Township,Michigan,42.579,-83.488,wikidata
+Conor Garland,NHL,CBJ,Scituate,Massachusetts,42.196,-70.726,wikidata
+Conor Sheary,NHL,BUF,Melrose,Massachusetts,42.458,-71.067,wikidata
+Dakota Joshua,NHL,TOR,Dearborn,Michigan,42.311,-83.213,wikidata
+Declan Carlile,NHL,PIT,Hartland,Michigan,42.665,-83.744,espn
+Drew Commesso,NHL,CHI,Norwell,Massachusetts,42.162,-70.794,espn
+Dylan Larkin,NHL,MTL,Waterford,Michigan,42.702,-83.403,wikidata
+Frank Nazar,NHL,CHI,Mount Clemens,Michigan,42.597,-82.878,wikidata
+Frank Vatrano,NHL,ANA,East Longmeadow,Massachusetts,42.064,-72.513,wikidata
+Gabe Perreault,NHL,NYR,Hinsdale,Illinois,41.801,-87.937,espn
+Gerry Mayhew,NHL,VGK,Wyandotte,Michigan,42.214,-83.15,espn
+Hayden Hodgson,NHL,OTT,Windsor,Ontario,42.317,-83.035,wikidata
+Henry Thrun,NHL,WPG,Southborough,Massachusetts,42.306,-71.525,espn
+Ian Cole,NHL,CHI,Ann Arbor,Michigan,42.281,-83.748,wikidata
+J.T. Compher,NHL,DET,Northbrook,Illinois,42.129,-87.841,wikidata
+Jack Devine,NHL,FLA,Glencoe,Illinois,42.135,-87.758,espn
+Jack Eichel,NHL,VGK,North Chelmsford,Massachusetts,42.639,-71.383,wikidata
+Jacob Trouba,NHL,SJ,Rochester,Michigan,42.681,-83.134,wikidata
+Jake Guentzel,NHL,TB,Omaha,Nebraska,41.259,-95.938,wikidata
+Jalen Chatfield,NHL,CAR,Ypsilanti,Michigan,42.243,-83.618,wikidata
+Jason Polin,NHL,BUF,Holt,Michigan,42.641,-84.515,espn
+Jayden Struble,NHL,NSH,Cumberland,Rhode Island,41.967,-71.433,wikidata
+Joey Daccord,NHL,SEA,North Andover,Massachusetts,42.699,-71.136,wikidata
+John Carlson,NHL,TB,Natick,Massachusetts,42.283,-71.35,wikidata
+John Marino,NHL,UTAH,Easton,Massachusetts,42.024,-71.129,wikidata
+Jordan Harris,NHL,BOS,Haverhill,Massachusetts,42.776,-71.077,espn
+Josh Norris,NHL,BUF,Oxford,Michigan,42.825,-83.265,wikidata
+Kyle Connor,NHL,WPG,Shelby Charter Township,Michigan,42.671,-83.033,wikidata
+Lane Hutson,NHL,MTL,Holland,Michigan,42.788,-86.109,wikidata
+Logan Mailloux,NHL,STL,Belle River,Ontario,42.293,-82.712,espn
+Mackenzie MacEachern,NHL,VAN,Bloomfield Hills,Michigan,42.584,-83.245,espn
+Mackie Samoskevich,NHL,SEA,Sandy Hook,Connecticut,41.42,-73.282,wikidata
+Marc Gatcomb,NHL,VGK,Woburn,Massachusetts,42.479,-71.152,espn
+Matt Boldy,NHL,MIN,Millis,Massachusetts,42.167,-71.358,wikidata
+Matt Grzelcyk,NHL,BUF,Charlestown,Massachusetts,42.375,-71.064,wikidata
+Matt Roy,NHL,WSH,Canton,Michigan,42.309,-83.482,wikidata
+Matty Beniers,NHL,SEA,Hingham,Massachusetts,42.242,-70.89,wikidata
+Max Jones,NHL,EDM,Rochester,Michigan,42.681,-83.134,wikidata
+Max Sasson,NHL,NYR,Birmingham,Michigan,42.547,-83.211,wikidata
+Michael DiPietro,NHL,BOS,Windsor,Ontario,42.3,-83.017,espn
+Michael McCarron,NHL,MIN,Macomb Township,Michigan,42.659,-82.931,wikidata
+Mike Reilly,NHL,COL,Chicago,Illinois,41.882,-87.628,wikidata
+Nick Blankenburg,NHL,PIT,Washington Township,Michigan,42.752,-83.032,wikidata
+Noah Hanifin,NHL,VGK,Boston,Massachusetts,42.36,-71.058,wikidata
+Noah Laba,NHL,NYR,Northville,Michigan,42.431,-83.483,espn
+Noel Acciari,NHL,PHI,Johnston,Rhode Island,41.817,-71.483,wikidata
+Owen Michaels,NHL,EDM,Northville,Michigan,42.431,-83.483,espn
+Paul Cotter,NHL,VAN,Canton,Michigan,42.309,-83.482,wikidata
+Quentin Musty,NHL,SJ,Hamburg,New York,42.716,-78.829,espn
+Ryan Donato,NHL,CHI,Scituate,Massachusetts,42.196,-70.726,wikidata
+Ryan Leonard,NHL,WSH,Amherst,Massachusetts,42.367,-72.517,wikidata
+Ryan Shea,NHL,EDM,Milton,Massachusetts,42.25,-71.067,wikidata
+Sam Colangelo,NHL,ANA,Stoneham,Massachusetts,42.48,-71.1,wikidata
+Spencer Stastney,NHL,PIT,Woodridge,Illinois,41.747,-88.05,espn
+Tim Washe,NHL,ANA,Detroit,Michigan,42.332,-83.047,wikidata
+Travis Mitchell,NHL,ANA,South Lyon,Michigan,42.461,-83.652,espn
+Will Smith,NHL,SJ,Lexington,Massachusetts,42.447,-71.228,wikidata
+Zach Werenski,NHL,CBJ,Grosse Pointe,Michigan,42.383,-82.917,wikidata
+Aaliyah Nye,WNBA,LA,East Lansing,Michigan,42.737,-84.484,espn
+Aneesah Morrow,WNBA,TOR,Chicago,Illinois,41.85,-87.65,espn
+Angela Dugalic,WNBA,WSH,Des Plaines,Illinois,42.033,-87.883,espn
+Bridget Carleton,WNBA,POR,Chatham,Ontario,42.412,-82.185,espn
+Caitlin Clark,WNBA,IND,West Des Moines,Iowa,41.577,-93.711,espn
+Dana Evans,WNBA,LV,Gary,Indiana,41.593,-87.346,espn
+Grace VanSlooten,WNBA,IND,Toledo,Ohio,41.664,-83.555,espn
+Jessica Shepard,WNBA,DAL,Fremont,Nebraska,41.433,-96.498,espn
+Jewell Loyd,WNBA,LV,Lincolnwood,Illinois,42.004,-87.73,espn
+Kayla McBride,WNBA,MIN,Erie,Pennsylvania,42.129,-80.085,espn
+Kiah Stokes,WNBA,GS,Cedar Rapids,Iowa,42.008,-91.644,espn
+Maddy Siegrist,WNBA,DAL,Poughkeepsie,New York,41.7,-73.921,espn
+Natasha Howard,WNBA,MIN,Toledo,Ohio,41.653,-83.538,wikidata-name
+Naz Hillmon,WNBA,ATL,Cleveland,Ohio,41.499,-81.695,espn
+Rickea Jackson,WNBA,CHI,Detroit,Michigan,42.331,-83.046,espn
+Shyanne Sellers,WNBA,LA,Aurora,Ohio,41.318,-81.345,espn
+Skylar Diggins,WNBA,CHI,South Bend,Indiana,41.683,-86.25,espn
+Stefanie Dolson,WNBA,SEA,Port Jervis,New York,41.375,-74.693,espn
+Taina Mair,WNBA,SEA,Boston,Massachusetts,42.358,-71.06,espn
+Taylor Thierry,WNBA,SEA,Cleveland,Ohio,41.499,-81.695,espn
+Veronica Burton,WNBA,GS,Newton,Massachusetts,42.337,-71.209,espn
+Zia Cooke,WNBA,SEA,Toledo,Ohio,41.664,-83.555,espn

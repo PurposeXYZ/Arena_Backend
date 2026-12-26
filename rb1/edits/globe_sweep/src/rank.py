@@ -43,7 +43,7 @@ def locate(lg):
     print(lg,'located',len(R),'missing',len(miss),miss[:14]);return R,len(miss)
 if __name__=='__main__':
     T={}
-    for lg in('nfl','nba','mlb','nhl'):
+    for lg in('nfl','nba','mlb','nhl','wnba'):
         R,m=locate(lg);json.dump([R,m],open(f'sp/{lg}_geo.json','w'))
         for s,(a,b) in B.items():
             ok=[p for p in R if (a<=p['lat']<=b)==(a<=p.get('elat',p['lat'])<=b)];i=[p for p in ok if a<=p['lat']<=b]

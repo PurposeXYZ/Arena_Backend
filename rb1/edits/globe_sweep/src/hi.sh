@@ -5,5 +5,5 @@ print(f"https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&RE
 P
 }
 f(){ curl -s --retry 3 -m 60 -o tex/hi_$1_$2.jpg "$(g $@)"; }; export -f g f
-for i in $(seq 0 15); do echo sc_nfl $i 28 40; echo ca_nba $i 24 50; echo id_nhl $i 33 58; done | xargs -P 8 -L1 bash -c 'f $0 $1 $2 $3'
+for i in $(seq 0 15); do echo ${1:-ma_all} $i ${2:-31} ${3:-50}; done | xargs -P 8 -L1 bash -c 'f $0 $1 $2 $3'
 file tex/hi_* | grep -c JPEG

@@ -29,6 +29,12 @@ Reference: samoj97 "Who Lives At The Same Latitudes As Brazil?" (36 s).
 
 All 50 states x NFL/NBA/MLB/NHL: `data/state_x_sport_rankings.csv` (disputed birthplaces dropped per state).
 
+## Episode 5: Massachusetts x all five leagues (pulled Dec 26 2026)
+- 474 of 5,373 (8.8%): NFL 242, MLB 83, NHL 76, NBA 51, WNBA 22. Massachusetts itself 57; Illinois 124, Michigan 119 (inside the lines).
+- 34 dropped for disputed birthplaces, 30 with no findable birthplace. Two of those 30 may belong in the band but are unconfirmed:
+  Raquel Carrera and Alicia Florez (WNBA, Spain). So never write an exact "overseas" number in a caption.
+- `fill.py` looks up players ESPN has no birthplace for; `combo.py` builds a multi-league episode (league-coloured stacked spikes, live tally).
+
 ## New episode (any state, any sport)
 1. Pull: `wd.py` + `geo.py` + `tx.py` (NFL), `sports.py` (NBA/MLB/NHL), then `rank.py` for the state x sport table.
 2. Add one entry to `EP` in `episodes.py`: state, league, spin direction, timeline `K` (seconds, degrees travelled), star chips, captions, fact.
