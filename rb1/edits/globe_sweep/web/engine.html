@@ -62,7 +62,7 @@ for(const c of C){const s=D.stars[c[0]];if(s.flag)continue;const im=new Image;im
 const caps=D.caps;
 // end card
 const X=l=>40+(l+180)/360*1000;
-{let h='',bins={};D.lons.forEach(l=>{const b=Math.floor(l);bins[b]=(bins[b]||0)+1});const mx=Math.max(...Object.values(bins));for(const b in bins){const v=bins[b],hh=v<3?10:Math.max(6,v/mx*(D.multi?270:300));h+=`<rect x="${X(+b)}" y="${950-hh}" width="2.8" height="${hh}" fill="${b>=Math.floor(D.bb[0]+.6)&&b<D.bb[2]-.6?'#ff4b3e':'#FDCB29'}"/>`}
+{let h='',bins={};D.lons.forEach(l=>{const b=Math.floor(l);bins[b]=(bins[b]||0)+1});const mx=Math.max(...Object.values(bins));for(const b in bins){const v=bins[b],hh=v<3?10:Math.max(6,v/mx*(D.multi?270:300));h+=`<rect x="${X(+b)}" y="${950-hh}" width="2.8" height="${hh}" fill="${b>=Math.floor(D.bb[0]+.6)&&b<D.bb[2]-1.1?'#ff4b3e':'#FDCB29'}"/>`}
 const rows=D.rows;let lab='';
 rows.forEach(([s,v,l],i)=>{const y=1150+i*48,xx=X(l),tx=480;lab+=`<path d="M${xx} 1022 L${200+i*22-(0)} 1050 L${200+i*22} ${y-12} L${tx-12} ${y-12}" fill="none" stroke="#ffffff66" stroke-width="2"/><text x="${tx}" y="${y}" class="l">${s} <tspan fill="#FDCB29">${v}</tspan></text>`});
 D.over.forEach(([s,v,l])=>{const y=1082;lab+=`<path d="M${X(l)} 1022V${y-40}" stroke="#ffffff66" stroke-width="2"/><text x="${Math.min(X(l),925)}" y="${y}" class="l" text-anchor="middle">${s} <tspan fill="#FDCB29">${v}</tspan></text>`});

@@ -35,6 +35,10 @@ All 50 states x NFL/NBA/MLB/NHL: `data/state_x_sport_rankings.csv` (disputed bir
   Raquel Carrera and Alicia Florez (WNBA, Spain). So never write an exact "overseas" number in a caption.
 - `fill.py` looks up players ESPN has no birthplace for; `combo.py` builds a multi-league episode (league-coloured stacked spikes, live tally).
 
+## Episode 6: Alabama x NFL (pulled Dec 26 2026)
+792 of 2,525 (31%); 30.3% if every disputed player is outside. Georgia 191, Texas 158, California 126, Alabama 82, overseas 0.
+Build one episode only: `python3 src/episodes.py al_nfl`.
+
 ## New episode (any state, any sport)
 1. Pull: `wd.py` + `geo.py` + `tx.py` (NFL), `sports.py` (NBA/MLB/NHL), then `rank.py` for the state x sport table.
 2. Add one entry to `EP` in `episodes.py`: state, league, spin direction, timeline `K` (seconds, degrees travelled), star chips, captions, fact.

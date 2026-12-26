@@ -19,6 +19,11 @@ def region(p):
     return min(SH,key=lambda s:min((x-p['lon'])**2+(y-p['lat'])**2 for r in SH[s] for x,y in r))
 Y=lambda s:f'<span style="color:#FDCB29">{s}</span>'
 EP=dict(
+ al_nfl=dict(state='Alabama',lg='nfl',L='NFL',dir=-1,alt=.42,off=11.9,hi=[26,41],verified=[],quiet=[5,15.4],date='Dec 26 2026',
+  K=[[0,-.2],[2,1.2],[3.4,3.2],[5,9],[6.8,60],[10.2,165],[12.8,250],[14.8,322],[16.6,329.5],[18.6,335.6],[20.6,346],[22.8,350.3],[25,351.8],[27.6,355.8],[30.2,357.8],[33,360]],
+  chips=[['George Pickens','Hoover, Alabama',-1,2.3],['Will Anderson Jr.','Hampton, Georgia',2.5,4.4],['Chris Olave','San Marcos, California',15.6,17.6],['Brock Purdy','Queen Creek, Arizona',17.9,19.9],['Kyler Murray','Bedford, Texas',21.4,23.6],['Brian Thomas Jr.','Walker, Louisiana',26.4,28.6],['Chris Jones','Houston, Mississippi',29.1,31.6]],
+  caps=[[5,8,'Every place between these two lines<br>is at the same latitudes as Alabama'],[8.8,12.4,f'All of Europe, Africa and Asia<br>between the lines: {Y("{over} players")}'],[20.2,23,'Then you reach '+Y('Texas')],[25.6,28.2,'Then '+Y('Louisiana')]],
+  fact='That’s {pct}% of the NFL. Georgia alone has<br>{GA} of them. Alabama has {own}.',rows=['California','Arizona','Texas','Louisiana','Mississippi','Alabama','Georgia'],over=[['🌍 Overseas','ALL',60]]),
  sc_nfl=dict(state='South Carolina',lg='nfl',L='NFL',dir=-1,alt=.36,off=11.6,hi=[28,40],verified=[],quiet=[4.4,15],
   K=[[0,-.6],[2.4,1.2],[4.2,14],[6.2,80],[10,170],[12.6,240],[14.6,318],[16.2,324.5],[18.2,330],[20.5,341],[22.5,344.5],[25,349],[27.5,353.5],[30.5,357],[33,360]],
   chips=[['Jadeveon Clowney','Rock Hill, South Carolina',-1,2.9],['Amon-Ra St. Brown','Anaheim Hills, California',15.2,17.6],['Myles Garrett','Arlington, Texas',21.2,23.6],['A.J. Brown','Starkville, Mississippi',25.4,27.6],['Will Anderson Jr.','Hampton, Georgia',29.1,31.4]],
@@ -36,13 +41,15 @@ EP=dict(
   fact='That’s {pct}% of the NHL. Players actually<br>born in Idaho: {own}.',rows=['Idaho','Minnesota','Michigan','Ontario','Québec','Massachusetts','Nova Scotia'],over=[['🇨🇭 Swiss',['Elijah Neuenschwander','Lian Bichsel','Akira Schmid','Kevin Fiala','Nino Niederreiter','Roman Josi','Nico Hischier','Timo Meier','Jonas Siegenthaler','Mason McTavish','Pius Suter','JJ Moser'],8],['🇷🇺 Russia',['Artem Zub','Nikita Kucherov','Ivan Miroshnichenko'],133]]))
 sal={a['id']:(a.get('contract')or{}).get('salary',0) or 0 for f in glob.glob('data/r[0-9]*.json') for g in json.load(open(f))['athletes'] for a in g['items']}
 os.makedirs('web/heads',exist_ok=True)
+import sys
 for k,e in EP.items():
+    if len(sys.argv)>1 and k not in sys.argv[1:]:continue
     R,miss=json.load(open(f"sp/{e['lg']}_geo.json"));main=max(SH[e['state']],key=len);ys=[y for r in SH[e['state']] for x,y in r];xs=[x for x,y in main];a,b=min(ys),max(ys)
     I=lambda y:a<=y<=b
     keep=[p for p in R if I(p['lat'])==I(p.get('elat',p['lat'])) or p['name'] in e['verified']];B=[p for p in keep if I(p['lat'])]
     for p in B:p['st']=region(p)
     C=Counter(p['st'] for p in B);own=C[e['state']];over=C[None];tot=len(B);pct=round(100*tot/len(keep))
-    fm=lambda s:s.replace('{pct}',str(pct)).replace('{own}',str(own)).replace('{over}',str(over))
+    fm=lambda s:s.replace('{pct}',str(pct)).replace('{own}',str(own)).replace('{over}',str(over)).replace('{GA}',str(C['Georgia']))
     assert all(C[x] or x==e['state'] for x in e['rows'])
     stars={}
     for c in e['chips']:
@@ -56,7 +63,7 @@ for k,e in EP.items():
         v=over if names=='ALL' else sum(p['name'] in names for p in B)
         assert names=='ALL' or v==len(names),(l,v,len(names));ov.append([l,v,x])
     cen=lambda s:sum(p['lon'] for p in B if p['st']==s)/C[s] if C[s] else (min(xs)+max(xs))/2
-    json.dump(dict(id=k,state=e['state'],L=e['L'],total=tot,kept=len(keep),pct=pct,own=own,lat=[a,b],L0=(min(xs)+max(xs))/2,shape=main,bb=[min(xs)-.6,a-.5,max(xs)+.6,b+.5],dir=e['dir'],alt=e['alt'],off=e['off'],hi=e['hi'],K=e['K'],quiet=e['quiet'],chips=e['chips'],caps=[[x,y,fm(s)] for x,y,s in e['caps']],fact=fm(e['fact']),rows=[[s,C[s],cen(s)] for s in e['rows']],over=ov,stars=stars,lons=[p['lon'] for p in B],
+    json.dump(dict(id=k,fine=k=='al_nfl',date=e.get('date'),state=e['state'],L=e['L'],total=tot,kept=len(keep),pct=pct,own=own,lat=[a,b],L0=(min(xs)+max(xs))/2,shape=main,bb=[min(xs)-.6,a-.5,max(xs)+.6,b+.5],dir=e['dir'],alt=e['alt'],off=e['off'],hi=e['hi'],K=e['K'],quiet=e['quiet'],chips=e['chips'],caps=[[x,y,fm(s)] for x,y,s in e['caps']],fact=fm(e['fact']),rows=[[s,C[s],cen(s)] for s in e['rows']],over=ov,stars=stars,lons=[p['lon'] for p in B],
       pts=[dict(lon=sum(q['lon'] for q in l)/len(l),lat=sum(q['lat'] for q in l)/len(l),n=len(l),own=x[2]) for x,l in pts.items()]),open(f'web/ep_{k}.json','w'))
     json.dump(B,open(f'sp/{k}_band.json','w'))
     print(k,'TOTAL',tot,'of',len(keep),f'{tot/len(keep):.1%}','disputed out',len(R)-len(keep),'unlocated',miss,'worst',f'{tot/(len(R)+miss):.1%}','own',own,'over',over,C.most_common(12),'\n')
