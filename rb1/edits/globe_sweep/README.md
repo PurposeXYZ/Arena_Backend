@@ -39,6 +39,11 @@ All 50 states x NFL/NBA/MLB/NHL: `data/state_x_sport_rankings.csv` (disputed bir
 792 of 2,525 (31%); 30.3% if every disputed player is outside. Georgia 191, Texas 158, California 126, Alabama 82, overseas 0.
 Build one episode only: `python3 src/episodes.py al_nfl`.
 
+## Episode 7: Nevada x D1 college football (pulled Dec 27 2026)
+- 11,095 of 26,333 (42%) across all 266 FBS + FCS teams. Ohio 1,057, North Carolina 867, Pennsylvania 837; Nevada 162; overseas 6.
+- ESPN's college "birthPlace" is the listed HOMETOWN, so college videos say "from", never "born".
+- `cfb.py` pulls every D1 roster, `cfb_geo.py` locates hometowns (needs GeoNames `US.txt` in `gn/` for townships; without it about 700 players go missing).
+
 ## New episode (any state, any sport)
 1. Pull: `wd.py` + `geo.py` + `tx.py` (NFL), `sports.py` (NBA/MLB/NHL), then `rank.py` for the state x sport table.
 2. Add one entry to `EP` in `episodes.py`: state, league, spin direction, timeline `K` (seconds, degrees travelled), star chips, captions, fact.
