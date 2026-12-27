@@ -44,6 +44,12 @@ Build one episode only: `python3 src/episodes.py al_nfl`.
 - ESPN's college "birthPlace" is the listed HOMETOWN, so college videos say "from", never "born".
 - `cfb.py` pulls every D1 roster, `cfb_geo.py` locates hometowns (needs GeoNames `US.txt` in `gn/` for townships; without it about 700 players go missing).
 
+## Covers (REQUIRED: every video in this format ships with one)
+House look: near-black background, white bold line, gold Instrument Serif italic line, one 3D object, "from -> to" pill. Never a white background.
+- Gold columns are the video's own players from that state (Idaho is flat because it has 0 NHL players).
+- Add the episode to `A` in `src/cover_data.py`, run it, then `bash src/covers.sh <id>` (2160x3840 PNG; export 1080x1920 JPG). Finished covers are in `covers/`.
+- All text and art stay inside the centre 3:4 crop (y 240-1680) that the Instagram grid shows.
+
 ## New episode (any state, any sport)
 1. Pull: `wd.py` + `geo.py` + `tx.py` (NFL), `sports.py` (NBA/MLB/NHL), then `rank.py` for the state x sport table.
 2. Add one entry to `EP` in `episodes.py`: state, league, spin direction, timeline `K` (seconds, degrees travelled), star chips, captions, fact.
