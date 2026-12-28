@@ -9,6 +9,8 @@ canvas{position:absolute;inset:0}.c{position:absolute;left:0;width:1080px;text-a
 .chip{position:absolute;top:548px;height:112px;border-radius:28px;background:#070a12ee;border:2px solid #ffffff30;display:flex;align-items:center;padding:0 30px 0 12px;gap:16px;white-space:nowrap;transform:translateX(-50%)}
 .chip i{width:92px;height:92px;border-radius:50%;background:#FDCB29 center 8%/128% no-repeat;flex:none}.chip b{font:800 38px/1.1 Inter;letter-spacing:-1px;display:block}.chip span{font:600 27px Inter;color:#d3d8e4}
 .ln{position:absolute;width:3px;background:#fffc;transform:translateX(-50%)}.dot{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid #111;transform:translate(-50%,-50%)}
+.crl{position:absolute;top:540px;left:540px;transform:translateX(-50%);font:800 34px/1 Inter;letter-spacing:-.4px;white-space:nowrap;text-shadow:0 2px 10px #000,0 0 5px #000}.crl u{text-decoration:none;color:#FDCB29;margin-left:14px}
+.fc{position:absolute;width:176px;text-align:center;top:596px}.fc i{display:block;margin:0 auto;border-radius:50%;background:#FDCB29 center 8%/128% no-repeat;border:4px solid #fff;box-shadow:0 8px 24px #000c}.fc s{text-decoration:none;display:block;font:700 23px/1 Inter;color:#e3e7f0;margin-top:10px;text-shadow:0 2px 8px #000,0 0 4px #000}.fc b{display:block;font:800 30px/1.1 Inter;letter-spacing:-1px;white-space:nowrap;text-shadow:0 2px 8px #000,0 0 4px #000}
 #end{position:absolute;inset:0;background:#04050d;opacity:0}#fol{position:absolute;inset:0;opacity:0}
 </style><canvas id=g width=1080 height=1920></canvas><div id=ov><div id=top></div><div id=marks></div>
 <div id=title class=c>How Many NFL Players Were<br>Born At Texas’s Latitudes?</div>
@@ -59,6 +61,12 @@ const mid=(LA+LB)/2;cam.position.copy(V(0,mid-D.off,1+D.alt));
 const capY=(1-V(0,LA).project(cam).y)*960+42;$('cap').style.top=Math.min(capY,1480)+'px';
 const C=D.chips;
 for(const c of C){const s=D.stars[c[0]];if(s.flag)continue;const im=new Image;im.src=`heads/${s.id}.png`;await im.decode()}
+const CR=D.crews||[];for(const c of CR)for(const f of c[4]){const im=new Image;im.src=`heads/${f[0]}.png`;await im.decode()}
+const crew=(c,t)=>{const f=win(t,c[2],c[3],.22);if(f<=0)return'';const n=c[4].length,W=n==1?0:Math.min(172,1040/n),sz=n==1?210:152;let l='',h='';
+ c[4].forEach((q,i)=>{const e=clamp((t-c[2]-i*.05)/.3),pop=e<=0?0:1+2.7*Math.pow(e-1,3)+1.7*Math.pow(e-1,2),x=540+(i-(n-1)/2)*W,v=V(q[3],q[4]).applyAxisAngle(up,G.rotation.y).project(cam),px=(v.x+1)*540,py=(1-v.y)*960,y0=596+sz+84;
+  if(px>-60&&px<1140)l+=`<path d="M${x} ${y0}L${px} ${py}" stroke="#000" stroke-opacity=".45" stroke-width="6"/><path d="M${x} ${y0}L${px} ${py}" stroke="#fff" stroke-opacity=".9" stroke-width="2.6"/><circle cx="${px}" cy="${py}" r="8.5" fill="#fff" stroke="#111" stroke-width="4"/>`;
+  h+=`<div class=fc style="left:${x-88}px;transform:scale(${pop});transform-origin:50% ${sz/2}px"><i style="width:${sz}px;height:${sz}px;background-image:url(heads/${q[0]}.png)"></i><s>${q[1]}</s><b style="${q[2].length>9?`font-size:${Math.max(23,270/q[2].length)}px;line-height:33px`:''}">${q[2]}</b></div>`});
+ return`<div style="opacity:${f}"><svg width=1080 height=1920 style="position:absolute;inset:0">${l}</svg><div class=crl>${c[0].toUpperCase()}<u>${c[1]} ${c[1]==1?'PLAYER':'PLAYERS'}</u></div>${h}</div>`};
 const caps=D.caps;
 // end card
 const X=l=>40+(l+180)/360*1000;
@@ -75,7 +83,7 @@ window.draw=t=>{const o=off(t);G.rotation.y=-(L0-D.dir*o)*rad;let c=0;const tl={
  $('num').textContent=(t>32.8?D.total:Math.round(c)).toLocaleString();
  if(D.multi)$('leg').innerHTML=Object.keys(COL).map(k=>`<span style="color:${COL[k]}">${k} <span style="color:#fff;font-variant-numeric:tabular-nums">${t>32.8?D.tot[k]:Math.round(tl[k]||0)}</span></span>`).join('');
  $('title').style.opacity=1-ss(t,4.6,5.1);
- let k='';for(const q of C){const f=win(t,q[2],q[3],.25);if(f<=0)continue;const s=D.stars[q[0]],v=V(s.lon,s.lat);v.applyAxisAngle(up,G.rotation.y);const z=v.clone().project(cam),px=(z.x+1)*540,py=(1-z.y)*960,cx=clamp(px,300,780);k+=`<div style="opacity:${f}"><div class=ln style="left:${px}px;top:660px;height:${Math.max(0,py-660)}px"></div><div class=dot style="left:${px}px;top:${py}px"></div><div class=chip style="left:${cx}px;margin-top:${(1-ss(t,q[2],q[2]+.3))*-24}px">${s.flag?`<i style="font:normal 58px/92px Inter;text-align:center">${s.flag}</i>`:`<i style="background-image:url(heads/${s.id}.png)"></i>`}<div><b>${q[0]}</b><span>${q[4]?`<span style="color:${COL[q[4]]};font-weight:800">${q[4]}</span> · `:''}${q[1]}</span></div></div></div>`}$('marks').innerHTML=k;
+ let k='';for(const q of C){const f=win(t,q[2],q[3],.25);if(f<=0)continue;const s=D.stars[q[0]],v=V(s.lon,s.lat);v.applyAxisAngle(up,G.rotation.y);const z=v.clone().project(cam),px=(z.x+1)*540,py=(1-z.y)*960,cx=clamp(px,300,780);k+=`<div style="opacity:${f}"><div class=ln style="left:${px}px;top:660px;height:${Math.max(0,py-660)}px"></div><div class=dot style="left:${px}px;top:${py}px"></div><div class=chip style="left:${cx}px;margin-top:${(1-ss(t,q[2],q[2]+.3))*-24}px">${s.flag?`<i style="font:normal 58px/92px Inter;text-align:center">${s.flag}</i>`:`<i style="background-image:url(heads/${s.id}.png)"></i>`}<div><b>${q[0]}</b><span>${q[4]?`<span style="color:${COL[q[4]]};font-weight:800">${q[4]}</span> · `:''}${q[1]}</span></div></div></div>`}for(const c of CR)k+=crew(c,t);$('marks').innerHTML=k;
  $('cap').innerHTML='';$('cap').style.opacity=0;for(const q of caps){const f=win(t,q[0],q[1]);if(f>0){$('cap').innerHTML=q[2];$('cap').style.opacity=f}}
  $('end').style.opacity=ss(t,33.7,34.3);const f=ss(t,38,38.3);$('fol').style.opacity=f;$('end').style.filter=f?`blur(${f*22}px) brightness(${1-.75*f})`:'none';
  if(t<34.4)R.render(S,cam)};

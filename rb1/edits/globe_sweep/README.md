@@ -49,6 +49,9 @@ Build one episode only: `python3 src/episodes.py al_nfl`.
 - Overseas 1: George Karlaftis (Athens, hand-checked), who plays for Kansas City.
 - `st10.py` now assigns states with detailed borders. The old 50m borders put St. Louis in Illinois and Cincinnati in Kentucky. End cards corrected: California NBA (Illinois 12, Ohio 15), Alabama (Georgia 192, Texas 157), South Carolina (Georgia 174, Texas 121). Totals were never affected.
 
+## Face rows (default from episode 8 on)
+`crews=[[label, [states], t0, t1, [up to 6 names]], ...]` in `episodes.py` replaces the single-star `chips`. `[None]` = overseas. The build fails if a name isn't in the strip, isn't in that state or has no headshot. Hold the globe ~2.4 s per area and set `K` so the centre line crosses the area as its faces appear.
+
 ## Covers (REQUIRED: every video in this format ships with one)
 House look: near-black background, white bold line, gold Instrument Serif italic line, one 3D object, "from -> to" pill. Never a white background.
 - Gold columns are the video's own players from that state (Idaho is flat because it has 0 NHL players).

@@ -25,10 +25,19 @@ def st2(p):  # border cities (St. Louis, Cincinnati, DC) need real borders; Kans
     return e if same and e in S10 and 'Kansas City' not in (p['city'] or '') else (geo10(p['lon'],p['lat']) or region(p))
 Y=lambda s:f'<span style="color:#FDCB29">{s}</span>'
 EP=dict(
- ks_nfl=dict(state='Kansas',lg='nfl',L='NFL',dir=1,alt=.36,off=11.6,hi=[26,49],verified=['George Karlaftis'],quiet=[9,20.6],date='Dec 28 2026',
-  K=[[0,-1.2],[2.2,.8],[3.8,6.6],[5.2,13],[6.7,21.2],[8.2,24],[9.6,34],[11.4,110],[12.8,126],[14.8,215],[16.2,235],[18.8,240.5],[20.6,300],[22.2,334],[24.2,339],[26.2,344.6],[28.2,348],[30.4,352],[33,360]],
-  chips=[['DJ Giddens','Junction City, Kansas',-1,2.3],['Christian McCaffrey','Castle Rock, Colorado',2.6,4.9],['Davante Adams','Palo Alto, California',7,9.2],['George Karlaftis','🇬🇷 Athens, Greece',15.9,19],['Caleb Williams','Washington, D.C.',22.9,25],['Terry McLaurin','Indianapolis, Indiana',27,29.1],['Kyren Williams','St. Louis, Missouri',29.4,31.6]],
-  caps=[[9.4,12.2,'Every place between these two lines<br>is at the same latitudes as Kansas'],[12.7,15.8,f'All of Asia and Europe<br>between the lines: {Y("{over} player")}'],[16.4,19,'And Karlaftis plays for '+Y('Kansas City')],[20.5,22.8,'Then you hit '+Y('Maryland')],[25,27,'Then '+Y('Ohio')]],
+ ks_nfl=dict(state='Kansas',lg='nfl',L='NFL',dir=1,alt=.36,off=11.6,hi=[26,49],verified=['George Karlaftis'],quiet=[9,19.3],date='Dec 28 2026',
+  K=[[0,-1.2],[2.8,1],[3.4,6.4],[5.8,8],[6.5,23],[9,25],[9.8,38],[11.4,110],[13.4,218],[14.3,236],[17,241],[18.4,310],[19.3,335.8],[20.2,336.9],[21.7,337.8],[22.2,339],[24.6,341.4],[25.1,344.8],[27.2,346.8],[27.6,348.2],[29.6,350],[30,352.6],[32.2,355.6],[33,360]],
+  chips=[],crews=[
+   ['Kansas',['Kansas'],-1,2.9,['Ben Powers','DJ Giddens','Teven Jenkins','Devin Neal','Isaiah Simmons','Cooper Beebe']],
+   ['Colorado',['Colorado'],3.2,5.9,['Christian McCaffrey','Luke McCaffrey','Calais Campbell','Terrance Ferguson','Gunnar Helm','Christian Elliss']],
+   ['California',['California'],6.3,9.1,['Jared Goff','Brock Bowers','Davante Adams','Vita Vea','Cam Skattebo','DaRon Bland']],
+   ['Europe',[None],14.2,17.2,['George Karlaftis']],
+   ['Pennsylvania + New Jersey',['Pennsylvania','New Jersey'],19.2,21.8,['Abdul Carter','Marvin Harrison Jr.','Kyle Pitts Sr.',"D'Andre Swift",'DJ Moore','Jonathan Taylor']],
+   ['D.C. + Maryland + Virginia',['District of Columbia','Maryland','Virginia'],22,24.7,['Caleb Williams','Stefon Diggs','Trevon Diggs','Chase Young','Jordan Addison','TreVeyon Henderson']],
+   ['Ohio',['Ohio'],24.9,27.3,['Jared Verse','Jack Sawyer','Sonny Styles','David Montgomery','DaVon Hamilton','Kaleb Johnson']],
+   ['Indiana + Kentucky',['Indiana','Kentucky'],27.5,29.7,['Terry McLaurin','Tyrone Tracy Jr.','Omar Cooper Jr.','Jeremy Chinn',"Wan'Dale Robinson",'Michael Mayer']],
+   ['Missouri',['Missouri'],29.9,32.4,['Kyren Williams','Jameson Williams','Luther Burden III','Jeremiyah Love','Rachaad White','Drew Lock']]],
+  caps=[[9.3,11.4,'Every place between these two lines<br>is at the same latitudes as Kansas'],[11.6,13.9,'All of Asia between the lines:<br>'+Y('0 players')],[14.9,17.2,'And Karlaftis plays for '+Y('Kansas City')],[17.5,19.2,'Then you hit the '+Y('East Coast')]],
   fact='That’s {pct}% of the NFL. Maryland has {MD}<br>of them. Kansas has {own}.',rows=['California','Colorado','Kansas','Missouri','Ohio','Virginia','Maryland'],over=[['🇬🇷 Greece',['George Karlaftis'],24]]),
  nv_cfb=dict(state='Nevada',lg='cfb',L='D1 Football',dir=1,alt=.46,off=11.9,hi=[25,50],verified=[],quiet=[4.6,18.6],date='Dec 27 2026',hometown=True,hs=.24,ws=.55,
   K=[[0,-1],[2,2],[3.6,5.5],[5.2,13],[7.2,45],[9.8,103],[11.4,110],[13.6,215],[15.4,232],[17.2,249],[19.2,306],[20.8,316],[22.8,320.5],[24.8,326],[26.6,331],[28.6,340.5],[30.2,348.5],[31.6,355],[33,360]],
@@ -76,6 +85,14 @@ for k,e in EP.items():
         m=[p for p in B if p['name']==c[0] and (not e.get('hometown') or p['city'] in c[1])];assert len(m)==1,(c,len(m));p=m[0];f=f"web/heads/{p['id']}.png"
         if not os.path.exists(f):urllib.request.urlretrieve(p['head'],f)
         stars[c[0]]=dict(id=p['id'],lon=p['lon'],lat=p['lat']);print('  ',c[0],p['team'],p['place'],'->',c[1])
+    crews=[]  # rows of up to 6 faces per area: [label, count, t0, t1, [id, first, last, lon, lat]]
+    for l,sts,t0,t1,names in e.get('crews',[]):
+        F=[]
+        for nm in names:
+            m=[p for p in B if p['name']==nm and p['st'] in sts];assert len(m)==1 and m[0]['head'],(nm,len(m));p=m[0];f=f"web/heads/{p['id']}.png"
+            if not os.path.exists(f):urllib.request.urlretrieve(p['head'],f)
+            a1,_,b1=nm.partition(' ');F.append([p['id'],a1,b1,p['lon'],p['lat']]);print('  ',l,nm,p['team'],p['place'],p['pos'])
+        crews.append([l,sum(C[x] for x in sts),t0,t1,sorted(F,key=lambda q:q[3])])
     pts=defaultdict(list)
     for p in B:pts[(round(p['lon']*5)/5,round(p['lat']*5)/5,p['st']==e['state'])].append(p)
     ov=[]
@@ -83,7 +100,7 @@ for k,e in EP.items():
         v=over if names=='ALL' else sum(p['name'] in names for p in B)
         assert names=='ALL' or v==len(names),(l,v,len(names));ov.append([l,v,x])
     cen=lambda s:sum(p['lon'] for p in B if p['st']==s)/C[s] if C[s] else (min(xs)+max(xs))/2
-    json.dump(dict(id=k,home=e.get('hometown'),hs=e.get('hs'),ws=e.get('ws'),col={c[4]:'#FDCB29' for c in e['chips'] if len(c)>4},fine=k in('al_nfl','nv_cfb','ks_nfl'),date=e.get('date'),state=e['state'],L=e['L'],total=tot,kept=len(keep),pct=pct,own=own,lat=[a,b],L0=(min(xs)+max(xs))/2,shape=main,bb=[min(xs)-.6,a-.5,max(xs)+.6,b+.5],dir=e['dir'],alt=e['alt'],off=e['off'],hi=e['hi'],K=e['K'],quiet=e['quiet'],chips=e['chips'],caps=[[x,y,fm(s)] for x,y,s in e['caps']],fact=fm(e['fact']),rows=[[s,C[s],cen(s)] for s in e['rows']],over=ov,stars=stars,lons=[p['lon'] for p in B],
+    json.dump(dict(id=k,crews=crews,home=e.get('hometown'),hs=e.get('hs'),ws=e.get('ws'),col={c[4]:'#FDCB29' for c in e['chips'] if len(c)>4},fine=k in('al_nfl','nv_cfb','ks_nfl'),date=e.get('date'),state=e['state'],L=e['L'],total=tot,kept=len(keep),pct=pct,own=own,lat=[a,b],L0=(min(xs)+max(xs))/2,shape=main,bb=[min(xs)-.6,a-.5,max(xs)+.6,b+.5],dir=e['dir'],alt=e['alt'],off=e['off'],hi=e['hi'],K=e['K'],quiet=e['quiet'],chips=e['chips'],caps=[[x,y,fm(s)] for x,y,s in e['caps']],fact=fm(e['fact']),rows=[[s,C[s],cen(s)] for s in e['rows']],over=ov,stars=stars,lons=[p['lon'] for p in B],
       pts=[dict(lon=sum(q['lon'] for q in l)/len(l),lat=sum(q['lat'] for q in l)/len(l),n=len(l),own=x[2]) for x,l in pts.items()]),open(f'web/ep_{k}.json','w'))
     json.dump(B,open(f'sp/{k}_band.json','w'))
     print(k,'TOTAL',tot,'of',len(keep),f'{tot/len(keep):.1%}','disputed out',len(R)-len(keep),'unlocated',miss,'worst',f'{tot/(len(R)+miss):.1%}','own',own,'over',over,C.most_common(12),'\n')
