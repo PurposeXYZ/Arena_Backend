@@ -25,6 +25,20 @@ def st2(p):  # border cities (St. Louis, Cincinnati, DC) need real borders; Kans
     return e if same and e in S10 and 'Kansas City' not in (p['city'] or '') else (geo10(p['lon'],p['lat']) or region(p))
 Y=lambda s:f'<span style="color:#FDCB29">{s}</span>'
 EP=dict(
+ fl_nfl=dict(state='Florida',lg='nfl',L='NFL',dir=-1,alt=.45,off=11.9,hi=[17,41],verified=['John Metchie III'],quiet=[3.3,14.1],date='Dec 28 2026',
+  K=[[0,-.1],[2.9,.7],[3.6,6],[5.6,55],[7.8,106],[8.9,150],[9.8,203.2],[12.7,206.8],[14.3,345.6],[16.6,347.7],[17.1,348.8],[19.3,350],[19.8,352],[22,353.9],[22.5,355],[24.3,356.4],[24.8,358.2],[26.9,359.2],[29.4,359.7],[32.3,359.95],[33,360]],
+  chips=[],crews=[
+   ['Florida',['Florida'],-1,3,['Lamar Jackson','Derrick Henry','Nick Bosa','Jalen Carter','Ashton Jeanty','Pat Surtain II']],
+   ['Asia',[None],9.7,12.9,['John Metchie III']],
+   ['Texas',['Texas'],14.1,16.8,['Baker Mayfield','CeeDee Lamb','Courtland Sutton',"De'Von Achane",'J.K. Dobbins','Cam Ward']],
+   ['Houston, Texas',[('place','Houston','Texas')],17,19.5,['Jalen Hurts','Jaylen Waddle','Ed Oliver','Matthew Golden','Jalen Milroe',"K'Lavon Chaisson"]],
+   ['Louisiana',['Louisiana'],19.7,22.2,["Ja'Marr Chase",'Justin Jefferson','Malik Nabers','DeVonta Smith','Derek Stingley Jr.','Travis Etienne Jr.']],
+   ['Mississippi + Alabama',['Mississippi','Alabama'],22.4,24.5,['Derick Hall','Jalen Tolbert','Roger McCreary','Velus Jones Jr.',"Cor'Dale Flott",'Malik McClain']],
+   ['North Florida',[('Florida',29.25,32)],24.7,27.1,['Devon Witherspoon','Terrion Arnold','Quinyon Mitchell','Anthony Richardson Sr.','Carson Beck','DeMario Douglas']],
+   ['Central Florida',[('Florida',27,29.25)],27.3,29.6,['Derwin James Jr.','Christian Watson','Michael Penix Jr.','Trey Hendrickson','Khalil Mack','RJ Harvey']],
+   ['South Florida',[('Florida',24,27)],29.8,32.6,['James Cook III','Zay Flowers','Jerry Jeudy','Brian Burns','Geno Smith','Nik Bonitto']]],
+  caps=[[3.4,5.9,'Every place between these two lines<br>is at the same latitudes as Florida'],[6.2,8.9,'All of Africa between the lines:<br>'+Y('0 players')],[10.2,12.9,'Metchie was born in '+Y('Taiwan')],[13,14.2,'Then you hit '+Y('Texas')],[30,32.6,'Florida '+Y('{own}')+'. Georgia '+Y('193')+'.']],
+  fact='That’s {pct}% of the NFL. Florida has {own},<br>more than the rest of the strip combined.',rows=['Texas','Louisiana','Mississippi','Alabama','Florida'],over=[['🇹🇼 Taiwan',['John Metchie III'],121]]),
  ga_nfl=dict(state='Georgia',lg='nfl',L='NFL',dir=-1,alt=.42,off=11.9,hi=[23,44],verified=[],quiet=[5.9,13],date='Dec 28 2026',
   K=[[0,-1.2],[2.9,.2],[3.5,1.9],[5.6,3.8],[6.5,20],[8.3,75],[10.2,150],[11.8,250],[13.1,324.2],[15.6,326.2],[16.1,330.8],[18.3,332.6],[18.9,345.6],[21.6,348.9],[22.1,350.9],[24.1,352.7],[24.6,353.2],[26.5,354.7],[27,355.6],[29.1,357.3],[29.6,358.6],[32.4,359.8],[33,360]],
   chips=[],crews=[
@@ -103,14 +117,17 @@ for k,e in EP.items():
         m=[p for p in B if p['name']==c[0] and (not e.get('hometown') or p['city'] in c[1])];assert len(m)==1,(c,len(m));p=m[0];f=f"web/heads/{p['id']}.png"
         if not os.path.exists(f):urllib.request.urlretrieve(p['head'],f)
         stars[c[0]]=dict(id=p['id'],lon=p['lon'],lat=p['lat']);print('  ',c[0],p['team'],p['place'],'->',c[1])
+    def inn(p,x):  # x: state | None (overseas) | (state,lat0,lat1) | ('place',town,state)
+        if not isinstance(x,tuple):return p['st']==x
+        return p['place']==x[1] and p['st']==x[2] if x[0]=='place' else p['st']==x[0] and x[1]<=p['lat']<x[2]
     crews=[]  # rows of up to 6 faces per area: [label, count, t0, t1, [id, first, last, lon, lat]]
     for l,sts,t0,t1,names,*fixed in e.get('crews',[]):  # trailing 1 = keep this left-to-right order (stops lines crossing)
         F=[]
         for nm in names:
-            m=[p for p in B if p['name']==nm and p['st'] in sts];assert len(m)==1 and m[0]['head'],(nm,len(m));p=m[0];f=f"web/heads/{p['id']}.png"
+            m=[p for p in B if p['name']==nm and any(inn(p,x) for x in sts)];assert len(m)==1 and m[0]['head'],(nm,len(m));p=m[0];f=f"web/heads/{p['id']}.png"
             if not os.path.exists(f):urllib.request.urlretrieve(p['head'],f)
-            a1,_,b1=nm.partition(' ');F.append([p['id'],a1,b1,p['lon'],p['lat']]);print('  ',l,nm,p['team'],p['place'],p['pos'])
-        crews.append([l,sum(C[x] for x in sts),t0,t1,F if fixed else sorted(F,key=lambda q:q[3])])
+            a1,_,b1=nm.partition(' ');F.append([p['id'],a1,b1,p['lon'],p['lat']]);print('  ',l,nm,p['team'],p['place'],p['pos'],round(p['lon'],1))
+        crews.append([l,sum(any(inn(p,x) for x in sts) for p in B),t0,t1,F if fixed else sorted(F,key=lambda q:q[3])])
     pts=defaultdict(list)
     for p in B:pts[(round(p['lon']*5)/5,round(p['lat']*5)/5,p['st']==e['state'])].append(p)
     ov=[]

@@ -53,6 +53,11 @@ Build one episode only: `python3 src/episodes.py al_nfl`.
 - 742 of 2,533 verified (29%); 75 disputed left out, 6 unlocated. Georgia 193 leads its own strip; Texas 142, California 125, Alabama 82. Overseas 0.
 - `episodes.py` now fixes same-name towns (Smael Mondon Jr.: Dallas GA, not Dallas TX).
 
+## Episode 10: Florida x NFL (rosters pulled Dec 28 2026)
+- 430 of 2,568 verified (17%); 40 disputed left out, 6 unlocated. Florida 223 (more than the rest of the strip combined), Texas 119, Louisiana 63. Overseas 1: John Metchie III, born in Taipei (hand-checked; ESPN lists Canada).
+- "Florida 223. Georgia 193." compares both full states with the same rules and the same day's data.
+- `crews` can also count part of a state: `('Florida',lat0,lat1)` or one town: `('place','Houston','Texas')`. North/Central/South Florida split at 29.25 N and 27 N.
+
 ## Face rows (default from episode 8 on)
 `crews=[[label, [states], t0, t1, [up to 6 names]], ...]` in `episodes.py` replaces the single-star `chips`. `[None]` = overseas. The build fails if a name isn't in the strip, isn't in that state or has no headshot. Hold the globe ~2.4 s per area and set `K` so the centre line crosses the area as its faces appear.
 
