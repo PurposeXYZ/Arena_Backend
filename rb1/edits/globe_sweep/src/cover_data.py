@@ -3,7 +3,7 @@ import json
 exec(open('src/episodes.py').read().split("Y=lambda")[0])
 R=json.load(open('sp/nfl_geo.json'))[0]
 tx=[p for p in R if 25.8<=p['lat']<=36.6 and -107<p['lon']<-93.4 and region(p)=='Texas']
-A=dict(ks_nfl=('Kansas','NFL players','🇺🇸','Kansas','🇬🇷','Athens'),tx_nfl=('Texas','NFL players','🇺🇸','Texas','🇯🇵','Tokyo'),sc_nfl=('South Carolina','NFL players','🇺🇸','South Carolina','🇺🇸','Los Angeles'),ca_nba=('California','NBA players','🇺🇸','California','🇬🇷','Athens'),
+A=dict(ga_nfl=('Georgia','NFL players','🇺🇸','Georgia','🇨🇳','Shanghai'),ks_nfl=('Kansas','NFL players','🇺🇸','Kansas','🇬🇷','Athens'),tx_nfl=('Texas','NFL players','🇺🇸','Texas','🇯🇵','Tokyo'),sc_nfl=('South Carolina','NFL players','🇺🇸','South Carolina','🇺🇸','Los Angeles'),ca_nba=('California','NBA players','🇺🇸','California','🇬🇷','Athens'),
  id_nhl=('Idaho','NHL players','🇺🇸','Idaho','🇨🇭','Switzerland'),ma_all=('Massachusetts','Pro athletes','🇺🇸','Massachusetts','🇪🇸','Spain'),al_nfl=('Alabama','NFL players','🇺🇸','Alabama','🇺🇸','San Diego'),nv_cfb=('Nevada','D1 players','🇺🇸','Nevada','🇪🇸','Madrid'))
 O={}
 for k,(s,l,f1,a,f2,b) in A.items():

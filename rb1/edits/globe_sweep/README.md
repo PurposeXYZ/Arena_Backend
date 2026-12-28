@@ -49,6 +49,10 @@ Build one episode only: `python3 src/episodes.py al_nfl`.
 - Overseas 1: George Karlaftis (Athens, hand-checked), who plays for Kansas City.
 - `st10.py` now assigns states with detailed borders. The old 50m borders put St. Louis in Illinois and Cincinnati in Kentucky. End cards corrected: California NBA (Illinois 12, Ohio 15), Alabama (Georgia 192, Texas 157), South Carolina (Georgia 174, Texas 121). Totals were never affected.
 
+## Episode 9: Georgia x NFL (rosters pulled Dec 28 2026)
+- 742 of 2,533 verified (29%); 75 disputed left out, 6 unlocated. Georgia 193 leads its own strip; Texas 142, California 125, Alabama 82. Overseas 0.
+- `episodes.py` now fixes same-name towns (Smael Mondon Jr.: Dallas GA, not Dallas TX).
+
 ## Face rows (default from episode 8 on)
 `crews=[[label, [states], t0, t1, [up to 6 names]], ...]` in `episodes.py` replaces the single-star `chips`. `[None]` = overseas. The build fails if a name isn't in the strip, isn't in that state or has no headshot. Hold the globe ~2.4 s per area and set `K` so the centre line crosses the area as its faces appear.
 
