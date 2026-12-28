@@ -87,6 +87,12 @@ adeclip,highpass=f=75,lowpass=f=16500,afftdn=nf=-50:nr=12:tn=1,bass=g=1.5:f=120:
    - SFX bed: whooshes on camera moves, pops on cards, max 4 RB1 pack hits. Keep pack hits off the VO words; put them in gaps, e.g. the fahhh after the punchline.
    - GAMR clip audio is always muted.
 
+## Satellite videos ("How many players are at X's latitudes?") and their covers
+- Music-only 40 s 9:16 globe videos. The code, data and instructions are in `rb1/edits/globe_sweep/` (start with its README).
+- **RULE (Robert, Dec 2026): every satellite video ships with a cover photo.** Make it without being asked and deliver the video and cover together. The video isn't finished until its cover is.
+- Look: signature black background (never white), bold white line, gold serif italic line, one gold 3D object built from that video's real data, and a "from → to" pill. Same layout every time, so the grid reads as a series.
+- 1080x1920 JPG, with everything inside the centre 3:4 crop that the Instagram grid shows. Build steps are under "Covers" in the README.
+
 ## GAMR in every video
 - Every map Short ends with a 2–3s app cameo after the payoff: the end card from `assets/gamr_clips/08_original_whos_open_12s_9x16.mp4` (8.7–11.5s) or the "Your turn" card from 09 (7.5–10s). Muted under the VO, with the CTA "Play today's 5 snaps free — playgamr.com/daily".
 - On 1–2 football-IQ videos a day (coverages, the pass map, reads), weave the clip in mid-video instead. Use 10 "Read It Again", 1.4–10.8s.
