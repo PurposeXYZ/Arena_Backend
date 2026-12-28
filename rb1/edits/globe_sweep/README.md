@@ -44,6 +44,11 @@ Build one episode only: `python3 src/episodes.py al_nfl`.
 - ESPN's college "birthPlace" is the listed HOMETOWN, so college videos say "from", never "born".
 - `cfb.py` pulls every D1 roster, `cfb_geo.py` locates hometowns (needs GeoNames `US.txt` in `gn/` for townships; without it about 700 players go missing).
 
+## Episode 8: Kansas x NFL (rosters pulled Dec 28 2026)
+- 437 of 2,564 verified (17%); 44 disputed left out, 6 unlocated. Maryland 73, California 69, Missouri 48, Ohio 45; Kansas 21.
+- Overseas 1: George Karlaftis (Athens, hand-checked), who plays for Kansas City.
+- `st10.py` now assigns states with detailed borders. The old 50m borders put St. Louis in Illinois and Cincinnati in Kentucky. End cards corrected: California NBA (Illinois 12, Ohio 15), Alabama (Georgia 192, Texas 157), South Carolina (Georgia 174, Texas 121). Totals were never affected.
+
 ## Covers (REQUIRED: every video in this format ships with one)
 House look: near-black background, white bold line, gold Instrument Serif italic line, one 3D object, "from -> to" pill. Never a white background.
 - Gold columns are the video's own players from that state (Idaho is flat because it has 0 NHL players).
