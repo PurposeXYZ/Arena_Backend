@@ -28,15 +28,18 @@ for i in range(int(D/b)):
         for j,x in enumerate(q):add(t,(np.sin(2*np.pi*m(x)*t0)+.5*np.sin(2*np.pi*m(x)*1.004*t0))*env,.045,(-.4,.4)[j%2])
     for h in(0,.75) if not quiet else (0,):add(t+h*b,tone(m(q[0]-24),.45,5),.26)
     for h in range(2):add(t+h*b/2,tone(m(q[(i*2+h)%4]+12),.4,9),.05 if quiet else .07,(-.5,.5)[h])
+MUSIC=len(sys.argv)>4 and sys.argv[4]=='music'  # house rule: FX only, no music
+TK=1 if MUSIC else 2.4  # reveal ticks carry the counter, so lift them once the beat is gone
+if not MUSIC:L[:]=0;R[:]=0
 rev=json.load(open('still_'+EPI+'/rev.json'));last=-1
 sc=[69,72,74,76,79,81,84,86,88,91]
 for at,n in sorted(rev):
     if at>0 and at-last>.075:
-        last=at;add(at,tone(m(sc[int(min(9,max(0,(at-21)*.9 if at>21 else at*.8)))]+12),.18,26,(1,.2)),.055+.004*min(n,20),.2)
+        last=at;add(at,tone(m(sc[int(min(9,max(0,(at-21)*.9 if at>21 else at*.8)))]+12),.18,26,(1,.2)),(.055+.004*min(n,20))*TK,.2)
 over=[rv for rv,n in rev if QA+1<rv<QB-.8]
 for at in over: add(at,tone(m(88),1.6,3,(1,.5,.3)),.2 if len(over)<8 else .07);add(at,k,.7 if len(over)<8 else .2)
 def riser(d):t=T(d);n=np.cumsum(rng.normal(size=len(t)));n-=np.convolve(n,np.ones(200)/200,'same');n/=abs(n).max();return n*(t/d)**2.5
 add(QB-1.9,riser(1.9),.4);add(31.9,riser(1.75),.3)
 for t in(QB,33.75):bo=T(1.8);add(t,np.sin(2*np.pi*(38*bo+7*(1-np.exp(-bo*12))))*np.exp(-bo*2.4),.8);add(t,clap(),.2)
 x=np.stack([L,R],1)[:N];x[-int(.6*sr):]*=np.linspace(1,0,int(.6*sr))[:,None];x=np.tanh(x*1.1);x/=abs(x).max()*1.1
-w=wave.open('bed_'+EPI+'.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(sr);w.writeframes((x*32767).astype('<i2').tobytes())
+w=wave.open(('bed_' if MUSIC else 'fx_')+EPI+'.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(sr);w.writeframes((x*32767).astype('<i2').tobytes())

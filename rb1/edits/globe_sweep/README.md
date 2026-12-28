@@ -52,6 +52,9 @@ Build one episode only: `python3 src/episodes.py al_nfl`.
 ## Face rows (default from episode 8 on)
 `crews=[[label, [states], t0, t1, [up to 6 names]], ...]` in `episodes.py` replaces the single-star `chips`. `[None]` = overseas. The build fails if a name isn't in the strip, isn't in that state or has no headshot. Hold the globe ~2.4 s per area and set `K` so the centre line crosses the area as its faces appear.
 
+## Sound: effects only, no music
+`audio.py <id> <semitones> <bpm>` writes `fx_<id>.wav`: counter ticks, overseas chimes, risers and impacts. Mux it with `-af volume=-1dB`, not loudnorm (sparse effects get pumped up); expect about -20 LUFS. The old beat only comes back with a 4th argument, `music`.
+
 ## Covers (REQUIRED: every video in this format ships with one)
 House look: near-black background, white bold line, gold Instrument Serif italic line, one 3D object, "from -> to" pill. Never a white background.
 - Gold columns are the video's own players from that state (Idaho is flat because it has 0 NHL players).
