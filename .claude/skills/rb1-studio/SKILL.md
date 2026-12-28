@@ -91,7 +91,7 @@ adeclip,highpass=f=75,lowpass=f=16500,afftdn=nf=-50:nr=12:tn=1,bass=g=1.5:f=120:
 - Music-only 40 s 9:16 globe videos. The code, data and instructions are in `rb1/edits/globe_sweep/` (start with its README).
 - **RULE (Robert, Dec 2026): every satellite video ships with a cover photo.** Make it without being asked and deliver the video and cover together. The video isn't finished until its cover is.
 - Look: signature black background (never white), bold white line, gold serif italic line, one gold 3D object built from that video's real data, and a "from → to" pill. Same layout every time, so the grid reads as a series.
-- **Faces (Robert, Dec 2026):** show 5-6 player faces per area, never just one, unless the area really has fewer. Use the `crews` rows in `episodes.py`: ESPN headshots, each with a line to the birthplace and an "AREA + count" label.
+- **Faces (Robert, Dec 2026):** show 5-6 player faces per area, never just one, unless the area really has fewer. Use the `crews` rows in `episodes.py`: ESPN headshots, each with a gold curved line that draws itself down to the birthplace (never straight white lines; no crossing lines) and an "AREA + count" label.
 - 1080x1920 JPG, with everything inside the centre 3:4 crop that the Instagram grid shows. Build steps are under "Covers" in the README.
 
 ## GAMR in every video

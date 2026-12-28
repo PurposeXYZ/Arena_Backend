@@ -33,7 +33,7 @@ EP=dict(
    ['California',['California'],6.3,9.1,['Jared Goff','Brock Bowers','Davante Adams','Vita Vea','Cam Skattebo','DaRon Bland']],
    ['Europe',[None],14.2,17.2,['George Karlaftis']],
    ['Pennsylvania + New Jersey',['Pennsylvania','New Jersey'],19.2,21.8,['Abdul Carter','Marvin Harrison Jr.','Kyle Pitts Sr.',"D'Andre Swift",'DJ Moore','Jonathan Taylor']],
-   ['D.C. + Maryland + Virginia',['District of Columbia','Maryland','Virginia'],22,24.7,['Caleb Williams','Stefon Diggs','Trevon Diggs','Chase Young','Jordan Addison','TreVeyon Henderson']],
+   ['D.C. + Maryland + Virginia',['District of Columbia','Maryland','Virginia'],22,24.7,['TreVeyon Henderson','Jordan Addison','Stefon Diggs','Trevon Diggs','Caleb Williams','Chase Young'],1],
    ['Ohio',['Ohio'],24.9,27.3,['Jared Verse','Jack Sawyer','Sonny Styles','David Montgomery','DaVon Hamilton','Kaleb Johnson']],
    ['Indiana + Kentucky',['Indiana','Kentucky'],27.5,29.7,['Terry McLaurin','Tyrone Tracy Jr.','Omar Cooper Jr.','Jeremy Chinn',"Wan'Dale Robinson",'Michael Mayer']],
    ['Missouri',['Missouri'],29.9,32.4,['Kyren Williams','Jameson Williams','Luther Burden III','Jeremiyah Love','Rachaad White','Drew Lock']]],
@@ -86,13 +86,13 @@ for k,e in EP.items():
         if not os.path.exists(f):urllib.request.urlretrieve(p['head'],f)
         stars[c[0]]=dict(id=p['id'],lon=p['lon'],lat=p['lat']);print('  ',c[0],p['team'],p['place'],'->',c[1])
     crews=[]  # rows of up to 6 faces per area: [label, count, t0, t1, [id, first, last, lon, lat]]
-    for l,sts,t0,t1,names in e.get('crews',[]):
+    for l,sts,t0,t1,names,*fixed in e.get('crews',[]):  # trailing 1 = keep this left-to-right order (stops lines crossing)
         F=[]
         for nm in names:
             m=[p for p in B if p['name']==nm and p['st'] in sts];assert len(m)==1 and m[0]['head'],(nm,len(m));p=m[0];f=f"web/heads/{p['id']}.png"
             if not os.path.exists(f):urllib.request.urlretrieve(p['head'],f)
             a1,_,b1=nm.partition(' ');F.append([p['id'],a1,b1,p['lon'],p['lat']]);print('  ',l,nm,p['team'],p['place'],p['pos'])
-        crews.append([l,sum(C[x] for x in sts),t0,t1,sorted(F,key=lambda q:q[3])])
+        crews.append([l,sum(C[x] for x in sts),t0,t1,F if fixed else sorted(F,key=lambda q:q[3])])
     pts=defaultdict(list)
     for p in B:pts[(round(p['lon']*5)/5,round(p['lat']*5)/5,p['st']==e['state'])].append(p)
     ov=[]
