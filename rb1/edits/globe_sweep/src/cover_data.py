@@ -10,3 +10,6 @@ for k,(s,l,f1,a,f2,b) in A.items():
     B=tx if k=='tx_nfl' else [p for p in json.load(open(f'sp/{k}_band.json')) if p['st']==s]
     O[k]=dict(state=s,l1=l,l2='level with '+s,f1=f1,a=a,f2=f2,b=b,pts=[[p['lon'],p['lat']] for p in B]);print(k,len(B))
 json.dump(O,open('web/covers.json','w'))
+# whole-country cover for the state tour
+from draft_pts import P as DP
+O['draft']=dict(state='USA',l1='NFL players',l2='ranked by state',f1='',a='',f2='',b='',pill='<em>🏈</em>Where does yours rank?',pts=DP);json.dump(O,open('web/covers.json','w'))

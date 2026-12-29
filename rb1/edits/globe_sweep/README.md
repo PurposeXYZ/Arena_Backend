@@ -58,6 +58,13 @@ Build one episode only: `python3 src/episodes.py al_nfl`.
 - "Florida 223. Georgia 193." compares both full states with the same rules and the same day's data.
 - `crews` can also count part of a state: `('Florida',lat0,lat1)` or one town: `('place','Houston','Texas')`. North/Central/South Florida split at 29.25 N and 27 N.
 
+## State tour: NFL players + draft picks, every state (rosters pulled Dec 29 2026)
+- The globe flies over every state (`engine_draft.html`, 49 s). Order, hold times and camera heights are in `ORDER`, `HOLD`, `FAST` and `ST`.
+- Data: `src/draft.py` -> `web/ep_draft.json`. Current rosters + practice squads by birth state; draft picks from nflverse `players.csv` (saved as `data/nflv_players.csv`, not committed).
+- 2,468 counted (154 left out because sources disagree on the state, 6 unlocated). 2,389 in the 50 states + D.C., 1,558 of them drafted. TX 260/172, FL 225/152, CA 222/136, GA 192/137. Maine and Vermont are 0 in both sources.
+- Florida and California are close enough that the disputed players could swap them.
+- Steps: draft.py, `EP=draft node src/render.cjs web still_draft 60 rev`, `audio_draft.py 49 38.8` (duration, TE as printed by the page), `all.sh draft`, encode.
+
 ## Face rows (default from episode 8 on)
 `crews=[[label, [states], t0, t1, [up to 6 names]], ...]` in `episodes.py` replaces the single-star `chips`. `[None]` = overseas. The build fails if a name isn't in the strip, isn't in that state or has no headshot. Hold the globe ~2.4 s per area and set `K` so the centre line crosses the area as its faces appear.
 

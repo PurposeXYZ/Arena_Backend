@@ -15,8 +15,8 @@ const id=new URLSearchParams(location.search).get('id'),D=(await(await fetch('co
 await document.fonts.load('italic 100px CoverSerif');await document.fonts.ready;
 l1.textContent=D.l1;l2.textContent=D.l2;
 for(const e of[l1,l2]){const s=Math.min(1.12,(e==l1?920:975)/e.offsetWidth);e.style.transform=`translateX(-50%) scale(${s})`;if(e==l1)l2.style.top=306+e.offsetHeight*s+16+'px'}
-pill.innerHTML=`<em>${D.f1}</em>${D.a}<u>→</u><em>${D.f2}</em>${D.b}`;if(pill.offsetWidth>930)pill.style.transform=`translateX(-50%) scale(${930/pill.offsetWidth})`;
-const us=await(await fetch('states-10m.json')).json(),g=topojson.feature(us,us.objects.states).features.find(f=>f.properties.name==D.state).geometry;
+pill.innerHTML=D.pill||`<em>${D.f1}</em>${D.a}<u>→</u><em>${D.f2}</em>${D.b}`;if(pill.offsetWidth>930)pill.style.transform=`translateX(-50%) scale(${930/pill.offsetWidth})`;
+const us=await(await fetch('states-10m.json')).json(),FT=topojson.feature(us,us.objects.states).features,US=D.state=='USA',g=US?{type:'MultiPolygon',coordinates:FT.filter(f=>+f.id<57&&!['02','15'].includes(f.id)).flatMap(f=>f.geometry.type=='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates).filter(p=>p[0].length>12)}:FT.find(f=>f.properties.name==D.state).geometry;
 const polys=(g.type=='Polygon'?[g.coordinates]:g.coordinates).map(p=>p[0]);const all=polys.flat(),la=all.map(p=>p[1]),lo=all.map(p=>p[0]);
 const c0=(Math.min(...lo)+Math.max(...lo))/2,c1=(Math.min(...la)+Math.max(...la))/2,k=Math.cos(c1*Math.PI/180);
 const W=(Math.max(...lo)-Math.min(...lo))*k,H=Math.max(...la)-Math.min(...la),S=Math.min(10/W,9.4/H);
@@ -29,13 +29,13 @@ const DEP=.62;
 for(const q of polys){const s=new T.Shape(q.map(p=>new T.Vector2(...P(p))));const e=new T.ExtrudeGeometry(s,{depth:DEP,bevelEnabled:true,bevelSize:.035,bevelThickness:.05,bevelSegments:3});e.translate(0,0,-DEP-.05);
  const m=new T.Mesh(e,[new T.MeshStandardMaterial({color:0x1a140b,roughness:.5,metalness:.2}),new T.MeshStandardMaterial({color:0xd99a14,roughness:.38,metalness:.35})]);m.castShadow=m.receiveShadow=true;sc.add(m)}
 // column grid
-const N=74,st=Math.max(10*Math.min(1,W*S/10),9.4*Math.min(1,H*S/9.4))/N,ins=(x,y)=>polys.some(q=>{let c=false;for(let i=0,j=q.length-1;i<q.length;j=i++){const[a,b]=q[i],[e,f]=q[j];if((b>y)!=(f>y)&&x<(e-a)*(y-b)/(f-b)+a)c=!c}return c});
+const N=US?104:74,st=Math.max(10*Math.min(1,W*S/10),9.4*Math.min(1,H*S/9.4))/N,ins=(x,y)=>polys.some(q=>{let c=false;for(let i=0,j=q.length-1;i<q.length;j=i++){const[a,b]=q[i],[e,f]=q[j];if((b>y)!=(f>y)&&x<(e-a)*(y-b)/(f-b)+a)c=!c}return c});
 const pts=D.pts.map(P),cells=[];let mx=0;
 for(let i=-N;i<=N;i++)for(let j=-N;j<=N;j++){const X=i*st,Y=j*st;const L=(a,b)=>ins(a/S/k+c0,b/S+c1),h=st*.42;if(!(L(X-h,Y-h)&&L(X+h,Y+h)&&L(X-h,Y+h)&&L(X+h,Y-h)))continue;let d=0,near=0;const s1=st*.62,s2=st*3.6;for(const[a,b]of pts){const r=(a-X)**2+(b-Y)**2;d+=Math.exp(-r/2/s1/s1);near+=Math.exp(-r/2/s2/s2)}cells.push([X,Y,d,near]);mx=Math.max(mx,d)}
 const mn=Math.max(...cells.map(c=>c[3]),1e-6);
 const b=new T.BoxGeometry(1,1,1);b.translate(0,0,.5);const im=new T.InstancedMesh(b,new T.MeshStandardMaterial({roughness:.42,metalness:.1}),cells.length);im.castShadow=im.receiveShadow=true;
 const lo_=new T.Color(0x241b0c),mi=new T.Color(0xfdcb29),hi=new T.Color(0xfff6d6),M=new T.Matrix4,C=new T.Color;let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-cells.forEach(([X,Y,d,ne],i)=>{const t=mx?Math.pow(d/mx,.6):0,u=Math.pow(ne/mn,.5)*(mx?1:0),z=.05+.035*rnd()+.30*u+2.7*t;M.makeScale(st*.8,st*.8,z);M.setPosition(X,Y,0);im.setMatrixAt(i,M);const v=Math.min(1,.045*rnd()+.60*u+.62*t);v<.6?C.lerpColors(lo_,mi,v/.6):C.lerpColors(mi,hi,(v-.6)/.4);im.setColorAt(i,C)});sc.add(im);
+cells.forEach(([X,Y,d,ne],i)=>{const t=mx?Math.pow(d/mx,.6):0,u=Math.pow(ne/mn,.5)*(mx?1:0),z=.05+.035*rnd()+.30*u+(US?1.5:2.7)*t;M.makeScale(st*.8,st*.8,z);M.setPosition(X,Y,0);im.setMatrixAt(i,M);const v=Math.min(1,.045*rnd()+.60*u+.62*t);v<.6?C.lerpColors(lo_,mi,v/.6):C.lerpColors(mi,hi,(v-.6)/.4);im.setColorAt(i,C)});sc.add(im);
 const cam=new T.PerspectiveCamera(24,1080/1920,1,200);const el=57*Math.PI/180,dist=46;cam.up.set(0,1,0);cam.position.set(0,-Math.cos(el)*dist,Math.sin(el)*dist);cam.lookAt(0,0,0);cam.updateMatrixWorld();
 // fit the state into its box: 80..1000 x 740..1410
 const box=()=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;const v=new T.Vector3;for(const q of polys)for(const p of q)for(const z of[-DEP,.2]){v.set(...P(p),z).project(cam);const x=(v.x+1)*540,y=(1-v.y)*960;a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);d=Math.max(d,y)}return[a,b,c,d]};
