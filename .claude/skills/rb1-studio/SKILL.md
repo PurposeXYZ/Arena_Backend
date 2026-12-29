@@ -87,6 +87,9 @@ adeclip,highpass=f=75,lowpass=f=16500,afftdn=nf=-50:nr=12:tn=1,bass=g=1.5:f=120:
    - SFX bed: whooshes on camera moves, pops on cards, max 4 RB1 pack hits. Keep pack hits off the VO words; put them in gaps, e.g. the fahhh after the punchline.
    - GAMR clip audio is always muted.
 
+## Captions
+- **RULE (Robert, Dec 2026): every caption starts with "Follow @rb1school"** as its first line. Then the hook with the number, a question that starts an argument, and the GAMR comment CTA.
+
 ## Satellite videos ("How many players are at X's latitudes?") and their covers
 - 40 s 9:16 globe videos with no voiceover. **Sound: effects only, NO music (Robert, Dec 2026).** The code, data and instructions are in `rb1/edits/globe_sweep/` (start with its README).
 - **RULE (Robert, Dec 2026): every satellite video ships with a cover photo.** Make it without being asked and deliver the video and cover together. The video isn't finished until its cover is.
