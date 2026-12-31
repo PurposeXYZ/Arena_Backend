@@ -1,10 +1,10 @@
 # Which NFL quarterback has been sacked the most?
-About 175 spoken words. **Bold** = punch, … = beat, (pause) = breath.
+About 150 spoken words. **Bold** = punch, … = beat, (pause) = breath.
 
 Which NFL **quarterback**… has been **sacked** the most?
 
 I counted **every sack**… since **1999**.
-Almost **27,000** of them… across **209 quarterbacks**.
+About **27,000** of them… across **209 quarterbacks**.
 
 **Half** of them were sacked **72 times** or fewer… in their **whole career**.
 Only **26**… have been sacked more than **300** times.
@@ -36,9 +36,9 @@ He got sacked **one time** that year… and that was **it**.
 Optional GAMR ending (replaces the last line):
 Think **you** can get the ball out in time? Comment **GAMR**… and I'll send you the link to play **free**.
 
-## Fact sheet (pulled Dec 26, 2026; games through Dec 25)
+## Fact sheet (refreshed Dec 31, 2026; games through Dec 28)
 - Counting rule: QBs who entered the NFL in 1999 or later, 10+ games with a pass or sack. Regular season only. Plays wiped out by penalty don't count.
-- 209 QBs, 26,924 sacks, median 72, 26 above 300, 5 above 500 (nflverse play-by-play).
+- 209 QBs, 26,984 sacks, median 72, 26 above 300, 5 above 500 (nflverse play-by-play).
 - Career totals use ESPN: Rodgers 631 (274 games), Wilson 570, Brady 565 (335 games), Roethlisberger 554, Stafford 548.
 - nflverse has Rodgers at 630 (49 in 2009; ESPN has 50) and Roethlisberger at 555.
 - Rodgers yards lost: 4,333 in nflverse, without the missing sack.
