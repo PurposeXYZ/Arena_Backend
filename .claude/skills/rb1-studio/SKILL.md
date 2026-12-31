@@ -47,7 +47,7 @@ description: Robert Burns / RB1 content studio — brand, goals, products (GAMR,
 - "The video can't be static, forever moving." Faces as pins from the first frame. Flash cuts, camera flights, motion blur, shakes, yellow-keyword captions.
 - Pipeline:
   1. Script.
-  2. Robert records (WAV + transcript).
+  2. Load the script into the RB1 voice booth (`rb1/recorder/README.md`); Robert records there in Safari, taps Send and types "recorded". An uploaded audio file works too.
   3. Cut retakes, fade breaths, then apply the studio vocal chain (see "Voice edit" below).
   4. Playwright + d3 animation keyed to word timestamps.
   5. SFX: max 4 RB1 pack hits.

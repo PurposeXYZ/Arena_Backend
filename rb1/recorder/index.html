@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>RB1 voice booth</title>
+<meta name="claude:search" content="A voiceover recorder with a teleprompter. Pick a script, read it in large type, record with one button, play the take back and send it to Claude for editing. Black page with gold and white heavy italic lettering. Also called a voice booth, script reader or audio recorder.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;1,900&display=swap">
+<style>
+:root{--g:#FDCB29;--w:#FDFDFD;--k:#070707;--d:#1b1b19;--m:#b5b2a8;--r:#ff4a3d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--k);color:var(--w);color-scheme:dark;font:500 16px/1.45 Archivo,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,select,input{font:700 16px/1.2 Archivo,Arial,sans-serif;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;padding:10px 16px;background:var(--d);cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--w);outline-offset:2px}
+header{display:flex;gap:10px;align-items:center;padding:10px 16px;background:var(--g);color:var(--k)}
+h1{margin:0;font:italic 900 22px/1 Archivo,Arial,sans-serif;flex:none}
+select{flex:1;min-height:44px;border:2px solid var(--k);border-radius:10px;background:var(--g);color:var(--k);padding:0 8px;text-overflow:ellipsis}
+#read{flex:1 1 0;overflow-y:auto;padding:26px max(16px,calc(50% - 360px)) 45vh}
+#read p{margin:0 0 .85em;font-size:var(--fs,30px);line-height:1.28;font-weight:500;overflow-wrap:break-word}
+#read b{font-style:italic;font-weight:900;color:var(--g)}
+#read i{font-style:normal;color:var(--m);font-size:.7em}
+#msg{margin:0;padding:12px 16px;background:var(--w);color:var(--k);font-weight:700;overflow-wrap:anywhere}
+#msg:empty{display:none}
+#takes{flex:none;max-height:36vh;overflow-y:auto;background:var(--d)}
+.take{padding:12px 16px;display:grid;gap:8px;border-top:1px solid #3a3a35}
+.take div{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.take audio{width:100%;height:40px}
+.take .send{background:var(--g);color:var(--k);flex:1}
+.take .del{background:#33332f}
+.take span{font-weight:700}
+footer{background:var(--k);border-top:3px solid var(--g);padding:10px 16px max(12px,env(safe-area-inset-bottom,0px));display:grid;gap:10px}
+#lv{height:12px;border-radius:6px;background:var(--d);overflow:hidden}
+#lv span{display:block;height:100%;width:0;background:var(--g)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+#rec{flex:1;min-height:60px;background:var(--r);color:#fff;font:italic 900 22px/1 Archivo,Arial,sans-serif;max-width:420px}
+#rec.on{background:var(--w);color:var(--k)}
+#time{font:700 22px/1 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;width:4.4ch}
+#hint{color:var(--m);font-size:14px;min-height:20px}
+label{white-space:nowrap;display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px}
+input[type=range]{accent-color:var(--g);width:72px}
+input[type=checkbox]{accent-color:var(--g);width:22px;height:22px}
+</style></head><body>
+<header><h1>RB1 booth</h1><select id="pick" aria-label="Script"><option>Loading scripts</option></select></header>
+<p id="msg" role="status"></p>
+<main id="read" tabindex="0" aria-label="Script"></main>
+<section id="takes" aria-label="Takes"></section>
+<footer>
+<div id="lv" aria-hidden="true"><span></span></div>
+<div class="row"><span id="time">0:00</span><button id="rec">Record</button></div>
+<div id="hint">Phone about a fist from your mouth. AC and fans off. Miss a line? Say it again and keep going.</div>
+<div class="row"><label>Text <input id="size" type="range" min="22" max="48" value="30"></label><label><input id="auto" type="checkbox">Scroll</label><label>Speed <input id="speed" type="range" min="10" max="90" value="35"></label></div>
+</footer>
+<script>
+{
+const $=i=>document.getElementById(i),msg=t=>{$('msg').textContent=t};
+const PART=180000;
+let scripts=[],takes=[],db=null,uid=null,rec=null,busy=false,stream=null,ctx=null,raf=0;
+
+// ---- keep takes on this device, so a reload never loses one
+const idb=new Promise((ok,no)=>{try{const q=indexedDB.open('rb1booth',1);q.onupgradeneeded=()=>q.result.createObjectStore('takes',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}catch(e){no(e)}});
+const store=async(mode,f)=>{const d=await idb;return new Promise((ok,no)=>{const t=d.transaction('takes',mode),r=f(t.objectStore('takes'));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error)})};
+idb.catch(()=>{});
+
+// ---- script
+const show=()=>{const s=scripts.find(x=>x.id===$('pick').value)||scripts[0];const R=$('read');R.textContent='';if(!s)return;
+  for(const line of String(s.text).split('\n')){if(!line.trim())continue;const p=document.createElement('p');
+    line.split(/(\*\*.+?\*\*|\(pause\))/).forEach(t=>{if(!t)return;const e=t.startsWith('**')?document.createElement('b'):t==='(pause)'?document.createElement('i'):null;
+      if(e){e.textContent=t.replace(/\*\*/g,'');p.append(e)}else p.append(t)});R.append(p)}
+  R.scrollTop=0};
+const setScripts=list=>{const keep=$('pick').value;scripts=list;$('pick').textContent='';
+  for(const s of list){const o=document.createElement('option');o.value=s.id;o.textContent=s.title;$('pick').append(o)}
+  if(list.some(s=>s.id===keep))$('pick').value=keep;if(!rec)show()};
+$('pick').onchange=show;
+const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const size=()=>{$('read').style.setProperty('--fs',$('size').value+'px');mem('fs',$('size').value)};
+if(mem('fs'))$('size').value=mem('fs');size();$('size').oninput=size;
+if(mem('sp'))$('speed').value=mem('sp');$('speed').oninput=()=>mem('sp',$('speed').value);
+
+// ---- recording
+const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const mime=()=>['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+const cleanup=()=>{cancelAnimationFrame(raf);stream?.getTracks().forEach(t=>t.stop());stream=null;ctx?.close().catch(()=>{});ctx=null;
+  $('lv').firstChild.style.width='0';$('rec').className='';$('rec').textContent='Record';$('pick').disabled=false;rec=null};
+async function start(){
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){blocked();return}
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}})}
+  catch(e){if(e.name==='NotFoundError')msg('No microphone found on this device.');else blocked();return}
+  msg('');
+  const m=mime(),bits=[],r=new MediaRecorder(stream,{...(m?{mimeType:m}:{}),audioBitsPerSecond:256000});
+  const s=scripts.find(x=>x.id===$('pick').value);let t0=0,hot=0,peakAll=0,last=0,pos=$('read').scrollTop,lock=null;
+  r.ondataavailable=e=>{if(e.data.size)bits.push(e.data)};
+  r.onstart=()=>{t0=performance.now()};
+  r.onstop=async()=>{const secs=(performance.now()-t0)/1000;lock?.release?.().catch(()=>{});cleanup();$('time').textContent=clock(secs);
+    const blob=new Blob(bits,{type:r.mimeType||m});if(!blob.size){msg('Nothing was recorded. Try again.');return}
+    const t={id:Date.now().toString(36),title:s?.title||'Untitled',script:s?.id||'',secs,type:blob.type,blob,sent:false,hot};
+    takes.unshift(t);drawTakes();
+    $('hint').textContent=hot>2?'That take got too loud in spots. Back up a little and try again.':peakAll<.08?'That take is very quiet. Move closer and try again.':'Got it. Listen back, then send it.';
+    try{await store('readwrite',o=>o.put(t))}catch(e){msg('This take could not be saved on your device. Send it before you close the page.')}};
+  stream.getAudioTracks()[0].onended=()=>{if(r.state!=='inactive')r.stop()};
+  try{ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume().catch(()=>{});const an=ctx.createAnalyser();an.fftSize=2048;ctx.createMediaStreamSource(stream).connect(an);
+    const buf=new Float32Array(an.fftSize);
+    const tick=now=>{raf=requestAnimationFrame(tick);an.getFloatTimeDomainData(buf);let pk=0;for(const v of buf)pk=Math.max(pk,Math.abs(v));peakAll=Math.max(peakAll,pk);
+      if(pk>.98)hot++;const b=$('lv').firstChild;b.style.width=Math.max(0,100+20*Math.log10(pk+1e-6)*1.8)+'%';b.style.background=pk>.9?'var(--r)':'var(--g)';
+      if(t0)$('time').textContent=clock((now-t0)/1000);
+      const R=$('read');if($('auto').checked&&last){if(Math.abs(R.scrollTop-pos)>3)pos=R.scrollTop;pos+=$('speed').value*(now-last)/1000;R.scrollTop=pos}else pos=R.scrollTop;last=now};
+    raf=requestAnimationFrame(tick)}catch(e){}
+  rec=r;r.start(1000);$('rec').className='on';$('rec').textContent='Stop';$('pick').disabled=true;$('hint').textContent='Recording. Leave this page open and your screen on.';
+  try{lock=await navigator.wakeLock?.request('screen')}catch(e){}
+}
+const blocked=()=>msg('The microphone is blocked here. The Claude app does not allow it, so open this page in Safari or Chrome instead. Already there? Allow the microphone for claude.ai and tap Record again.');
+$('rec').onclick=async()=>{if(rec){if(rec.state!=='inactive')rec.stop();return}if(busy)return;busy=true;$('rec').disabled=true;try{await start()}catch(e){cleanup();msg('Recording could not start: '+e.message)}finally{busy=false;$('rec').disabled=false}};
+
+// ---- takes
+function drawTakes(){const T=$('takes');T.querySelectorAll('audio').forEach(a=>URL.revokeObjectURL(a.src));T.textContent='';
+  for(const t of takes){const d=document.createElement('div');d.className='take';const h=document.createElement('div'),n=document.createElement('span'),l=document.createElement('span');
+    n.textContent=t.title;l.textContent=clock(t.secs);h.append(n,l);const a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(t.blob);
+    const f=document.createElement('div'),s=document.createElement('button'),x=document.createElement('button');s.className='send';x.className='del';
+    s.textContent=t.sending||(t.sent?'Sent to Claude':'Send to Claude');s.disabled=!!t.sending||t.sent;s.onclick=()=>send(t,s);
+    x.textContent='Delete';x.disabled=!!t.sending;x.onclick=async()=>{if(x.dataset.sure){takes=takes.filter(y=>y!==t);drawTakes();try{await store('readwrite',o=>o.delete(t.id))}catch(e){}}else{x.dataset.sure=1;x.textContent='Tap again to delete';setTimeout(()=>{delete x.dataset.sure;x.textContent='Delete'},3000)}};
+    f.append(s,x);d.append(h,a,f);T.append(d)}}
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+const put=async(ref,v)=>{for(let k=0;;k++)try{return await ref.set(v)}catch(e){if(k>4||!['unavailable','resource_exhausted'].includes(e.code))throw e;await new Promise(r=>setTimeout(r,800*2**k+Math.random()*400))}};
+async function send(t){
+  if(t.sending)return;
+  if(!db||!uid){msg('Not connected yet. Your take is safe on this device. Sign in to claude.ai in this browser, wait a few seconds and tap Send again.');return}
+  t.sending='Sending 0%';drawTakes();
+  const label=p=>{t.sending='Sending '+p+'%';const i=takes.indexOf(t),b=$('takes').children[i]?.querySelector('.send');if(b)b.textContent=t.sending};
+  try{const u=new Uint8Array(await t.blob.arrayBuffer()),n=Math.ceil(u.length/PART),root=db.doc('data/users/'+uid+'/take-'+t.id);
+    const info={title:t.title,script:t.script,secs:Math.round(t.secs*10)/10,type:t.type,bytes:u.length,parts:n,hot:t.hot,at:Number.parseInt(t.id,36)};
+    for(let i=0;i<n;i++){await put(root.collection('parts').doc(String(i).padStart(4,'0')),{b:b64(u.subarray(i*PART,(i+1)*PART))});label(Math.round((i+1)/n*100))}
+    await put(root,{...info,done:true});t.sent=true;msg('Sent. Go back to your chat and type: recorded');
+    try{await store('readwrite',o=>o.put({...t,sending:undefined}))}catch(e){}
+  }catch(e){msg(e.code==='quota_exceeded'?'Storage is full. Tell Claude in chat to clear old takes, then send again.':'That did not send. Your take is safe here, so tap Send again.')}
+  t.sending='';drawTakes()}
+store('readonly',o=>o.getAll()).then(a=>{const have=new Set(takes.map(t=>t.id));takes=[...takes,...a.filter(t=>!have.has(t.id))].sort((x,y)=>y.id<x.id?-1:1);drawTakes()}).catch(()=>{});
+addEventListener('beforeunload',e=>{if(rec)e.preventDefault()});
+
+// ---- connection
+(async()=>{
+  const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+  const slow=setTimeout(()=>{if(!scripts.length)msg('Scripts are taking a while to load. You can still record.')},10000);
+  const [d,user]=await Promise.all([use('db'),use('user')]);
+  if(!d){clearTimeout(slow);msg('Sign in to claude.ai in this browser to load your scripts and send takes.');$('pick').textContent='';return}
+  try{uid=user?await user.id():null}catch(e){}
+  db=d;
+  d.collection('scripts').onSnapshot(s=>{if(s.metadata.fromCache&&s.empty)return;clearTimeout(slow);
+    setScripts(s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(b.order||0)-(a.order||0)));if($('msg').textContent.startsWith('Scripts are'))msg('')},()=>{clearTimeout(slow);msg('Scripts could not load. Reload the page to try again.')});
+})();
+}
+</script></body></html>
