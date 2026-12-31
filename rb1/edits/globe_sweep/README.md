@@ -65,6 +65,11 @@ Build one episode only: `python3 src/episodes.py al_nfl`.
 - Florida and California are close enough that the disputed players could swap them.
 - Steps: draft.py, `EP=draft node src/render.cjs web still_draft 60 rev`, `audio_draft.py 49 38.8` (duration, TE as printed by the page), `all.sh draft`, encode.
 
+## Episode 11: Mississippi x NFL (rosters pulled Dec 31 2026)
+- 802 of 2,543 verified (32%); 80 disputed left out, 6 unlocated. Georgia 195, Texas 156, California 130, Alabama 81, Louisiana 57, Mississippi 49. Overseas 0.
+- Left out of Mississippi: Ethan Bonner (Meridian vs The Woodlands TX), Parker Washington (Starkville vs Sugar Land TX), Dee Eskridge (Winona vs Bluffton IN). Jeffery Simmons was born in Louisiana and raised in Macon MS, so counts for Louisiana.
+- New helpers: `src/scout.py <State> <lat0> <lat1>` (who is in a strip) and `src/pre.sh <id> <CoverName> "<times>"` (data, sound, cover and stills in parallel).
+
 ## Face rows (default from episode 8 on)
 `crews=[[label, [states], t0, t1, [up to 6 names]], ...]` in `episodes.py` replaces the single-star `chips`. `[None]` = overseas. The build fails if a name isn't in the strip, isn't in that state or has no headshot. Hold the globe ~2.4 s per area and set `K` so the centre line crosses the area as its faces appear.
 

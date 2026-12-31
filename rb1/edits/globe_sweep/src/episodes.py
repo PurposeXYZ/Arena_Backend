@@ -25,6 +25,21 @@ def st2(p):  # border cities (St. Louis, Cincinnati, DC) need real borders; Kans
     return e if same and e in S10 and 'Kansas City' not in (p['city'] or '') else (geo10(p['lon'],p['lat']) or region(p))
 Y=lambda s:f'<span style="color:#FDCB29">{s}</span>'
 EP=dict(
+ ms_nfl=dict(state='Mississippi',lg='nfl',L='NFL',dir=-1,alt=.42,off=11.9,hi=[23,43],verified=[],quiet=[10.6,16.3],date='Dec 31 2026',
+  K=[[0,-.3],[2.9,.6],[3.5,2.4],[5.6,3.6],[6.1,5.2],[8.1,6.2],[8.6,7.6],[10.4,9.2],[11.3,40],[12.6,100],[14.2,200],[16.3,330.6],[18.5,332.6],[19,337.2],[20.9,338.7],[21.4,351.6],[23.6,353.6],[24.1,357],[26.2,358.3],[26.8,359.3],[29.3,359.7],[32.4,359.95],[33,360]],
+  chips=[],crews=[
+   ['Mississippi',['Mississippi'],-1,3,['Chris Jones','A.J. Brown','DK Metcalf','Demario Davis','Nakobe Dean','Charles Cross']],
+   ['Alabama',['Alabama'],3.3,5.7,['George Pickens','Nico Collins','Quinnen Williams','Marlon Humphrey','Jameis Winston','Quinshon Judkins']],
+   ['Georgia',['Georgia'],5.9,8.2,['Jahmyr Gibbs','Will Anderson Jr.','Alvin Kamara','Caleb Downs','Roquan Smith','Ladd McConkey']],
+   ['Florida + South Carolina',['Florida','South Carolina'],8.4,10.6,['Derrick Henry','Ashton Jeanty','Devon Witherspoon','Terrion Arnold','Jadeveon Clowney','Xavier Legette']],
+   ['California',['California'],16.2,18.7,['Amon-Ra St. Brown','C.J. Stroud','Jayden Daniels','Fred Warner','Drake London','Sam Darnold']],
+   ['Arizona',['Arizona'],18.9,21.1,['Brock Purdy','Bijan Robinson','Mark Andrews','Ricky Pearsall','Tyler Shough','Rashid Shaheed']],
+   ['Texas',['Texas'],21.3,23.8,['Patrick Mahomes','Myles Garrett','Baker Mayfield','Jaxon Smith-Njigba','Shedeur Sanders','Quentin Johnston']],
+   ['Louisiana',['Louisiana'],24,26.4,['Dak Prescott','DeVonta Smith','Derek Stingley Jr.','Travis Etienne Jr.','Patrick Queen','Brian Thomas Jr.']],
+   ['North Mississippi',[('Mississippi',33,36)],26.6,29.4,['Elgton Jenkins','Trey Benson','Emmanuel Forbes Jr.','Willie Gay Jr.','Luke Altmyer','Dee Alford']],
+   ['South Mississippi',[('Mississippi',29,33)],29.6,32.6,['Kenny Gainwell','Gardner Minshew II','Charvarius Ward','Damien Lewis','Derick Hall','Jonathan Mingo']]],
+  caps=[[10.7,12.7,'Every place between these two lines<br>is at the same latitudes as Mississippi'],[12.9,15,'All of Africa and Asia<br>between the lines: '+Y('0 players')],[15.1,16.3,'Then you hit '+Y('California')],[29.8,32.6,'Mississippi has '+Y('{own}')+' NFL players']],
+  fact='That’s {pct}% of the NFL. Georgia leads<br>with {GA}. Mississippi has {own}.',rows=['California','Arizona','Texas','Louisiana','Mississippi','Alabama','Georgia'],over=[['🌍 Overseas','ALL',60]]),
  fl_nfl=dict(state='Florida',lg='nfl',L='NFL',dir=-1,alt=.45,off=11.9,hi=[17,41],verified=['John Metchie III'],quiet=[3.3,14.1],date='Dec 28 2026',
   K=[[0,-.1],[2.9,.7],[3.6,6],[5.6,55],[7.8,106],[8.9,150],[9.8,203.2],[12.7,206.8],[14.3,345.6],[16.6,347.7],[17.1,348.8],[19.3,350],[19.8,352],[22,353.9],[22.5,355],[24.3,356.4],[24.8,358.2],[26.9,359.2],[29.4,359.7],[32.3,359.95],[33,360]],
   chips=[],crews=[
