@@ -76,6 +76,9 @@ Build one episode only: `python3 src/episodes.py al_nfl`.
 - **ESPN and Wikidata sometimes give a hometown as the birthplace.** 16 players counted in a U.S. state in the earlier videos were born abroad (`data/birth_fix.json`): e.g. Laken Tomlinson (Jamaica, was Illinois), Jermaine Eluemunor (England, was New Jersey), Javon Kinlaw (Trinidad, was South Carolina). Apply these fixes before the next state count.
 - Not settled, left out: Anthony Lucas (Haiti or Florida). Town unknown, so the pin is approximate, where `town` is blank in the CSV.
 
+### Fills dropping out
+Four browsers with full-size tiles for the whole planet run the machine out of memory, and country fills vanish with no error. The world scene uses 1152 px tiles (`tex/sm_*`). Before a full render run `redtest.sh <id> <TE>` (four browsers, every stop); after it run `redchk.py <id> <TE>` on the frames.
+
 ## Face rows (default from episode 8 on)
 `crews=[[label, [states], t0, t1, [up to 6 names]], ...]` in `episodes.py` replaces the single-star `chips`. `[None]` = overseas. The build fails if a name isn't in the strip, isn't in that state or has no headshot. Hold the globe ~2.4 s per area and set `K` so the centre line crosses the area as its faces appear.
 

@@ -44,10 +44,17 @@ q("${(cur.s=='District of Columbia'?'Washington, D.C.':cur.s).toUpperCase()}<div
 cut(" const R5=ST.map"," if(lbo>0)"," const R5=ST.map(q=>[q,q.n*done(q,t)]).filter(x=>x[1]>.5).sort((a,b)=>b[1]-a[1]),lbo=1-ss(t,TE,TE+.3);\n")
 q("v/260*330","v/24*330",2)
 q("top:${1392","top:${1392") if "top:${1392" in h else None
+pass  # engine_draft.html already uploads the fills up front
 open('web/engine_world.html','w').write(h)
 r=open('src/render.cjs').read()
 if 'engine_world' not in r:r=r.replace("q.url.startsWith('/?ep=draft')","q.url.startsWith('/?ep=world')?'engine_world.html':q.url.startsWith('/?ep=draft')")
 open('src/render.cjs','w').write(r)
 a=open('src/audio_draft.py').read().replace("D,TE=float(sys.argv[1]),float(sys.argv[2])","D,TE=float(sys.argv[1]),float(sys.argv[2]);ID=sys.argv[3] if len(sys.argv)>3 else 'draft';GAP=(2.1,5.4) if ID=='world' else (2,5.6)").replace("'still_draft/rev.json'","f'still_{ID}/rev.json'").replace("E0=TE+2;E1=E0+5.6","E0=TE+GAP[0];E1=E0+GAP[1]").replace("'fx_draft.wav'","f'fx_{ID}.wav'")
 open('src/audio_draft.py','w').write(a)
-c=open('src/chk.sh').read().replace('EP=draft','EP=${2:-draft}').replace('still_draft','still_${2:-draft}');open('src/chk.sh','w').write(c)
+c=open('src/chk.sh').read().replace('EP=draft','EP=${2:-draft}').replace('still_draft','still_${2:-draft}');open('src/chk.sh','w').write(c)# smaller tiles: full-size ones for the whole planet run four browsers out of memory and fills drop out
+h=open('web/engine_world.html').read()
+for a in('tex/hi_us_draft_','tex/hi_world_s_'):
+    assert h.count(a)==1;h=h.replace(a,a.replace('tex/','tex/sm_'))
+a="const S=new T.Scene();";assert h.count(a)==1
+h=h.replace(a,"$('g').addEventListener('webglcontextlost',()=>console.log('ERR graphics lost'));"+a)
+open('web/engine_world.html','w').write(h)
