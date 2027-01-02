@@ -13,16 +13,21 @@ button,select,input{font:700 16px/1.2 Archivo,Arial,sans-serif;color:inherit}
 button{min-height:44px;border:0;border-radius:10px;padding:10px 16px;background:var(--d);cursor:pointer}
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--w);outline-offset:2px}
-header{display:flex;gap:10px;align-items:center;padding:10px 16px;background:var(--g);color:var(--k)}
+header{display:grid;gap:4px;padding:8px 16px 10px;background:var(--g);color:var(--k)}
+#top{display:flex;gap:12px;align-items:center;min-height:44px;padding-right:72px}
+#sync{font-size:14px;font-weight:700}
 h1{margin:0;font:italic 900 22px/1 Archivo,Arial,sans-serif;flex:none}
-select{flex:1;min-height:44px;border:2px solid var(--k);border-radius:10px;background:var(--g);color:var(--k);padding:0 8px;text-overflow:ellipsis}
-#read{flex:1 1 0;overflow-y:auto;padding:26px max(16px,calc(50% - 360px)) 45vh}
+select{width:100%;min-height:44px;border:2px solid var(--k);border-radius:10px;background:var(--g);color:var(--k);padding:0 8px;text-overflow:ellipsis}
+#read{flex:1 1 0;overflow-y:auto;padding:26px max(16px,calc(50% - 360px)) 0}
+#read::after{content:'';display:block;height:45vh}
+header,footer,#msg{flex:none}
 #read p{margin:0 0 .85em;font-size:var(--fs,30px);line-height:1.28;font-weight:500;overflow-wrap:break-word}
 #read b{font-style:italic;font-weight:900;color:var(--g)}
 #read i{font-style:normal;color:var(--m);font-size:.7em}
 #msg{margin:0;padding:12px 16px;background:var(--w);color:var(--k);font-weight:700;overflow-wrap:anywhere}
 #msg:empty{display:none}
-#takes{flex:none;max-height:36vh;overflow-y:auto;background:var(--d)}
+#takes:empty,.live #takes{display:none}
+#takes{flex:0 1 auto;min-height:118px;max-height:30vh;overflow-y:auto;background:var(--d)}
 .take{padding:12px 16px;display:grid;gap:8px;border-top:1px solid #3a3a35}
 .take div{display:flex;gap:8px;align-items:center;justify-content:space-between}
 .take audio{width:100%;height:40px}
@@ -41,7 +46,7 @@ label{white-space:nowrap;display:flex;gap:8px;align-items:center;font-size:14px;
 input[type=range]{accent-color:var(--g);width:72px}
 input[type=checkbox]{accent-color:var(--g);width:22px;height:22px}
 </style></head><body>
-<header><h1>RB1 booth</h1><select id="pick" aria-label="Script"><option>Loading scripts</option></select></header>
+<header><div id="top"><h1>RB1 booth</h1><span id="sync" role="status"></span></div><select id="pick" aria-label="Script"><option>Loading scripts</option></select></header>
 <p id="msg" role="status"></p>
 <main id="read" tabindex="0" aria-label="Script"></main>
 <section id="takes" aria-label="Takes"></section>
@@ -55,7 +60,7 @@ input[type=checkbox]{accent-color:var(--g);width:22px;height:22px}
 {
 const $=i=>document.getElementById(i),msg=t=>{$('msg').textContent=t};
 const PART=180000;
-let scripts=[],takes=[],db=null,uid=null,rec=null,busy=false,stream=null,ctx=null,raf=0;
+let scripts=[],takes=[],db=null,uid=null,rec=null,busy=false,talk=null,thread=null,wake=false,done=new Set(),stream=null,ctx=null,raf=0;
 
 // ---- keep takes on this device, so a reload never loses one
 const idb=new Promise((ok,no)=>{try{const q=indexedDB.open('rb1booth',1);q.onupgradeneeded=()=>q.result.createObjectStore('takes',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}catch(e){no(e)}});
@@ -68,11 +73,19 @@ const show=()=>{const s=scripts.find(x=>x.id===$('pick').value)||scripts[0];cons
     line.split(/(\*\*.+?\*\*|\(pause\))/).forEach(t=>{if(!t)return;const e=t.startsWith('**')?document.createElement('b'):t==='(pause)'?document.createElement('i'):null;
       if(e){e.textContent=t.replace(/\*\*/g,'');p.append(e)}else p.append(t)});R.append(p)}
   R.scrollTop=0};
-const setScripts=list=>{const keep=$('pick').value;scripts=list;$('pick').textContent='';
-  for(const s of list){const o=document.createElement('option');o.value=s.id;o.textContent=s.title;$('pick').append(o)}
-  if(list.some(s=>s.id===keep))$('pick').value=keep;if(!rec)show()};
-$('pick').onchange=show;
 const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const labels=()=>{for(const o of $('pick').options){const s=scripts.find(x=>x.id===o.value);if(s)o.textContent=(done.has(s.id)||takes.some(t=>t.sent&&t.script===s.id)?'\u2713 ':'')+s.title}};
+// A script this device has not seen yet opens by itself. Otherwise stay on the one that was open.
+let shown='';
+const setScripts=list=>{const first=!scripts.length,keep=first?mem('pick'):$('pick').value;let seen=null;try{seen=JSON.parse(mem('seen'))}catch(e){}
+  const fresh=list.find(s=>!(Array.isArray(seen)&&seen.includes(s.id)));scripts=list;$('pick').textContent='';
+  for(const s of list){const o=document.createElement('option');o.value=s.id;$('pick').append(o)}labels();
+  const has=list.some(s=>s.id===keep);
+  if(fresh&&!rec)$('pick').value=fresh.id;else if(has)$('pick').value=keep;
+  if(fresh){if(rec)msg('New script ready when you finish: '+fresh.title);else if(!first||seen)msg('New script loaded: '+fresh.title)}
+  mem('seen',JSON.stringify(list.map(s=>s.id)));mem('pick',$('pick').value);
+  const s=list.find(x=>x.id===$('pick').value),sig=s?s.id+s.text:'';if(sig!==shown&&!rec){shown=sig;show()}};
+$('pick').onchange=()=>{const s=scripts.find(x=>x.id===$('pick').value);shown=s?s.id+s.text:'';mem('pick',$('pick').value);msg('');show()};
 const size=()=>{$('read').style.setProperty('--fs',$('size').value+'px');mem('fs',$('size').value)};
 if(mem('fs'))$('size').value=mem('fs');size();$('size').oninput=size;
 if(mem('sp'))$('speed').value=mem('sp');$('speed').oninput=()=>mem('sp',$('speed').value);
@@ -81,7 +94,7 @@ if(mem('sp'))$('speed').value=mem('sp');$('speed').oninput=()=>mem('sp',$('speed
 const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const mime=()=>['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
 const cleanup=()=>{cancelAnimationFrame(raf);stream?.getTracks().forEach(t=>t.stop());stream=null;ctx?.close().catch(()=>{});ctx=null;
-  $('lv').firstChild.style.width='0';$('rec').className='';$('rec').textContent='Record';$('pick').disabled=false;rec=null};
+  $('lv').firstChild.style.width='0';$('rec').className='';document.body.className='';$('rec').textContent='Record';$('pick').disabled=false;rec=null};
 async function start(){
   if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){blocked();return}
   try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}})}
@@ -105,7 +118,7 @@ async function start(){
       if(t0)$('time').textContent=clock((now-t0)/1000);
       const R=$('read');if($('auto').checked&&last){if(Math.abs(R.scrollTop-pos)>3)pos=R.scrollTop;pos+=$('speed').value*(now-last)/1000;R.scrollTop=pos}else pos=R.scrollTop;last=now};
     raf=requestAnimationFrame(tick)}catch(e){}
-  rec=r;r.start(1000);$('rec').className='on';$('rec').textContent='Stop';$('pick').disabled=true;$('hint').textContent='Recording. Leave this page open and your screen on.';
+  rec=r;r.start(1000);$('rec').className='on';document.body.className='live';$('rec').textContent='Stop';$('pick').disabled=true;$('hint').textContent='Recording. Leave this page open and your screen on.';
   try{lock=await navigator.wakeLock?.request('screen')}catch(e){}
 }
 const blocked=()=>msg('The microphone is blocked here. The Claude app does not allow it, so open this page in Safari or Chrome instead. Already there? Allow the microphone for claude.ai and tap Record again.');
@@ -121,15 +134,21 @@ function drawTakes(){const T=$('takes');T.querySelectorAll('audio').forEach(a=>U
     f.append(s,x);d.append(h,a,f);T.append(d)}}
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
 const put=async(ref,v)=>{for(let k=0;;k++)try{return await ref.set(v)}catch(e){if(k>4||!['unavailable','resource_exhausted'].includes(e.code))throw e;await new Promise(r=>setTimeout(r,800*2**k+Math.random()*400))}};
+const ready=async()=>{try{wake=!!talk&&await talk.canSendToClaude()==='available'}catch(e){wake=false}};
+async function tell(t){
+  if(!talk||!wake)return false;
+  const text='Voice take sent: "'+t.title+'" ('+clock(t.secs)+'), script '+(t.script||'none')+', take-'+t.id+'. It may take a minute to finish uploading. Please edit it into the video.';
+  try{const r=await talk.sendToClaude(thread?{threadId:thread,text}:{anchor:await talk.anchorFor(document.querySelector('h1')),text});thread=r.threadId;return true}catch(e){return false}}
 async function send(t){
   if(t.sending)return;
   if(!db||!uid){msg('Not connected yet. Your take is safe on this device. Sign in to claude.ai in this browser, wait a few seconds and tap Send again.');return}
+  const told=tell(t); // must start on the tap itself
   t.sending='Sending 0%';drawTakes();
   const label=p=>{t.sending='Sending '+p+'%';const i=takes.indexOf(t),b=$('takes').children[i]?.querySelector('.send');if(b)b.textContent=t.sending};
   try{const u=new Uint8Array(await t.blob.arrayBuffer()),n=Math.ceil(u.length/PART),root=db.doc('data/users/'+uid+'/take-'+t.id);
     const info={title:t.title,script:t.script,secs:Math.round(t.secs*10)/10,type:t.type,bytes:u.length,parts:n,hot:t.hot,at:Number.parseInt(t.id,36)};
     for(let i=0;i<n;i++){await put(root.collection('parts').doc(String(i).padStart(4,'0')),{b:b64(u.subarray(i*PART,(i+1)*PART))});label(Math.round((i+1)/n*100))}
-    await put(root,{...info,done:true});t.sent=true;msg('Sent. Go back to your chat and type: recorded');
+    await put(root,{...info,done:true});t.sent=true;labels();msg(await told?'Sent. Claude has been told and will start on it.':'Sent. Now go back to your chat and type: recorded');
     try{await store('readwrite',o=>o.put({...t,sending:undefined}))}catch(e){}
   }catch(e){msg(e.code==='quota_exceeded'?'Storage is full. Tell Claude in chat to clear old takes, then send again.':'That did not send. Your take is safe here, so tap Send again.')}
   t.sending='';drawTakes()}
@@ -140,12 +159,19 @@ addEventListener('beforeunload',e=>{if(rec)e.preventDefault()});
 (async()=>{
   const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
   const slow=setTimeout(()=>{if(!scripts.length)msg('Scripts are taking a while to load. You can still record.')},10000);
+  use('comments').then(c=>{talk=c;ready()});
   const [d,user]=await Promise.all([use('db'),use('user')]);
   if(!d){clearTimeout(slow);msg('Sign in to claude.ai in this browser to load your scripts and send takes.');$('pick').textContent='';return}
   try{uid=user?await user.id():null}catch(e){}
   db=d;
-  d.collection('scripts').onSnapshot(s=>{if(s.metadata.fromCache&&s.empty)return;clearTimeout(slow);
-    setScripts(s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(b.order||0)-(a.order||0)));if($('msg').textContent.startsWith('Scripts are'))msg('')},()=>{clearTimeout(slow);msg('Scripts could not load. Reload the page to try again.')});
+  const take=s=>{if(s.metadata.fromCache&&s.empty)return;clearTimeout(slow);if($('msg').textContent.startsWith('Scripts '))msg('');
+    setScripts(s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(b.order||0)-(a.order||0)));
+    if(!s.metadata.fromCache)$('sync').textContent='Synced '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
+  d.collection('scripts').onSnapshot(take,()=>{clearTimeout(slow);msg('Scripts could not load. Reload the page to try again.')});
+  if(uid)d.collection('data/users/'+uid).onSnapshot(s=>{done=new Set(s.docs.map(x=>x.data()).filter(x=>x.done).map(x=>x.script));labels()},()=>{});
+  // phones pause background pages, so check again whenever this one comes back
+  const back=()=>{if(document.visibilityState!=='visible')return;ready();d.collection('scripts').get().then(take).catch(()=>{})};
+  document.addEventListener('visibilitychange',back);addEventListener('pageshow',e=>{if(e.persisted)back()});
 })();
 }
 </script></body></html>
