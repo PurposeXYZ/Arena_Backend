@@ -14,11 +14,12 @@ const LEND=data.filter(d=>d.ph).sort((a,b)=>b.y.at(-1)-a.y.at(-1)).slice(0,108).
 const FAN=at63.map((d,o)=>[d.i,0,0,24]);
 const HS={};for(const i of new Set([...LEND,...FAN].map(q=>q[0])))HS[i]=png(HD+data[i].id+'.png');HS[GB]=png(D+'/hs/Jahmyr_Gibbs_0.png');
 const CUT={gibbs:png(D+'/hs/Jahmyr_Gibbs_1.png'),emmitt:png(D+'/hs/Emmitt_Smith_2.png'),davis:png(D+'/hs/Terrell_Davis_1.png'),lt:png(D+'/hs/LaDainian_Tomlinson_1.png'),bell:png(D+'/hs/LeVeon_Bell_1.png')};
+const VID={};for(const f of fs.readdirSync(D+"/fr").sort()){const k=f.split("_")[0];(VID[k]=VID[k]||[]).push("data:image/jpeg;base64,"+b64(D+"/fr/"+f))}
 const LAY={LEND,FAN};data.forEach(d=>{delete d.id;delete d.ph;delete d.i});
 const html=`<!DOCTYPE html><meta charset=utf-8><style>@font-face{font-family:A;src:url(data:font/woff2;base64,${b64(B+'/package/files/archivo-latin-standard-italic.woff2')});font-weight:100 900;font-stretch:62% 125%;font-style:italic}
 @font-face{font-family:J;src:url(data:font/ttf;base64,${b64(B+'/JetBrainsMono-Bold.ttf')})}body{margin:0;background:#000}canvas{display:block}</style><span style="font:italic 900 20px A">a</span><span style="font:20px J">a</span><canvas id=c width=1080 height=1920></canvas>
 <script>
-const data=${JSON.stringify(data)},CAPS=${JSON.stringify(caps)},HS=${JSON.stringify(HS)},CUT=${JSON.stringify(CUT)},LAY=${JSON.stringify(LAY)},RG=-1,GB=${GB},im={},ct={},FT=94.7;
+const data=${JSON.stringify(data)},CAPS=${JSON.stringify(caps)},HS=${JSON.stringify(HS)},CUT=${JSON.stringify(CUT)},LAY=${JSON.stringify(LAY)},VID=${JSON.stringify(VID)},vd={},RG=-1,GB=${GB},im={},ct={},FT=94.7;
 const G='#FDCB29',W='#FDFDFD',K='#070707',RED='#FF3B30',cv=document.getElementById('c'),c=cv.getContext('2d');
 const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},back=x=>{x=cl(x);const s=1.9;return 1+(s+1)*Math.pow(x-1,3)+s*Math.pow(x-1,2)},mix=(a,b,p)=>a+(b-a)*p;
 const p=(t,a,d)=>cl((t-a)/d),win=(t,a,b,i=.2,o=.2)=>Math.min(cl((t-a)/i),cl((b-t)/o));
@@ -53,11 +54,26 @@ function ball(x,y,r,rot,al=1){c.save();c.globalAlpha*=al;c.translate(x,y);c.rota
 const x0=128,y0=1370,w=790,h=780;
 function axes(mx,my,sx,sy,lx,ly,a){c.save();c.globalAlpha=a;c.strokeStyle=W;c.lineWidth=4;c.beginPath();c.moveTo(x0,y0-h);c.lineTo(x0,y0);c.lineTo(x0+w,y0);c.stroke();T(ly,x0,y0-h-20,J(26),W,'left',a);T(lx,x0-14,y0+40,J(22),'#cfcfcf','right',a);for(let v=sy;v<=my;v+=sy)T(fmt(v),x0-14,y0-v/my*h+10,J(26),'#cfcfcf','right',a);for(let q=sx;q<=mx;q+=sx)T(q,x0+q/mx*w,y0+40,J(26),'#cfcfcf','center',a);c.restore()}
 const SC=[];
+// ---- RB1's supplied clips. film(): draw clip k at s seconds in, blending frames so slow motion stays smooth
+const tiny=document.createElement('canvas');tiny.width=36;tiny.height=64;const tc=tiny.getContext('2d');
+function film(k,s,x,y,W1,H1,z=1,px=.5,py=.5){const F=vd[k],f=Math.max(0,Math.min(F.length-1.001,s*30)),i=Math.floor(f),m=F[i],ar=W1/H1;let sw=m.width,sh=sw/ar;if(sh>m.height){sh=m.height;sw=sh*ar}sw/=z;sh/=z;const sx=(m.width-sw)*px,sy=(m.height-sh)*py;c.imageSmoothingQuality='high';c.drawImage(m,sx,sy,sw,sh,x,y,W1,H1);const b=f-i;if(b>.05){c.save();c.globalAlpha*=b;c.drawImage(F[Math.min(F.length-1,i+1)],sx,sy,sw,sh,x,y,W1,H1);c.restore()}}
+function backdrop(k,s,a=.5){const F=vd[k],m=F[Math.max(0,Math.min(F.length-1,Math.floor(s*30)))];tc.drawImage(m,0,0,36,64);c.save();c.globalAlpha=a;c.imageSmoothingQuality='high';c.drawImage(tiny,-90,-90,1260,2100);c.restore()}
+// full-screen cinema shot: blurred self behind, slow push-in, black falloff top and bottom, drifting light
+function cinema(k,s,t,u,z0=1,z1=1.1,d=4){backdrop(k,s,.4);const y=450,H1=1210;film(k,s,-20,y,1120,H1,mix(z0,z1,cl(u/d)),.5+.06*Math.sin(t*.9),0);
+ const V=(a,b,st)=>{const g=c.createLinearGradient(0,a,0,b);st.forEach(([p,o])=>g.addColorStop(p,'rgba(7,7,7,'+o+')'));c.fillStyle=g;c.fillRect(-60,a,1200,b-a)};V(-60,y+2,[[0,.45],[1,1]]);V(y+1,y+190,[[0,1],[.35,.55],[1,0]]);V(1240,1662,[[0,0],[1,1]]);V(1659,1980,[[0,1],[1,.5]]);
+ const lx=((t*420)%2200)-500;g=c.createLinearGradient(lx,0,lx+420,0);g.addColorStop(0,'rgba(253,203,41,0)');g.addColorStop(.5,'rgba(253,203,41,.16)');g.addColorStop(1,'rgba(253,203,41,0)');c.save();c.globalCompositeOperation='screen';c.fillStyle=g;c.transform(1,0,-.25,1,240,0);c.fillRect(-900,450,3000,1210);c.restore()}
+function credit(s){T(s,540,1660,J(25),'#d8d8d8','center',.95)}
+// retro TV
+function tv(k,s,t,x,y,w1,h1,sc,rot){c.save();c.translate(x,y);c.rotate(rot);c.scale(sc,sc);const X=-w1/2,Y=-h1/2;c.strokeStyle='#9a9a94';c.lineWidth=9;c.lineCap='round';c.beginPath();c.moveTo(-20,Y-44);c.lineTo(-150,Y-118+4*Math.sin(t*6));c.moveTo(20,Y-44);c.lineTo(140,Y-126-4*Math.sin(t*6));c.stroke();c.fillStyle=G;for(const [a,b] of [[-150,-118],[140,-126]]){c.beginPath();c.arc(a,Y+b+(a<0?4:-4)*Math.sin(t*6),11,0,7);c.fill()}
+ c.shadowColor='rgba(0,0,0,.9)';c.shadowBlur=70;R(X-46,Y-46,w1+92,h1+150,52,'#1d1d1b');c.shadowBlur=0;c.strokeStyle=G;c.lineWidth=7;c.beginPath();c.roundRect(X-46,Y-46,w1+92,h1+150,52);c.stroke();
+ c.save();c.beginPath();c.roundRect(X,Y,w1,h1,40);c.clip();film(k,s,X,Y,w1,h1,1.02+.05*cl((t-32.85)/3.5));c.fillStyle='rgba(0,0,0,.13)';for(let j=0;j<h1;j+=7)c.fillRect(X,Y+j,w1,2.5);const by=Y+((t*260)%(h1+160))-160;const g=c.createLinearGradient(0,by,0,by+160);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.10)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(X,by,w1,160);const on=cl((t-32.85)/.22);if(on<1){c.fillStyle='rgba(255,255,255,'+(1-on)+')';c.fillRect(X,Y,w1,h1)}c.restore();c.strokeStyle='#000';c.lineWidth=10;c.beginPath();c.roundRect(X,Y,w1,h1,40);c.stroke();
+ T('RB1 TV',X+8,Y+h1+72,A(46),G);for(let j=0;j<2;j++){c.save();c.translate(X+w1-40-j*84,Y+h1+52);c.fillStyle='#3a3a36';c.beginPath();c.arc(0,0,31,0,7);c.fill();c.rotate(t*(j?-1:1.4));c.fillStyle=G;c.fillRect(-4,-27,8,27);c.restore()}c.restore()}
+// taped photo card that plays
+function photo(k,s,t,x,y,z,sc,rot,lab){c.save();c.translate(x,y);c.rotate(rot);c.scale(sc,sc);c.shadowColor='rgba(0,0,0,.85)';c.shadowBlur=45;R(-z/2-18,-z/2-18,z+36,z+92,6,W);c.shadowBlur=0;film(k,s,-z/2,-z/2,z,z,1.03);T(lab,0,z/2+54,A(40),K,'center');c.save();c.translate(0,-z/2-16);c.rotate(.05);R(-62,-20,124,40,3,'rgba(253,203,41,.88)');c.restore();c.restore()}
 function Tf(s,x,y,z,mw,col,al='left',a=1){c.font=A(z);const m=c.measureText(s).width;T(s,x,y,A(m>mw?z*mw/m:z),col,al,a)}
 // 0 hook: legends orbit the claim
 const LEG=LAY.LEND.map(q=>q[0]).filter(i=>i!=GB).slice(0,26);
-SC.push([0,4.1,(t,u,o)=>{rays(540,930,t,1);LEG.forEach((i,k)=>{const ring=k%2,R=ring?520:405,a=k/26*Math.PI*2*1+(ring?-1:1)*t*.5,X=540+R*Math.cos(a),Y=940+R*.93*Math.sin(a);stamp(i,X,Y,ring?44:50,'#8d7a3a',.62,eo((t+.35-k*.01)/.3))});
- c.save();c.globalAlpha=.55;c.fillStyle=K;c.beginPath();c.arc(540,940,330,0,7);c.fill();c.restore();const k=1+.03*Math.sin(t*3)+.1*(1-eo((t-1.45)/.35))*(t>1.45?1:0);c.save();c.beginPath();c.rect(-50,300,1200,1085);c.clip();cut('gibbs',540,1030+10*Math.sin(t*2.2),760*k,1);c.restore();
+SC.push([0,4.1,(t,u,o)=>{cinema('hook',t<1.45?.52+t*.66:t+.05,t,u,1,1.14,4.1);
  head(t,-1,1.42,'JAHMYR','GIBBS',190);head(t,1.45,4.05,'GREATEST','OF ALL TIME',170,140)}]);
 // 1 projection
 SC.push([4.1,8.6,(t,u,o)=>{axes(260,300,50,100,'GAMES','TOUCHDOWNS',1);const d=data[GB],px=g=>x0+g/260*w,py=v=>y0-v/300*h,q=io(u/.8),e=io((u-.9)/2.6);c.strokeStyle=G;c.lineWidth=11;c.lineJoin='round';c.beginPath();c.moveTo(px(0),py(0));const n=63*q;for(let i=0;i<Math.floor(n);i++)c.lineTo(px(i+1),py(d.y[i]));c.stroke();
@@ -75,6 +91,7 @@ SC.push([8.6,17.65,(t,u,o)=>{const mx=70,my=80,px=g=>x0+g/mx*w,py=v=>y0-v/my*h;a
  TDG.forEach(([g,v],i)=>{if(g>n)return;const a=8.9+g/63*2.5,s=mix(3.2,1,eo((t-a)/.25));c.fillStyle=W;c.beginPath();c.arc(px(g),py(v),4.6*s,0,7);c.fill()});
  const Y=py(d.y[Math.max(0,Math.floor(n)-1)]||0),X=px(n);face('Jahmyr Gibbs',X-10,Y-6+4*Math.sin(t*(q<1?22:3)),92,G,1,(1+.03*Math.sin(t*6))*(all?1.08:1));
  if(t<12.5){const v=TDG.filter(z=>z[0]<=n).length,s=1+.18*(1-eo((t-11.3)/.4))*(t>11.3?1:0);c.save();c.translate(730,1215);c.scale(s,s);c.shadowColor=K;c.shadowBlur=30;T(v,0,0,A(270),G,'center');T('TOUCHDOWNS',0,54,J(36),W,'center');T(Math.round(n)+' GAMES',0,104,J(36),G,'center');c.restore()}
+ if(t>8.95&&t<12.6){const q=back((t-9.0)/.35),e=io((t-12.3)/.28);photo('card',(t-9.0)*.78,t,330-e*700,800+6*Math.sin(t*2.6),300,q,-.07+.02*Math.sin(t*2)-e*.4,'GIBBS · #0')}
  head(t,8.7,12.45,'72 TOUCHDOWNS','63 GAMES',112,140);head(t,12.55,15.15,'NO PLAYER IN','NFL HISTORY',118);head(t,15.2,17.6,'MORE IN HIS FIRST','4 SEASONS',98,150)}]);
 // 3 the record falls
 SC.push([17.65,25.05,(t,u,o)=>{const by=1360,sc=720/78,bh=v=>v*sc,dv=61*mix(.35,1,eo((t-17.65)/.95)),q=io((t-23.0)/1.25),gv=72*q,brk=t>24.25;rays(740,by-bh(gv),t,.7*cl((t-24.25)/.2));
@@ -91,7 +108,7 @@ SC.push([25.05,32.85,(t,u,o)=>{const no=t>27.74&&t<28.4;if(t<28.15){rays(540,930
 // 5 end zone fills with 72 footballs
 SC.push([32.85,36.4,(t,u,o)=>{c.fillStyle='#1b1703';c.fillRect(-60,560,1200,830);c.save();c.beginPath();c.rect(-60,560,1200,830);c.clip();c.strokeStyle='rgba(253,203,41,.22)';c.lineWidth=26;const of=(t*70)%90;for(let i=-20;i<30;i++){c.beginPath();c.moveTo(i*90+of,560);c.lineTo(i*90+of-600,1400);c.stroke()}T('END ZONE',540,1070,A(210),'rgba(253,203,41,.20)','center');
  for(let i=0;i<72;i++){const a=33.1+i*.033,q=cl((t-a)/.38);if(q<=0)continue;const X=90+(i%9)*112.5,Y=625+Math.floor(i/9)*98,e=eo(q),sx=540+((i*.618)%1-.5)*900;ball(mix(sx,X,e),mix(1700,Y,e)-Math.sin(q*Math.PI)*180+4*Math.sin(t*5+i),40*mix(1.8,1,e)*(1+.14*Math.pow(Math.max(0,Math.sin(t*4-i*.1)),8)),t*2+i)}c.restore();
- c.strokeStyle=W;c.lineWidth=10;c.beginPath();c.moveTo(-60,560);c.lineTo(1140,560);c.moveTo(-60,1390);c.lineTo(1140,1390);c.stroke();face('Jahmyr Gibbs',540+18*Math.sin(t*2),1010+12*Math.sin(t*3),190,G,1,back((t-33.0)/.35)*(1+.03*Math.sin(t*8)));
+ c.strokeStyle=W;c.lineWidth=10;c.beginPath();c.moveTo(-60,560);c.lineTo(1140,560);c.moveTo(-60,1390);c.lineTo(1140,1390);c.stroke();tv('tv',t-32.85,t,540+8*Math.sin(t*2),985+6*Math.sin(t*3),740,540,mix(.35,1,back((t-32.8)/.35)),.012*Math.sin(t*2.2));
  head(t,32.9,34.3,'BUT','NOBODY',130,180);head(t,34.35,36.35,'GETS IN THE','END ZONE',120,170)}]);
 // 6 math + Emmitt
 SC.push([36.4,46.0,(t,u,o)=>{for(let i=0;i<22;i++){const s='+−×÷=%'[i%6];T(s,(i*193+40*Math.sin(t+i))%1080,1450-((i*131+t*(60+i*4))%1000),A(70+i%3*30),'rgba(253,203,41,.13)','center')}
@@ -111,14 +128,14 @@ SC.push([46.0,53.05,(t,u,o)=>{const px=g=>x0+g/240*w,py=v=>y0-v/200*h;axes(240,2
  const gy=n<=63?(d.y[Math.max(0,r-1)]||0):n*72/63;face('Jahmyr Gibbs',px(n),py(gy)+4*Math.sin(t*(n<154?20:3)),98,G,1,1+.03*Math.sin(t*6)+.25*(1-eo((t-48.9)/.35))*(t>48.9?1:0));if(t>48.85)badge('154 GAMES',px(n)-165,py(gy)+78,G,K,40,cl((t-48.9)/.15));else T(Math.round(n)+' GAMES',700,1300,A(90),G,'center');
  head(t,46.05,48.25,'AT THIS','PACE…',150);head(t,48.3,50.95,'GIBBS PASSES HIM','IN 154',100,190);head(t,51.0,53.0,'72 GAMES','FASTER',150)}]);
 // 8 only 24
-SC.push([53.05,56.35,(t,u,o)=>{rays(540,960,t,.6);embers(t,1);const s=1+.05*Math.sin(t*5);if(t>54.8){c.save();c.globalAlpha=.95;c.translate(540,1190);const z=mix(2.4,1,eo((t-54.85)/.2))*s;c.scale(z,z);c.shadowColor=G;c.shadowBlur=60;T('24',0,0,A(620),G,'center');c.restore();face('Jahmyr Gibbs',540,1230+8*Math.sin(t*3),130,W,1,back((t-55.1)/.3));T('YEARS OLD',540,760-40,J(44),W,'center',cl((t-55)/.2))}else{c.save();c.beginPath();c.rect(-50,300,1200,1085);c.clip();cut('gibbs',540,1030+8*Math.sin(t*3),mix(700,900,u/1.8),1);c.restore()}
+SC.push([53.05,56.35,(t,u,o)=>{rays(540,960,t,.6);embers(t,1);const s=1+.05*Math.sin(t*5);if(t>54.8){c.save();c.globalAlpha=.95;c.translate(540,1190);const z=mix(2.4,1,eo((t-54.85)/.2))*s;c.scale(z,z);c.shadowColor=G;c.shadowBlur=60;T('24',0,0,A(620),G,'center');c.restore();face('Jahmyr Gibbs',540,1230+8*Math.sin(t*3),130,W,1,back((t-55.1)/.3));T('YEARS OLD',540,760-40,J(44),W,'center',cl((t-55)/.2))}else{cinema('scary',(t-53.05)*.72,t,u,1,1.22,1.8);embers(t,1)}
  head(t,53.1,54.75,'THE SCARY','PART?',150,190);head(t,54.8,56.3,'HE’S','ONLY 24',130,160)}]);
 // 9 not yet
 SC.push([56.35,58.8,(t,u,o)=>{const ny=t>58.28;LEG.slice(0,16).forEach((i,k)=>{const a=k/16*Math.PI*2+t*.7;stamp(i,540+430*Math.cos(a),960+380*Math.sin(a),56,ny?RED:'#8d7a3a',ny?.4:.85,1+.1*Math.sin(t*6+k))});face('Jahmyr Gibbs',540,960+8*Math.sin(t*3),235,ny?RED:G,ny?.5:1,1+.03*Math.sin(t*6));if(ny){c.save();c.translate(540,1010);c.rotate(-.08);const s=mix(2.4,1,eo((t-58.3)/.16));c.scale(s,s);R(-420,-150,840,230,20,RED);Tf('NOT YET',-8,35,190,760,W,'center');c.restore()}head(t,56.4,58.75,'THE GREATEST','RIGHT NOW?',125,140)}]);
 // 10 the conditions
 SC.push([58.8,63.6,(t,u,o)=>{const deb=t>62.05;rays(540,960,t,deb?.8:.3);if(!deb){[['STAYS HEALTHY',58.72,59.95],['KEEPS THIS PACE',58.84,61.45]].forEach(([s,a,b],i)=>{const q=back((t-a)/.3);if(q<=0)return;c.save();c.translate(540+(1-q)*600,800+i*260+5*Math.sin(t*3+i));R(-440,-95,880,190,24,'#1c1c1a');c.strokeStyle=G;c.lineWidth=6;c.beginPath();c.roundRect(-440,-95,880,190,24);c.stroke();R(-400,-55,110,110,16,t>b?G:'#3a3a36');const e=eo((t-b)/.25);if(e>0){c.strokeStyle=K;c.lineWidth=18;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(-375,2);c.lineTo(-352,28);if(e>.3)c.lineTo(mix(-352,-312,(e-.3)/.7),mix(28,-30,(e-.3)/.7));c.stroke()}Tf(s,-262,28,82,655,W);c.restore()});
    for(let i=0;i<46;i++){const X=40+i*22,v=Math.abs(X-((t*420)%1200)+40),y=v<26?-90:v<50?55:0;c.fillStyle=G;c.globalAlpha=.9;c.beginPath();c.arc(X,1260+y*(1-v/60),6,0,7);c.fill()}c.globalAlpha=1}
-  else{c.save();c.beginPath();c.rect(-50,300,1200,1085);c.clip();cut('gibbs',540,1040+8*Math.sin(t*3),800*(1+.04*Math.sin(t*4)),1);c.restore();embers(t,1);if(t>63.0){c.save();c.translate(540,1250);c.rotate(-.05);const s=mix(2.2,1,eo((t-63.05)/.16));c.scale(s,s);R(-430,-105,860,170,18,G);Tf('NO DEBATE',-5,40,122,780,K,'center');c.restore()}}
+  else{cinema('leap',t-62.05,t,t-62.05,1,1.1,1.5);embers(t,1);if(t>63.0){c.save();c.translate(540,1250);c.rotate(-.05);const s=mix(2.2,1,eo((t-63.05)/.16));c.scale(s,s);R(-430,-105,860,170,18,G);Tf('NO DEBATE',-5,40,122,780,K,'center');c.restore()}}
  head(t,58.85,62.0,'BUT IF HE…','',150);head(t,62.05,63.55,'IT WON’T EVEN','BE A DEBATE',115,130)}]);
 // 11 who's yours
 SC.push([63.6,67.65,(t,u,o)=>{const sp=u*3.2+Math.sin(u)*.3;for(let r=0;r<3;r++)for(let k=-1;k<7;k++){const W0=7*220,dir=r%2?1:-1,x=((((k*220+dir*u*(260+r*60))%W0)+W0)%W0)-150,i=LEG[(r*7+k+7)%LEG.length];stamp(i,x,700+r*220,92,r==1?G:W,r==1?1:.55,1)}
@@ -132,15 +149,18 @@ SC.push([67.65,73.95,(t,u,o)=>{const sl=t>73.5;rays(540,960,t,sl?1:.25);if(!sl){
  head(t,67.7,70.3,'WHAT PART','OF HIS GAME…',130,130);head(t,70.35,73.45,'MAKES HIM SO','SUCCESSFUL?',120,125);head(t,73.5,74.0,'IT’S DEFINITELY','HIS SPEED',110,140)}]);
 // 13 the forty
 SC.push([73.95,80.3,(t,u,o)=>{field(t,1500,1.4,1);for(let i=0;i<34;i++){const Y=560+(i*89)%760,X=1200-((i*257+t*(2300+i*40))%1700);c.fillStyle='rgba(253,203,41,'+(.08+.2*((i*.37)%1))+')';c.fillRect(X,Y,220+i*6,4+i%4)}
- const q=cl((t-74.3)/4.36),p=Math.pow(q,1.18),X=mix(130,930,p);R(90,1010,900,14,7,'#3a3a36');R(90,1010,Math.max(14,X-90),14,7,G);for(let y=0;y<=40;y+=10){const x=mix(130,930,y/40);c.fillStyle=W;c.fillRect(x-2,985,5,64);T(y,x,1090,J(34),W,'center')}T('YARDS',540,1135,J(28),'#cfcfcf','center');
- for(let i=6;i>0;i--)stamp(GB,X-i*36*Math.min(1,q*5)*(q<1?1:0),850+5*Math.sin(t*25),105,'#8a6f1c',.1*(7-i)/6*(q<1?1:0)+.0,1);face('Jahmyr Gibbs',X,850+(q<1?7*Math.sin(t*26):5*Math.sin(t*3)),118,G,1,1);
- const v=Math.min(4.36,Math.max(0,t-74.3)),done=q>=1,s=done?1+.2*(1-eo((t-78.66)/.35)):1;c.save();c.translate(540,1320);c.scale(s,s);c.shadowColor=K;c.shadowBlur=20;T(v.toFixed(2),0,0,A(190),done?G:W,'center');c.restore();T('SECONDS · 2023 NFL COMBINE',540,1368,J(28),W,'center');
+ const q=cl((t-74.3)/4.36),p=Math.pow(q,1.18),X=mix(130,930,p),sc=back((t-73.9)/.3)*(1+.006*Math.sin(t*5));
+ c.save();c.translate(540,842);c.rotate(-.012+.008*Math.sin(t*1.7));c.scale(sc,sc);c.shadowColor=G;c.shadowBlur=45;R(-482,-302,964,604,24,G);c.shadowBlur=0;c.save();c.beginPath();c.roundRect(-474,-294,948,588,18);c.clip();film('run',(t-73.95)*1.2,-474,-294,948,588,1.02+.08*cl((t-73.95)/6));let gg=c.createLinearGradient(0,110,0,294);gg.addColorStop(0,'rgba(7,7,7,0)');gg.addColorStop(1,'rgba(7,7,7,.75)');c.fillStyle=gg;c.fillRect(-474,110,948,184);c.restore();
+ if(Math.floor(t*2)%2){c.fillStyle=RED;c.beginPath();c.arc(-436,-251,13,0,7);c.fill()}T('GAME TAPE',-410,-240,J(32),W);T('69-YARD OT TOUCHDOWN',-440,264,A(48),W);c.restore();
+ R(90,1262,900,14,7,'#3a3a36');R(90,1262,Math.max(14,X-90),14,7,G);for(let y=0;y<=40;y+=10){const x=mix(130,930,y/40);c.fillStyle=W;c.fillRect(x-2,1242,5,54);T(y,x,1332,J(30),W,'center')}
+ for(let i=5;i>0;i--)stamp(GB,X-i*30*Math.min(1,q*5)*(q<1?1:0),1222+3*Math.sin(t*25),60,'#8a6f1c',.1*(6-i)/5*(q<1?1:0),1);face('Jahmyr Gibbs',X,1222+(q<1?4*Math.sin(t*26):3*Math.sin(t*3)),66,G,1,1);
+ const v=Math.min(4.36,Math.max(0,t-74.3)),done=q>=1,s=done?1+.2*(1-eo((t-78.66)/.35)):1;c.save();c.translate(540,1408);c.scale(s,s);T('40 YARDS IN '+v.toFixed(2)+' SECONDS',0,0,A(54),done?G:W,'center');c.restore();
  head(t,74.0,76.45,'ONE OF THE','FASTEST',130,180);head(t,76.5,80.25,'AT ACCELERATING','EVER SEEN',105,150)}]);
 // 14 young backs
 SC.push([80.3,87.5,(t,u,o)=>{if(t<82.35){ // cone drill
    const P=[];for(let i=0;i<7;i++)P.push([i%2?810:270,1310-i*112]);P.forEach(([x,y],i)=>{const q=back((t-80.35-i*.06)/.25);if(q<=0)return;c.save();c.translate(x,y);c.scale(q,q);c.fillStyle='#ff7a1a';c.beginPath();c.moveTo(0,-54);c.lineTo(36,26);c.lineTo(-36,26);c.fill();R(-50,24,100,14,5,'#ff7a1a');c.fillStyle=W;c.fillRect(-16,-16,32,12);c.restore()});
    const z=((u*.85)%1)*6,k=Math.min(5,Math.floor(z)),f=io(z-k),bx=mix(P[k][0],P[k+1][0],f),byy=mix(P[k][1],P[k+1][1],f);c.strokeStyle=G;c.lineWidth=10;c.lineJoin='round';c.setLineDash([22,14]);c.lineDashOffset=-t*120;c.beginPath();c.moveTo(...P[0]);for(let i=1;i<=k;i++)c.lineTo(...P[i]);c.lineTo(bx,byy);c.stroke();c.setLineDash([]);c.save();c.shadowColor=G;c.shadowBlur=40;ball(bx,byy,62,t*9);c.restore()}
-  else if(t<84.85){rays(540,960,t,.7);for(let i=0;i<34;i++){const Y=560+(i*89)%800,X=1200-((i*257+t*(2300+i*40))%1700);c.fillStyle='rgba(253,203,41,'+(.12+.25*((i*.37)%1))+')';c.fillRect(X,Y,220+i*6,4+i%4)}c.save();c.beginPath();c.rect(-50,300,1200,1085);c.clip();cut('gibbs',540,1050+8*Math.sin(t*3),740*(1+.03*Math.sin(t*4)),1);c.restore();c.save();c.translate(540,1270);c.rotate(-.05);const q=back((t-82.4)/.3)*(1+.03*Math.sin(t*8));c.scale(q,q);R(-300,-95,600,160,18,G);Tf('SPEED',-5,38,140,520,K,'center');c.restore()}
+  else if(t<84.85){rays(540,960,t,.7);for(let i=0;i<34;i++){const Y=560+(i*89)%800,X=1200-((i*257+t*(2300+i*40))%1700);c.fillStyle='rgba(253,203,41,'+(.12+.25*((i*.37)%1))+')';c.fillRect(X,Y,220+i*6,4+i%4)}photo('trait',(t-82.35)*.9,t,540,930+6*Math.sin(t*3),690,back((t-82.3)/.3),.03+.012*Math.sin(t*2),'');c.save();c.translate(540,1290);c.rotate(-.05);const q=back((t-82.4)/.3)*(1+.03*Math.sin(t*8));c.scale(q,q);R(-300,-95,600,160,18,G);Tf('SPEED',-5,38,140,520,K,'center');c.restore()}
   else{const g=['YEAR 1','YEAR 2','YEAR 3','YEAR 4'];T('YOUR SPEED',540,625,J(34),W,'center');g.forEach((s,i)=>{const a=[84.85,85.25,85.95,86.55][i],q=back((t-a)/.45),H=mix(0,[170,310,450,610][i],q);if(q<=0)return;const x=140+i*205;R(x,1310-H*(1+.012*Math.sin(t*6+i)),170,H,12,i==3?G:['#6d5a1a','#94781f','#c19c24'][i]);T(s,x+85,1352,J(28),W,'center');const an=((t*1.4+i*.2)%1);c.globalAlpha=Math.sin(an*Math.PI);c.strokeStyle=i==3?K:W;c.lineWidth=12;c.lineCap='round';c.lineJoin='round';c.beginPath();const y=1310-H*.25-an*H*.5;c.moveTo(x+50,y+22);c.lineTo(x+85,y-12);c.lineTo(x+120,y+22);c.stroke();c.globalAlpha=1});}
  head(t,80.35,82.35,'YOUNG','RUNNING BACK?',150,110);head(t,82.4,84.75,'THIS IS THE','TRAIT',130,190);head(t,84.8,87.45,'WORK ON IT','EVERY OFFSEASON',130,96)}]);
 // 15 comment SPEED, get the workouts
@@ -155,6 +175,7 @@ window.draw=t=>{NOW=t;
  const pun=1+.012*Math.sin(t*.9)+sh*.0016+.05*Math.pow(1-cl(u/.3),3);c.translate(540+sh*Math.sin(t*71),960+sh*Math.cos(t*83));c.scale(pun,pun);c.translate(-540,-960);field(t,46,1);S[2](t,u);c.globalAlpha=1;
  c.fillStyle=K;c.globalAlpha=.55;c.fillRect(100,1578,880,66);c.globalAlpha=1;
  const src=t<4.1?'':t<12.5?'Source: ESPN · regular season thru Dec 31, 2026':t<17.65?'ESPN + nflverse play-by-play · backs since 2000 charted':t<25.05?'Most TDs in a player’s first 4 seasons · regular season':t<32.85?'Source: nflverse play-by-play · rushing + receiving yards':t<36.4?'72 touchdowns, 63 games · ESPN':t<53.05?'Pace: 72 TD in 63 games = 1.14 a game · lines show average pace':t>=73.95&&t<80.3?'40-yard dash, 2023 NFL Combine':'';T(src,540,1620,J(22),'#a8a8a8','center');
+ const CB='Clip: @luke.jeffry',CA='Clip: Detroit Lions (@detroitlions)';for(const [a,b,s] of [[0,4.1,CB],[9,12.5,CB],[32.85,36.4,CA],[53.05,54.8,CB],[62.05,63.6,CB],[73.95,80.3,CA],[82.35,84.85,CB]])if(t>=a&&t<b)credit(s);
  if(u<.16&&S[0]>0){c.fillStyle='rgba(255,245,210,'+.45*(1-u/.16)+')';c.fillRect(-60,-60,1200,2040)}
  for(const [a,m,r] of [[24.28,.6],[48.9,.5],[73.53,.7],[27.76,.35,1],[58.3,.35,1]])if(t>=a&&t<a+.28){c.fillStyle='rgba('+(r?'255,59,48':'255,245,210')+','+m*(1-(t-a)/.28)+')';c.fillRect(-60,-60,1200,2040)}
  }else{
@@ -179,7 +200,7 @@ window.draw=t=>{NOW=t;
  // captions
  const cp=CAPS.find(q=>t>=q.s&&t<q.e);if(cp){c.setTransform(1,0,0,1,0,0);const z=mix(.86,1,back((t-cp.s)/.16)),fs=66;c.font=A(fs);const sp=c.measureText(' ').width*1.05,ws=cp.w.map(q=>c.measureText(q.t).width),tw=ws.reduce((a,b)=>a+b,0)+sp*(ws.length-1);c.save();c.translate(540,1492);c.scale(z,z);R(-tw/2-28,-54,tw+56,96,16,'rgba(18,18,18,.94)');let x=-tw/2;cp.w.forEach((q,i)=>{T(q.t,x,24,A(fs),q.k?G:W,'left',t>=q.s-.04?1:.42);x+=ws[i]+sp});c.restore()}
 };
-(async()=>{await document.fonts.load('italic 900 80px A');await document.fonts.load('30px J');const L=async s=>{const i=new Image();i.src=s;await i.decode();return i};for(const k in HS)hi[k]=await L(HS[k]);for(const k in hi)im[data[k].n]=hi[k];for(const k in CUT)ct[k]=await L(CUT[k]);draw(0);document.title='ok'})().catch(e=>document.title='ERR '+e);
+(async()=>{await document.fonts.load('italic 900 80px A');await document.fonts.load('30px J');const L=async s=>{const i=new Image();i.src=s;await i.decode();return i};for(const k in HS)hi[k]=await L(HS[k]);for(const k in hi)im[data[k].n]=hi[k];for(const k in CUT)ct[k]=await L(CUT[k]);for(const k in VID)vd[k]=await Promise.all(VID[k].map(L));draw(0);document.title='ok'})().catch(e=>document.title='ERR '+e);
 </script>`;
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('PAGEERR',e.message));fs.writeFileSync(OUT+'/_p'+process.pid+'.html',html);await p.goto('file://'+OUT+'/_p'+process.pid+'.html');await p.waitForFunction(()=>document.title,{timeout:60000});const ti=await p.title();if(ti!='ok')console.log(ti);
 const shot=t=>p.evaluate(t=>{draw(t);return cv.toDataURL('image/jpeg',.94).slice(23)},t);

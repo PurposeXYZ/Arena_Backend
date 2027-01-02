@@ -3,7 +3,7 @@ sr=48000;rng=np.random.default_rng(1)
 def rd(p,af=None):
     r=subprocess.run(['ffmpeg','-v','error','-i',p]+(['-af',af] if af else [])+['-ac','1','-ar',str(sr),'-f','s16le','-'],capture_output=True,check=True).stdout
     return np.frombuffer(r,np.int16)/32768.
-END=99.3;N=int(END*sr);v=rd('vo2.wav');vo=np.zeros(N);vo[:len(v)]=v[:N];fx=np.zeros(N)
+END=98.95;N=int(END*sr);v=rd('vo2.wav');vo=np.zeros(N);vo[:len(v)]=v[:N];fx=np.zeros(N)
 P={k:rd(f'../ed/pack/{k}.wav','loudnorm=I=-16:TP=-2') for k in['06_vine_boom','01_fahhh','07_bass_drop','02_core']}
 def add(x,at,g):
     i=int(max(0,at)*sr);s=x[:N-i];fx[i:i+len(s)]+=s*g
@@ -35,7 +35,13 @@ f=94.7
 for i in range(1,23):add(tick,f+.95+1.85*(1-(1-i/22)**(1/1.9)),.2)
 add(pop,f+.62,.35);add(boom(),f+2.77,.36);add(riser(1.1),72.35,.13);add(riser(1.6),22.6,.10)
 add(P['06_vine_boom'],24.27,.5);add(P['01_fahhh'],28.0,.34);add(P['07_bass_drop'],73.52,.55)
-fx*=1.32;o=vo+fx;k=max(1,abs(o).max()/.98)
-w=wave.open('mix2.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((o/k*32767).astype(np.int16).tobytes());w.close()
+
+def shut():
+    n=int(.16*sr);q=np.arange(n)/sr;z=rng.normal(size=n);return z*(np.exp(-q*160)+.7*np.exp(-abs(q-.07)*220))*.5
+for a in[2.95,9.0,82.33]:add(shut(),a,.35)
+def tvon():
+    n=int(.35*sr);q=np.arange(n)/sr;return (rng.normal(size=n)*.35*np.exp(-q*11)+.3*np.sin(2*np.pi*np.cumsum(200+2400*np.exp(-q*14))/sr)*np.exp(-q*9))
+add(tvon(),32.86,.3);add(tvon(),73.95,.22);add(whoosh(),12.2,.2);fx*=1.32;o=vo+fx;k=max(1,abs(o).max()/.98)
+w=wave.open('mix3.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((o/k*32767).astype(np.int16).tobytes());w.close()
 r=lambda x,a,b:round(20*np.log10(np.sqrt((x[int(a*sr):int(b*sr)]**2).mean())+1e-9),1)
 for n,a,b in[('open',0,1),('past',24.3,24.9),('no',28,28.5),('speed',73.5,74.2),('whole',0,END)]:print(n,'vo',r(vo,a,b),'fx',r(fx,a,b))
