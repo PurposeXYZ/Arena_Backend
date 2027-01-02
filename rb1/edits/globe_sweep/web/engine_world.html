@@ -1,0 +1,107 @@
+<!doctype html><meta charset=utf8><style>
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;background:#04050d;overflow:hidden;position:relative;font-family:Inter;color:#FDFDFD}
+canvas{position:absolute;inset:0}.c{position:absolute;left:0;width:1080px;text-align:center}
+#top{position:absolute;inset:0 0 auto;height:560px;background:linear-gradient(#04050df5 45%,#04050d00)}
+#title{top:140px;font:800 62px/1.1 Inter;letter-spacing:-2.2px}
+#box{position:absolute;left:110px;width:860px;top:322px;height:196px;border-radius:30px;background:#0b1220d9;border:2px solid #ffffff2e;text-align:center;padding-top:24px}
+#box small{font:700 26px Inter;letter-spacing:.5px;display:block}#num{font:800 104px/1.1 Inter;letter-spacing:-1px;font-variant-numeric:tabular-nums;color:#FDCB29}
+#cap{top:1440px;font:800 46px/1.2 Inter;letter-spacing:-1px;text-shadow:0 3px 18px #000,0 0 6px #000}
+.chip{position:absolute;top:548px;height:112px;border-radius:28px;background:#070a12ee;border:2px solid #ffffff30;display:flex;align-items:center;padding:0 30px 0 12px;gap:16px;white-space:nowrap;transform:translateX(-50%)}
+.chip i{width:92px;height:92px;border-radius:50%;background:#FDCB29 center 8%/128% no-repeat;flex:none}.chip b{font:800 38px/1.1 Inter;letter-spacing:-1px;display:block}.chip span{font:600 27px Inter;color:#d3d8e4}
+.ln{position:absolute;width:3px;background:#fffc;transform:translateX(-50%)}.dot{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid #111;transform:translate(-50%,-50%)}
+.crl{position:absolute;top:540px;left:540px;transform:translateX(-50%);font:800 34px/1 Inter;letter-spacing:-.4px;white-space:nowrap;text-shadow:0 2px 10px #000,0 0 5px #000}.crl u{text-decoration:none;color:#FDCB29;margin-left:14px}
+.fc{position:absolute;width:176px;text-align:center;top:650px}.fc em{display:block;font:700 21px/1 Inter;color:#FDCB29;margin-top:7px;white-space:nowrap;text-shadow:0 2px 8px #000,0 0 4px #000}.nm{position:absolute;left:0;width:1080px;top:536px;text-align:center;font:900 62px/1 Inter;letter-spacing:-2px;text-shadow:0 3px 14px #000,0 0 6px #000}.nm div{font:700 34px/1 Inter;letter-spacing:-.5px;margin-top:10px;color:#e8ebf2}.nm u{text-decoration:none;color:#FDCB29;font-weight:800}.lb{position:absolute;left:190px;width:700px;height:40px;font:800 28px/40px Inter;text-shadow:0 2px 8px #000}.fc i{display:block;margin:0 auto;border-radius:50%;background:#FDCB29 center 8%/128% no-repeat;border:4px solid #fff;box-shadow:0 8px 24px #000c}.fc s{text-decoration:none;display:block;font:700 23px/1 Inter;color:#e3e7f0;margin-top:10px;text-shadow:0 2px 8px #000,0 0 4px #000}.fc b{display:block;font:800 30px/1.1 Inter;letter-spacing:-1px;white-space:nowrap;text-shadow:0 2px 8px #000,0 0 4px #000}
+#end{position:absolute;inset:0;background:#04050d;opacity:0}#fol{position:absolute;inset:0;opacity:0}
+</style><canvas id=g width=1080 height=1920></canvas><div id=ov><div id=top></div><div id=scr style="position:absolute;left:0;top:500px;width:1080px;height:520px;background:linear-gradient(#04050d00,#04050dc8 14%,#04050db8 62%,#04050d00)"></div><div id=marks></div>
+<div id=title class=c>How Many NFL Players Were<br>Born At Texas’s Latitudes?</div>
+<div id=box><small>NFL PLAYERS AT TEXAS’S LATITUDES</small><div id=num></div></div><div id=cap class=c></div></div>
+<div id=end></div><div id=fol class=c></div>
+<script src=topojson.js></script><script type=module>
+import * as T from './three.module.js';
+const D=await(await fetch('ep_'+new URLSearchParams(location.search).get('ep')+'.json')).json(),rad=Math.PI/180,$=i=>document.getElementById(i);
+const SC=.75;$('title').innerHTML='How Many NFL Players Were<br>Born Outside The U.S.?';$('title').style.fontSize='58px';
+$('box').innerHTML=`<div style="display:flex;justify-content:space-around">${[['nA','NFL PLAYERS','#FDCB29'],['nB','PLACES','#fff']].map(([i,l,c])=>`<div style="width:420px"><small>${l}</small><div id=${i} style="font:800 100px/1.1 Inter;letter-spacing:-1px;font-variant-numeric:tabular-nums;color:${c}"></div></div>`).join('')}</div>`;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(t,a,b)=>{const x=clamp((t-a)/(b-a));return x*x*(3-2*x)},win=(t,a,b,f=.3)=>ss(t,a,a+f)*(1-ss(t,b-f,b));
+const V=(lo,la,r=1)=>new T.Vector3(r*Math.cos(la*rad)*Math.sin(lo*rad),r*Math.sin(la*rad),r*Math.cos(la*rad)*Math.cos(lo*rad));
+const R=new T.WebGLRenderer({canvas:$('g'),antialias:true,preserveDrawingBuffer:true});R.setSize(1080,1920,false);R.outputColorSpace=T.LinearSRGBColorSpace;
+const S=new T.Scene();S.background=new T.Color(0x04050d);const P=new T.Group(),G=new T.Group();P.add(G);S.add(P);
+function patch(l0,a0,l1,a1,r,mat,nx=40,ny=40){const p=[],u=[],ix=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const x=i/nx,y=j/ny,v=V(l0+(l1-l0)*x,a0+(a1-a0)*y,r);p.push(v.x,v.y,v.z);u.push(x,y)}for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i;ix.push(a,a+1,a+nx+2,a,a+nx+2,a+nx+1)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.setIndex(ix);return new T.Mesh(g,mat)}
+const TL=new T.TextureLoader();
+const VS='varying vec2 u;varying vec3 n;varying vec3 p;void main(){u=uv;n=normalize(normalMatrix*normalize(position));vec4 q=modelViewMatrix*vec4(position,1.);p=q.xyz;gl_Position=projectionMatrix*q;}',FS='uniform sampler2D t;uniform float a0;uniform float sp;uniform vec2 b;varying vec2 u;varying vec3 n;varying vec3 p;void main(){vec3 c=texture2D(t,u).rgb;float la=a0+u.y*sp;c=pow(c,vec3(.95))*.95;float f=1.-max(0.,dot(normalize(n),normalize(-p)));c=mix(c,vec3(.12,.32,.85),pow(f,5.)*.75);gl_FragColor=vec4(c,1.);}';
+const mk=(t,a,sp)=>new T.ShaderMaterial({uniforms:{t:{value:t},a0:{value:a},sp:{value:sp},b:{value:new T.Vector2(0,1)}},vertexShader:VS,fragmentShader:FS});
+await Promise.all([45,0,-45,-90].flatMap(a=>[-180,-135,-90,-45,0,45,90,135].map(async l=>{const t=await TL.loadAsync(`tex/t_${l}_${a}.jpg`);t.anisotropy=8;
+ const m=mk(t,a,45);
+ G.add(patch(l,a,l+45,a+45,1,m))})));
+await Promise.all([...Array(16).keys()].map(async i=>{const l=-180+i*22.5,t=await TL.loadAsync(`tex/hi_us_draft_${i}.jpg`);t.anisotropy=8;G.add(patch(l,12,l+22.5,60,1.0002,mk(t,12,48),30,60))}));
+await Promise.all([...Array(16).keys()].map(async i=>{const l=-180+i*22.5,t=await TL.loadAsync(`tex/hi_world_s_${i}.jpg`);t.anisotropy=8;G.add(patch(l,-46,l+22.5,12,1.0002,mk(t,-46,58),30,70))}));
+// borders
+function lines(ml,op,r){const p=[];for(const l of ml)for(let i=1;i<l.length;i++)for(const q of[l[i-1],l[i]]){const v=V(q[0],q[1],r);p.push(v.x,v.y,v.z)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));G.add(new T.LineSegments(g,new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:op})))}
+const us=await(await fetch('states-10m.json')).json(),w=await(await fetch('world10.json')).json();
+lines(topojson.mesh(us,us.objects.states,(a,b)=>a!==b).coordinates,.16,1.0006);lines(topojson.mesh(w,w.objects.countries,(a,b)=>a!==b).coordinates,.38,1.0006);
+// tour: one stop per state. Fast flyovers, long holds where the faces come up
+const F=topojson.feature(w,w.objects.countries).features,BIG={Australia:2.5,Nigeria:2.7,Canada:3.1,Germany:2.1,'American Samoa':2.1,'United Kingdom':1.9,Jamaica:1.5,Japan:1.5,Zimbabwe:1.35,Cameroon:1.35,Haiti:1.1,France:1.1,Austria:1.1,Greece:1.1,Samoa:1.1},ONE=.86,ORDER=D.order,TR='American Samoa';
+const ST=[];{let t=0;for(const s of ORDER){const g=F.find(f=>f.properties.name==s).geometry;
+ const bx=r=>[Math.min(...r.map(p=>p[0])),Math.min(...r.map(p=>p[1])),Math.max(...r.map(p=>p[0])),Math.max(...r.map(p=>p[1]))],ar=r=>{const x=bx(r);return(x[2]-x[0])*(x[3]-x[1])};
+ let rs=(g.type=='Polygon'?[g.coordinates]:g.coordinates).map(p=>p[0]);const mb=bx(rs.reduce((a,r)=>ar(r)>ar(a)?r:a)),lim=s=='Canada'?60:12;
+ rs=rs.filter(r=>{const x=bx(r);return x[0]>mb[0]-lim&&x[2]<mb[2]+lim&&x[1]>mb[1]-lim&&x[3]<mb[3]+lim});const b=bx(rs.flat()),pp=D.pts.filter(p=>p.s==s),m=ar([[b[0],b[1]],[b[2],b[3]]])<400?b:mb;
+ const lon=s=='Canada'?-95:s=='United Kingdom'?-2.5:(m[0]+m[2])/2,lat=s=='Canada'?53:s=='United Kingdom'?54:(m[1]+m[3])/2,hold=BIG[s]||ONE,span=Math.max((m[2]-m[0])*Math.cos(lat*rad),(m[3]-m[1])*1.25);
+ const cv=document.createElement('canvas');cv.width=cv.height=1024;const x=cv.getContext('2d'),pd=.04*(b[2]-b[0])+.05,qd=.04*(b[3]-b[1])+.05,w=[b[0]-pd,b[1]-qd,b[2]+pd,b[3]+qd];x.beginPath();rs.forEach(r=>r.forEach(([a,c],i)=>x[i?'lineTo':'moveTo']((a-w[0])/(w[2]-w[0])*1024,(w[3]-c)/(w[3]-w[1])*1024)));x.fillStyle='rgba(255,255,255,.52)';x.fill('evenodd');x.lineWidth=6;x.lineJoin='round';x.strokeStyle='#fff';x.stroke();
+ const tx=new T.CanvasTexture(cv);tx.anisotropy=8;const mt=new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,opacity:0}),ms=patch(w[0],w[1],w[2],w[3],1.0012,mt,24,24);G.add(ms);ST.push({s,t0:t,t1:t+hold,lon,lat,mt,ms,n:s==TR?0:D.st[s],d:s==TR?0:1,c:D.st[s],alt:s=='Canada'?.98:s=='Australia'?1.3:clamp(.13+span*.023,.16,.62)});t+=hold}}
+for(let i=1;i<ST.length;i++){while(ST[i].lon-ST[i-1].lon>180)ST[i].lon-=360;while(ST[i].lon-ST[i-1].lon<-180)ST[i].lon+=360}
+const TE=ST[ST.length-1].t1;window.TE=TE;
+const kn=[];ST.forEach((q,i)=>{const h=q.t1-q.t0;if(h>1.2){const n=ST[i+1]||q,p=ST[i-1]||q,dx=clamp((n.lon-p.lon)*.06,-.7,.7);kn.push([q.t0+(i?.42:0),q.lon-dx,q.lat,q.alt],[q.t1-.12,q.lon+dx,q.lat,q.alt])}else if(h>.6)kn.push([q.t0+.24,q.lon,q.lat,q.alt],[q.t0+h*.8,q.lon+.01,q.lat+.01,q.alt]);else kn.push([q.t0+h*.5,q.lon,q.lat,q.alt])});{const L=ST[ST.length-1];kn.push([TE+1.5,L.lon+18,36,1.5],[TE+9,L.lon+22,36,1.5]);
+for(let i=kn.length-1;i>0;i--){const a=kn[i-1],b=kn[i],d=Math.hypot((b[1]-a[1])*Math.cos((a[2]+b[2])/2*rad),b[2]-a[2]);if(d>22&&b[0]-a[0]>.15)kn.splice(i,0,[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,Math.min(1.25,Math.max(a[3],b[3])+d*.0055)])}}
+function pos(t){if(t<=kn[0][0])return kn[0].slice(1);let i=0;while(i<kn.length-2&&t>kn[i+1][0])i++;const a=kn[i],b=kn[i+1],h=b[0]-a[0],s=clamp((t-a[0])/h),z=kn[i-1]||a,y=kn[i+2]||b;return[1,2,3].map(c=>{const sl=(p,q,r)=>{const d0=q[0]>p[0]?(q[c]-p[c])/(q[0]-p[0]):0,d1=r[0]>q[0]?(r[c]-q[c])/(r[0]-q[0]):0;return d0*d1<=0?0:2*d0*d1/(d0+d1)},m0=sl(z,a,b)*h,m1=sl(a,b,y)*h,s2=s*s,s3=s2*s;return(2*s3-3*s2+1)*a[c]+(s3-2*s2+s)*m0+(-2*s3+3*s2)*b[c]+(s3-s2)*m1})}
+// glow
+const at=new T.Mesh(new T.SphereGeometry(1.045,128,96),new T.ShaderMaterial({side:T.BackSide,transparent:true,blending:T.AdditiveBlending,depthWrite:false,vertexShader:'varying vec3 n;varying vec3 p;void main(){n=normalize(normalMatrix*normal);vec4 q=modelViewMatrix*vec4(position,1.);p=q.xyz;gl_Position=projectionMatrix*q;}',fragmentShader:'varying vec3 n;varying vec3 p;void main(){float d=abs(dot(normalize(n),normalize(p)));gl_FragColor=vec4(vec3(.16,.4,1.)*pow(d*3.4,2.2),1.);}'}));S.add(at);
+// spikes rise with their state
+{const by={};ST.forEach(q=>by[q.s]=q);D.pts.forEach((p,i)=>{const q=by[p.s];p.at=q.t0==0?-9:q.t0+.2+(q.t1-q.t0>1.2?.75:.12)*((i*.618)%1)});window.REV=ST.map(q=>[q.t0+.1,q.c,q.t1-q.t0>1.6?1:0,q.s])}
+const ge=new T.BoxGeometry(1,1,1);ge.translate(0,.5,0);const im=new T.InstancedMesh(ge,new T.MeshBasicMaterial({color:0xffffff}),D.pts.length);im.frustumCulled=false;G.add(im);
+{const c=[],q=ge.attributes.position,nn=ge.attributes.normal;for(let i=0;i<q.count;i++){const k=(q.getY(i)>.5?1.12:.62)*(Math.abs(nn.getX(i))>.5?.8:1);c.push(k,D.multi?k:.80*k,D.multi?k:.30*k)}ge.setAttribute('color',new T.Float32BufferAttribute(c,3));im.material.vertexColors=true;if(D.multi)D.pts.forEach((p,i)=>im.setColorAt(i,new T.Color().setStyle(COL[p.lg],T.LinearSRGBColorSpace)))}
+const up=new T.Vector3(0,1,0),M=new T.Matrix4,Q=new T.Quaternion;
+const cam=new T.PerspectiveCamera(52,1080/1920,.05,6);
+const MID=38;
+function setcam(alt){const off=clamp(6.5+alt*13,8,13);cam.position.copy(V(0,MID-off,1+alt));let a=MID-20,b=MID+40;for(let i=0;i<34;i++){const m=(a+b)/2;cam.lookAt(V(0,m,1));cam.updateMatrixWorld();V(0,MID,1).project(cam).y>-.20?a=m:b=m}}
+const prj=(lo,la)=>V(lo,la).applyEuler(G.rotation).applyEuler(P.rotation).project(cam);$('cap').style.top='1330px';
+const CR=ST.filter(q=>D.crews[q.s].length).map(q=>[q.s,q.n,q.t0==0?-1:q.t0+.04,q.t1+.04,[...D.crews[q.s]].sort((a,b)=>a[3]-b[3]),q.d]);for(const c of CR)for(const f of c[4]){const im=new Image;im.src=`heads/${f[0]}.png`;await im.decode()}
+const crew=(c,t)=>{const f=win(t,c[2],c[3],.14);if(f<=0)return'';const n=c[4].length,W=n==1?0:Math.min(172,1040/n),sz=n==1?210:152;let l='',lo='',pn='',gr='',h='';
+ c[4].forEach((q,i)=>{const e=clamp((t-c[2]-i*.05)/.3),pop=e<=0?0:1+2.7*Math.pow(e-1,3)+1.7*Math.pow(e-1,2),x=540+(i-(n-1)/2)*W,v=prj(q[3],q[4]),px=(v.x+1)*540,py=(1-v.y)*960,y0=650+sz+112;
+  const vis=clamp((px+80)/90)*clamp((1160-px)/90);if(vis>0){
+   // gold S-curve: leaves the name straight down, lands on the town straight down, so lines to one town braid together
+   const dy=py-y0,d=`M${x} ${y0}C${x} ${y0+dy*.62} ${px} ${py-dy*.62} ${px} ${py}`,g=ss(t,c[2]+.2+i*.05,c[2]+.55+i*.05),id=`g${i}`,la=t-(c[2]+.5+i*.05);
+   const bz=s=>{const m=1-s;return[m*m*m*x+3*m*m*s*x+3*m*s*s*px+s*s*s*px,m*m*m*y0+3*m*m*s*(y0+dy*.62)+3*m*s*s*(py-dy*.62)+s*s*s*py]};
+   gr+=`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${y0}" x2="0" y2="${py}"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".22" stop-color="#FFF1BF" stop-opacity=".85"/><stop offset="1" stop-color="#FDCB29"/></linearGradient>`;
+   const da=`pathLength="1" stroke-dasharray="${g} 2" stroke-linecap="round" fill="none"`;
+   if(g>.002){lo+=`<g opacity="${vis}"><path d="${d}" ${da} stroke="#04050d" stroke-opacity=".38" stroke-width="13"/><path d="${d}" ${da} stroke="#FDCB29" stroke-opacity=".13" stroke-width="15"/><path d="${d}" ${da} stroke="#FDCB29" stroke-opacity=".20" stroke-width="8"/></g>`;
+    l+=`<path opacity="${vis}" d="${d}" ${da} stroke="url(#${id})" stroke-width="3.6"/>`;
+    // light running down the line: once as it draws, then again on a loop
+    const run=g<1?g:((la-.25-i*.09)/1.15);const s=g<1?g:run-Math.floor(run);if(g<1||(run>0&&s<.62)){const u=g<1?g:ss(s,0,.62),q2=bz(u),o=vis*(g<1?1:Math.sin(Math.PI*clamp(s/.62)));l+=`<g opacity="${o}"><circle cx="${q2[0]}" cy="${q2[1]}" r="13" fill="#FDCB29" fill-opacity=".28"/><circle cx="${q2[0]}" cy="${q2[1]}" r="5.5" fill="#fff"/></g>`}}
+   if(la>0){const po=clamp(la/.25),k=1+.9*Math.pow(po-1,3)+.0,rp=la<.7?la/.7:0;
+    if(rp)pn+=`<circle cx="${px}" cy="${py}" r="${10+44*(1-Math.pow(1-rp,3))}" fill="none" stroke="#FDCB29" stroke-width="${4*(1-rp)+.5}" opacity="${(1-rp)*vis}"/>`;
+    pn+=`<g opacity="${vis}"><circle cx="${px}" cy="${py}" r="${22*k}" fill="#FDCB29" fill-opacity=".22"/><circle cx="${px}" cy="${py}" r="${10.5*k}" fill="#FDCB29" stroke="#04050d" stroke-width="3"/><circle cx="${px}" cy="${py}" r="${4.2*k}" fill="#fff"/></g>`}}
+  h+=`<div class=fc style="left:${x-88}px;transform:scale(${pop});transform-origin:50% ${sz/2}px"><i style="width:${sz}px;height:${sz}px;background-image:url(heads/${q[0]}.png)"></i><s>${q[1]}</s><b style="${q[2].length>9?`font-size:${Math.max(23,270/q[2].length)}px;line-height:33px`:''}">${q[2]}</b><em>${q[5]}</em></div>`});
+ return`<div style="opacity:${f}"><svg width=1080 height=1920 style="position:absolute;inset:0"><defs>${gr}</defs>${lo}${l}${pn}</svg>${h}</div>`};
+const caps=[[ST.find(q=>q.s==TR).t0,ST.find(q=>q.s==TR).t1,'U.S. territory, so not in the count']];
+{const FL={Australia:'🇦🇺','New Zealand':'🇳🇿',Tonga:'🇹🇴',Samoa:'🇼🇸',Japan:'🇯🇵',Taiwan:'🇹🇼','Hong Kong':'🇭🇰',Kenya:'🇰🇪',Zimbabwe:'🇿🇼',Lesotho:'🇱🇸','South Africa':'🇿🇦',Gabon:'🇬🇦',Cameroon:'🇨🇲',Nigeria:'🇳🇬',Ghana:'🇬🇭',Liberia:'🇱🇷',Guinea:'🇬🇳',Gambia:'🇬🇲',Greece:'🇬🇷',Italy:'🇮🇹',Austria:'🇦🇹',Germany:'🇩🇪',Denmark:'🇩🇰',Netherlands:'🇳🇱',Belgium:'🇧🇪',France:'🇫🇷','United Kingdom':'🇬🇧',Ireland:'🇮🇪',Brazil:'🇧🇷',Venezuela:'🇻🇪','Trinidad and Tobago':'🇹🇹',Panama:'🇵🇦',Belize:'🇧🇿',Mexico:'🇲🇽',Haiti:'🇭🇹',Jamaica:'🇯🇲',Canada:'🇨🇦'};
+const L=ST.filter(q=>q.s!=TR).sort((a,b)=>b.n-a.n||a.s.localeCompare(b.s)),H=Math.ceil(L.length/2);let h='';L.forEach((q,i)=>{const c=i/H|0,r=i%H;h+=`<div style="position:absolute;left:${84+c*476}px;top:${500+r*53}px;width:436px;height:50px;font:700 29px/50px Inter;letter-spacing:-.6px;border-bottom:1px solid #ffffff1c;display:flex;white-space:nowrap"><span style="width:58px;font:400 33px/50px 'Noto Color Emoji'">${FL[q.s]}</span><span style="flex:1;color:${i<3?'#FDCB29':'#fff'}">${q.s=='Trinidad and Tobago'?'Trinidad & Tobago':q.s}</span><span style="color:#FDCB29;font-size:31px;font-weight:800">${q.n}</span></div>`});
+$('end').innerHTML=`<div class=c style="top:190px;font:900 104px/1 Inter;letter-spacing:-5px;color:#FDCB29">${D.total} players</div><div class=c style="top:316px;font:800 56px/1.2 Inter;letter-spacing:-2px">from ${D.places} places outside the U.S.</div><div class=c style="top:396px;font:600 32px/1.3 Inter;color:#c9cfdd">Plus ${D.terr} from American Samoa and ${D.pr} from Puerto Rico</div>${h}<div class=c style="top:1548px;font:500 23px/1.4 Inter;color:#aab2c4">Players born abroad on NFL rosters and practice squads, ${D.date}<br>Birthplaces: ESPN, Wikidata, Wikipedia · Map: NASA Blue Marble</div>`;
+$('fol').innerHTML=`<div class=c style="top:700px;font:900 130px/1.02 Inter;letter-spacing:-5px">Follow<br>for more</div><div class=c style="top:1020px;font:700 46px/1.3 Inter">Comment <span style="color:#FDCB29">LINK</span> for your<br>free recruiting GAMR link</div>`}
+const E0=TE+2.1,E1=E0+5.4;window.DUR=Math.ceil(E1+1.9);
+const done=(q,t)=>q.t0==0?1:clamp((t-q.t0-.1)/(q.t1-q.t0>1?.8:.25));
+window.draw=t=>{const[lon,lat,alt]=pos(t);G.rotation.y=-lon*rad;P.rotation.x=(lat-MID)*rad;setcam(alt);P.updateMatrixWorld();
+ const HS=clamp(alt*1.15,.24,.62),WS=clamp(alt*1.7,.42,1.25);
+ D.pts.forEach((p,i)=>{const a=clamp((t-p.at)/.5),e=a<=0?0:1+2.2*Math.pow(a-1,3)+1.2*Math.pow(a-1,2),d=V(p.lon,p.lat);Q.setFromUnitVectors(up,d);M.compose(d,Q,new T.Vector3(e>0?.0023*WS:0,Math.max(HS*(.009+.0085*Math.pow(p.n,.72))*e,1e-6),e>0?.0023*WS:0));im.setMatrixAt(i,M)});im.instanceMatrix.needsUpdate=true;
+ let A=0,B=0,cur=ST[0];const red=new T.Color('#ff2f35'),gold=new T.Color('#c98a10');
+ for(const q of ST){const f=done(q,t);A+=q.n*f;B+=q.d*f;if(t>=q.t0)cur=q;const on=ss(t,q.t0-(q.t0?.02:9),q.t0+.14),off=ss(t,q.t1-.05,q.t1+.22);q.mt.opacity=on*(1-.6*off);q.mt.color.copy(red).lerp(gold,off);q.ms.visible=q.mt.opacity>0}
+ $('nA').textContent=Math.round(A).toLocaleString();$('nB').textContent=Math.round(B).toLocaleString();
+ $('title').style.opacity=1-ss(t,4.6,5.1);
+ $('scr').style.opacity=Math.max(.0,...CR.map(c=>win(t,c[2],c[3],.25)));let k='';if(t<TE+.1){const z=cur.t0==0?1:1+.16*(1-ss(t,cur.t0,cur.t0+.16));k+=`<div class=nm style="transform:scale(${z});opacity:${1-ss(t,TE-.1,TE+.1)}">${cur.s.toUpperCase()}<div><u>${cur.c}</u> NFL player${cur.c==1?'':'s'}</div></div>`}
+ // live top 5
+ const R5=ST.map(q=>[q,q.n*done(q,t)]).filter(x=>x[1]>.5).sort((a,b)=>b[1]-a[1]),lbo=1-ss(t,TE,TE+.3);
+ if(lbo>0){k+=`<div style="position:absolute;left:150px;top:1392px;width:780px;height:${Math.min(5,R5.length)*42+24}px;border-radius:26px;background:#070a12d9;border:2px solid #ffffff24;opacity:${lbo}"></div>`;R5.slice(0,5).forEach(([q,v],i)=>{q.y=undefined;k+=`<div class=lb style="top:${1405+i*42}px;opacity:${lbo}"><div style="position:absolute;left:290px;top:8px;height:24px;width:${Math.max(4,v/24*330)}px;border-radius:5px;background:${q==cur?'#ff4b3e':'#FDCB29'}"></div><span style="position:absolute;left:0;width:276px;text-align:right">${q.s}</span><span style="position:absolute;left:${302+v/24*330}px">${Math.round(v)}</span></div>`})}
+ for(const c of CR)k+=crew(c,t);$('marks').innerHTML=k;
+ $('cap').innerHTML='';$('cap').style.opacity=0;for(const q of caps){const f=win(t,q[0],q[1]);if(f>0){$('cap').innerHTML=q[2];$('cap').style.opacity=f}}
+ $('end').style.opacity=ss(t,E0-.5,E0);const f=ss(t,E1,E1+.3);$('fol').style.opacity=f;$('end').style.filter=f?`blur(${f*22}px) brightness(${1-.75*f})`:'none';
+ if(t<E0+.1)R.render(S,cam)};
+window.READY=1;console.log('TE',TE,'DUR',DUR);
+</script>

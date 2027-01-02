@@ -70,6 +70,12 @@ Build one episode only: `python3 src/episodes.py al_nfl`.
 - Left out of Mississippi: Ethan Bonner (Meridian vs The Woodlands TX), Parker Washington (Starkville vs Sugar Land TX), Dee Eskridge (Winona vs Bluffton IN). Jeffery Simmons was born in Louisiana and raised in Macon MS, so counts for Louisiana.
 - New helpers: `src/scout.py <State> <lat0> <lat1>` (who is in a strip) and `src/pre.sh <id> <CoverName> "<times>"` (data, sound, cover and stills in parallel).
 
+## World tour: NFL players born outside the U.S. (rosters pulled Jan 2 2027)
+- 116 players, 37 places. Canada 24, Nigeria 21, Australia 12, Germany 7, UK 5, Jamaica 4, Japan 4. American Samoa (8) and Puerto Rico (1) are U.S. territories and shown but not counted.
+- `src/world.py` holds the hand-settled birthplaces (`FIX`), the ones left out (`OUT`) and the order. Needs `data/foreign_list.json` (Wikipedia list of foreign-born NFL players) and `web/world10.json` (world-atlas countries-10m). Map: `hi.sh world_s -46 12` plus `t_*_-90.jpg`.
+- **ESPN and Wikidata sometimes give a hometown as the birthplace.** 16 players counted in a U.S. state in the earlier videos were born abroad (`data/birth_fix.json`): e.g. Laken Tomlinson (Jamaica, was Illinois), Jermaine Eluemunor (England, was New Jersey), Javon Kinlaw (Trinidad, was South Carolina). Apply these fixes before the next state count.
+- Not settled, left out: Anthony Lucas (Haiti or Florida). Town unknown, so the pin is approximate, where `town` is blank in the CSV.
+
 ## Face rows (default from episode 8 on)
 `crews=[[label, [states], t0, t1, [up to 6 names]], ...]` in `episodes.py` replaces the single-star `chips`. `[None]` = overseas. The build fails if a name isn't in the strip, isn't in that state or has no headshot. Hold the globe ~2.4 s per area and set `K` so the centre line crosses the area as its faces appear.
 

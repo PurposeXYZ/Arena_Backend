@@ -1,6 +1,6 @@
 # FX only for the state tour: a tick per flyover, a bigger hit + bell on every state with faces
 import json,sys,numpy as np,wave
-D,TE=float(sys.argv[1]),float(sys.argv[2]);TR=0;BPM=120
+D,TE=float(sys.argv[1]),float(sys.argv[2]);ID=sys.argv[3] if len(sys.argv)>3 else 'draft';GAP=(2.1,5.4) if ID=='world' else (2,5.6);ID=sys.argv[3] if len(sys.argv)>3 else 'draft';GAP=(2.1,5.4) if ID=='world' else (2,5.6);TR=0;BPM=120
 sr=48000;N=int(sr*D);L=np.zeros(N+sr*3);R=L.copy();rng=np.random.default_rng(1)
 def add(t,s,g=1,pan=0):
     i=int(t*sr)
@@ -19,7 +19,7 @@ def boom(t,g):
     bo=T(1.6);add(t,np.sin(2*np.pi*(40*bo+7*(1-np.exp(-bo*12))))*np.exp(-bo*2.8),g)
 def whoosh(d):
     t=T(d);n=rng.normal(size=len(t));n=np.convolve(n,np.ones(24)/24,'same');n/=abs(n).max();return n*np.sin(np.pi*t/d)**2
-rev=json.load(open('still_draft/rev.json'));sc=[69,72,74,76,79,81,84,86,88,91]
+rev=json.load(open(f'still_{ID}/rev.json'));sc=[69,72,74,76,79,81,84,86,88,91]
 for i,(at,n,big,s) in enumerate(rev):
     f=sc[int(min(9,i/len(rev)*10))]
     if big:
@@ -27,7 +27,7 @@ for i,(at,n,big,s) in enumerate(rev):
         boom(at,.6);add(at,tone(m(f+12),1.1,4,(1,.5,.3)),.16)
         for j in range(12):add(at+.12+j*.06,tone(m(sc[j%10]+12),.16,28),.09,(-.4,.4)[j%2])
     else:add(at,tone(m(f+12),.3,15,(1,.4,.2)),.2,(-.25,.25)[i%2]);add(at,kick(),.22)
-E0=TE+2;E1=E0+5.6
+E0=TE+GAP[0];E1=E0+GAP[1]
 add(E0-1.8,riser(1.75),.3);boom(E0,.8);add(E0,clap(),.15);add(E1-1.2,riser(1.15),.2);boom(E1,.7);add(E1,clap(),.15)
 x=np.stack([L,R],1)[:N];x[-int(.6*sr):]*=np.linspace(1,0,int(.6*sr))[:,None];x=np.tanh(x*1.1);x/=abs(x).max()*1.1
-w=wave.open('fx_draft.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(sr);w.writeframes((x*32767).astype('<i2').tobytes())
+w=wave.open(f'fx_{ID}.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(sr);w.writeframes((x*32767).astype('<i2').tobytes())

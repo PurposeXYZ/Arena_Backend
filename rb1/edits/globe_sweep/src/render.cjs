@@ -1,7 +1,7 @@
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
 // node render.cjs webdir outdir fps part parts | node render.cjs webdir outdir still t1,t2
 const [,,web,out,fps,a,b]=process.argv,EPI=process.env.EP;fs.mkdirSync(out,{recursive:true});
-(async()=>{const sv=http.createServer((q,r)=>{const f=path.join(web,q.url.startsWith('/?ep=draft')?'engine_draft.html':q.url.startsWith('/?')?'engine.html':q.url=='/'?'index.html':decodeURIComponent(q.url));fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,{'content-type':{'.html':'text/html','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg'}[path.extname(f)]||'x'});r.end(d)})}).listen(0);
+(async()=>{const sv=http.createServer((q,r)=>{const f=path.join(web,q.url.startsWith('/?ep=world')?'engine_world.html':q.url.startsWith('/?ep=draft')?'engine_draft.html':q.url.startsWith('/?')?'engine.html':q.url=='/'?'index.html':decodeURIComponent(q.url));fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,{'content-type':{'.html':'text/html','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg'}[path.extname(f)]||'x'});r.end(d)})}).listen(0);
 const br=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await br.newPage({viewport:{width:1080,height:1920}});p.on('console',m=>console.log(m.text()));p.on('pageerror',e=>console.log('ERR',e.message));
 await p.goto('http://localhost:'+sv.address().port+(EPI?'/?ep='+EPI:'/'));await p.waitForFunction('window.READY',null,{timeout:+(process.env.WT||30000)});
 if(a=='rev'){fs.writeFileSync(path.join(out,'rev.json'),JSON.stringify(await p.evaluate('REV')))}

@@ -13,3 +13,5 @@ json.dump(O,open('web/covers.json','w'))
 # whole-country cover for the state tour
 from draft_pts import P as DP
 O['draft']=dict(state='USA',l1='NFL players',l2='ranked by state',f1='',a='',f2='',b='',pill='<em>🏈</em>Where does yours rank?',pts=DP);json.dump(O,open('web/covers.json','w'))
+W=json.load(open('web/ep_world.json'))
+O['world']=dict(state='WORLD',l1='NFL players',l2='born outside the U.S.',f1='',a='',f2='',b='',pill='<em>🌍</em>Which country has the most?',pts=[[p['lon'],p['lat']] for p in W['pts'] if p['s']!='American Samoa' for _ in range(p['n'])]);json.dump(O,open('web/covers.json','w'))
