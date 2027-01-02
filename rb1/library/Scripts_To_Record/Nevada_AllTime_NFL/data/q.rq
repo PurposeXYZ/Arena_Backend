@@ -1,0 +1,7 @@
+SELECT ?p ?pLabel ?b ?bLabel ?coord ?countyLabel ?pfr ?espn ?dob ?sl WHERE {
+ ?b wdt:P131* wd:Q1227 . ?p wdt:P19 ?b ; wdt:P31 wd:Q5 .
+ { ?p wdt:P641 wd:Q41323 } UNION { ?p wdt:P3561 ?x } UNION { ?p wdt:P118 wd:Q1215884 }
+ OPTIONAL{?b wdt:P625 ?coord} OPTIONAL{?p wdt:P3561 ?pfr} OPTIONAL{?p wdt:P3686 ?espn} OPTIONAL{?p wdt:P569 ?dob}
+ OPTIONAL{?sl schema:about ?p; schema:isPartOf <https://en.wikipedia.org/>}
+ OPTIONAL{?b wdt:P131 ?county}
+ SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } }
