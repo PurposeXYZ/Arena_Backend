@@ -11,7 +11,7 @@ L=[(0,"I simulated football in twenty twenty-seven. One million times.",.28),
 (6,"The Bills win the Super Bowl.",.18),(6,"Yes. The Bills.",.3),
 (7,"March. Aaron Rodgers retires. For real this time.",.25),
 (8,"April. Miami drafts Drew Mestemaker, number one overall.",.15),(8,"He never started a game in high school.",.28),
-(9,"August. Caleb Williams signs for seventy million a year. Highest paid player in football.",.28),
+(9,"August. Caleb Williams signs for seventy million a year. Highest paid player in football.",0.279),
 (10,"October. The Browns start five and oh.",.2),(10,"Somebody bet on it.",.25),
 (11,"Cam Little hits from seventy yards.",.25),
 (12,"Thanksgiving. A last place team is in first.",.25),
@@ -21,7 +21,12 @@ L=[(0,"I simulated football in twenty twenty-seven. One million times.",.28),
 (16,"Then, the breakthrough. Doctors diagnose CTE in a living player.",.2),(16,"That has never been done.",.5),
 (17,"That was football, twenty twenty-seven.",2.6),
 (18,"Now you make the read. Play GAMR Daily, free.",.9)]
-L=[(s,t.replace('GAMR','Gamer'),g) for s,t,g in L]
+# spoken spellings: what the voice should SAY (on-screen text is unaffected)
+SAY={'GAMR':'Gamer','Caleb':'Kaylub'}
+def say(t):
+  for a,b in SAY.items(): t=t.replace(a,b)
+  return t
+L=[(s,say(t),g) for s,t,g in L]
 sr=24000; out=[np.zeros(int(.12*sr))]; cue=[]; t=.12
 for s,x,g in L:
   a,_=k.create(x,voice='af_heart',speed=1.12); e=np.where(np.abs(a)>.012)[0]; a=a[max(0,e[0]-240):e[-1]+1200]
