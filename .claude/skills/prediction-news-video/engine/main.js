@@ -84,7 +84,7 @@ function gfx(t,f){
    A0.pose(t,track,e1);R.clearDepth();R.render(anc,ac)}
   br.uniforms.t.value=main.texture;pass(br,b1);for(const[x,y]of[[1,0],[0,1]]){bl.uniforms.t.value=x?b1.texture:b2.texture;bl.uniforms.d.value.set(x*4/W,y*4/H);pass(bl,x?b2:b1)}
   bl.uniforms.t.value=b1.texture;bl.uniforms.d.value.set(10/W,0);pass(bl,c2);bl.uniforms.t.value=c2.texture;bl.uniforms.d.value.set(0,10/H);pass(bl,c1);
-  fin.uniforms.fr.value=f%61;fin.uniforms.fl.value=(i===17?-.0:0)+hit*.1;fin.uniforms.sh.value=hit+(tr?Math.sin(tp*3.14)*.6:0);qm.material=fin;R.setRenderTarget(null);R.clear();R.render(qs,qc);
+  fin.uniforms.fr.value=f%61;fin.uniforms.fl.value=0;fin.uniforms.sh.value=hit+(tr?Math.sin(tp*3.14)*.6:0);qm.material=fin;R.setRenderTarget(null);R.clear();R.render(qs,qc);
   return i}
 // ---------- HUD (reference coordinates at 1280x720, drawn x1.5)
 const cv=document.createElement('canvas');cv.width=W;cv.height=H;document.body.append(cv);const x=cv.getContext('2d');
