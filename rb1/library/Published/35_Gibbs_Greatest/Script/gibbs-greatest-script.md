@@ -33,3 +33,5 @@ Who's **your** greatest running back of all time? **Comment** it. And **follow**
 - Emmitt Smith 175 TD in 226 games: StatMuse, Pro Football Hall of Fame.
 - Pace: 72/63 = 1.143 per game. 176 TD / 1.143 = 154 games. 226 - 154 = 72 games.
 - Scrimmage yards through 63 games with a touch (nflverse, backs who entered 2000+): Bell 8,105; Tomlinson 7,921; Gibbs 7,106 (ESPN: 7,164). Script: compare_backs.py.
+- 40-yard dash 4.36 at the 2023 combine: Sports Illustrated, CBS Sports.
+- Added live by RB1 in the recording: the speed section and "comment SPEED and I'll send you our personal speed workouts". Each comment needs a reply with the workouts (or an auto-DM on the keyword SPEED).
